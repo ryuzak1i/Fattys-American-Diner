@@ -16,7 +16,7 @@
 :root {
     --cream: #fffaee;
     --warm-cream: #f5ecc6;
-    --red-bright: #ea0000;
+    --red-bright: #C92828;
     --red-deep: #760f0f;
     --charcoal: #29241e;
     --diner-gold: #f5a600;
@@ -83,19 +83,32 @@ textarea {
 }
 
 /* ==========================================================================
-   Checkered Diner Border
+   Checkered Diner Border (Full-Bleed, Larger Tiles)
    ========================================================================== */
 .checkered-divider {
     width: 100%;
-    height: 44px;
+    height: 64px;
     background-color: var(--cream);
     background-image:
         linear-gradient(45deg, var(--red-bright) 25%, transparent 25%),
         linear-gradient(-45deg, var(--red-bright) 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, var(--red-bright) 75%),
         linear-gradient(-45deg, transparent 75%, var(--red-bright) 75%);
-    background-size: 44px 44px;
-    background-position: 0 0, 0 22px, 22px -22px, -22px 0;
+    background-size: 64px 64px;
+    background-position: 0 0, 0 32px, 32px -32px, -32px 0;
+}
+
+#brand-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-brand img,
+.sidebar-brand img {
+    height: 58px;
+    width: auto;
+    object-fit: contain;
 }
 
 /* ==========================================================================
@@ -261,20 +274,28 @@ header {
    ========================================================================== */
 .hero-section {
     position: relative;
-    background: radial-gradient(circle at 50% 45%, var(--red-bright) 0%, var(--red-deep) 70%);
-    padding: 36px 24px 0;
+    min-height: calc(100vh - 74px);
+    background: radial-gradient(circle at 50% 45%, var(--red-bright) 0%, var(--red-deep) 72%);
+    padding: 20px 0 0;
     overflow: hidden;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .hero-bg-text {
+    position: relative;
+    z-index: 1;
+    padding: 0 32px;
     font-family: var(--font-title);
-    font-size: clamp(5.5rem, 18vw, 15rem);
-    line-height: 0.88;
+    font-size: clamp(7rem, 22vw, 22rem);
+    font-weight: 400;
+    line-height: 0.86;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     user-select: none;
-    margin-bottom: -40px;
+    margin-bottom: -140px;
 }
 
 .text-gold {
@@ -287,17 +308,20 @@ header {
 
 .hero-burger-wrapper {
     position: relative;
-    max-width: 560px;
+    max-width: 600px;
+    width: 100%;
     margin: 0 auto;
+    padding: 0 32px 24px;
     z-index: 2;
-    padding-bottom: 32px;
 }
 
 .hero-cheese-splash {
     position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 105%;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 122%;
+    max-width: none;
     z-index: 1;
     pointer-events: none;
 }
@@ -306,29 +330,30 @@ header {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
     margin: 0 auto;
-    filter: drop-shadow(0 18px 28px rgba(41, 36, 30, 0.5));
+    filter: drop-shadow(0 18px 28px rgba(41, 36, 30, 0.55));
 }
 
 .hero-circle-cta {
     position: absolute;
-    right: clamp(24px, 10vw, 140px);
-    bottom: 84px;
+    right: clamp(28px, 9vw, 130px);
+    bottom: 104px;
     z-index: 4;
-    width: 120px;
-    height: 120px;
+    width: 164px;
+    height: 164px;
     border-radius: 50%;
     background-color: var(--diner-gold);
     color: var(--cream);
     font-family: var(--font-title);
-    font-size: 1.5rem;
-    line-height: 1.05;
+    font-size: 2rem;
+    line-height: 1.02;
+    letter-spacing: 0.03em;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    box-shadow: 0 8px 20px rgba(41, 36, 30, 0.35);
+    box-shadow: 0 10px 24px rgba(41, 36, 30, 0.38);
     transition: transform 0.2s ease;
 }
 
@@ -575,13 +600,15 @@ header {
 .category-filter-bar {
     position: sticky;
     top: 90px;
-    background-color: var(--charcoal);
+    background-color: var(--cream);
+    border: 2px solid var(--diner-gold);
     border-radius: var(--radius-pill);
     padding: 14px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 14px;
+    box-shadow: var(--shadow-card);
 }
 
 .filter-btn {
@@ -590,16 +617,25 @@ header {
     border-radius: 50%;
     border: none;
     background: transparent;
-    color: var(--cream);
+    color: var(--red-deep);
     font-size: 1.25rem;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
 }
 
 .filter-btn:hover,
 .filter-btn.active {
     background-color: var(--diner-gold);
-    color: var(--charcoal);
+    color: var(--cream);
 }
 
 .menu-section-heading {
