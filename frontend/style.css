@@ -87,24 +87,29 @@ textarea {
    ========================================================================== */
 .checkered-divider {
     width: 100%;
-    height: 64px;
+    height: 80px;
     background-color: var(--cream);
     background-image:
         linear-gradient(45deg, var(--red-bright) 25%, transparent 25%),
         linear-gradient(-45deg, var(--red-bright) 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, var(--red-bright) 75%),
         linear-gradient(-45deg, transparent 75%, var(--red-bright) 75%);
-    background-size: 64px 64px;
-    background-position: 0 0, 0 32px, 32px -32px, -32px 0;
+    background-size: 80px 80px;
+    background-position: 0 0, 0 40px, 40px -40px, -40px 0;
 }
 
 #brand-logo {
-    height: 44px;
+    height: 82px;
     width: auto;
     object-fit: contain;
 }
 
-.footer-brand img,
+.footer-brand img {
+    height: 110px;
+    width: auto;
+    object-fit: contain;
+}
+
 .sidebar-brand img {
     height: 58px;
     width: auto;
@@ -156,11 +161,17 @@ img[src=""] {
    Public Navbar
    ========================================================================== */
 header {
-    background-color: var(--red-deep);
-    position: sticky;
-    top: 0;
+    background-color: transparent;
+    position: relative;
     z-index: 100;
-    border-bottom: 1px solid rgba(255, 250, 238, 0.1);
+    border: none;
+}
+
+body:has(.hero-section) header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
 }
 
 .navbar {
@@ -230,18 +241,18 @@ header {
 }
 
 .nav-right a:not(.cart-icon-link) {
-    background-color: var(--charcoal);
+    background-color: var(--red-deep);
     color: var(--cream);
     padding: 6px 26px;
     border-radius: var(--radius-pill);
-    border: 2px solid rgba(255, 250, 238, 0.25);
+    border: 2px solid rgba(255, 250, 238, 0.3);
 }
 
 .nav-right a:not(.cart-icon-link):hover,
 .nav-right a:not(.cart-icon-link).active {
-    background-color: var(--diner-gold);
-    color: var(--charcoal);
-    border-color: var(--charcoal);
+    background-color: var(--cream);
+    color: var(--red-deep);
+    border-color: var(--cream);
 }
 
 .cart-icon-link {
@@ -274,28 +285,48 @@ header {
    ========================================================================== */
 .hero-section {
     position: relative;
-    min-height: calc(100vh - 74px);
-    background: radial-gradient(circle at 50% 45%, var(--red-bright) 0%, var(--red-deep) 72%);
-    padding: 20px 0 0;
+    height: 100vh;
+    padding: 112px 0 0;
+    background: radial-gradient(ellipse 62% 58% at 50% 48%, var(--red-bright) 0%, var(--red-bright) 34%, var(--red-deep) 100%);
     overflow: hidden;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+}
+
+.hero-section .checkered-divider {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 3;
+}
+
+.hero-cheese-vector {
+    position: absolute;
+    top: -95px;
+    right: -10px;
+    width: clamp(350px, 80vw, 800px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-cheese-vector img {
+    width: 100%;
+    height: auto;
 }
 
 .hero-bg-text {
     position: relative;
     z-index: 1;
-    padding: 0 32px;
+    width: 100%;
+    padding: 0 2rem;
+    margin-top: 0.75rem;
     font-family: var(--font-title);
-    font-size: clamp(7rem, 22vw, 22rem);
+    font-size: clamp(10rem, 27vw, 90rem);
     font-weight: 400;
-    line-height: 0.86;
-    letter-spacing: 0.02em;
+    line-height: 0.84;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
     user-select: none;
-    margin-bottom: -140px;
 }
 
 .text-gold {
@@ -307,20 +338,22 @@ header {
 }
 
 .hero-burger-wrapper {
-    position: relative;
-    max-width: 600px;
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 960px;
     width: 100%;
-    margin: 0 auto;
-    padding: 0 32px 24px;
+    padding: 0 2rem;
     z-index: 2;
 }
 
 .hero-cheese-splash {
     position: absolute;
-    left: 50%;
-    top: 48%;
+    left: 55%;
+    top: 35%;
     transform: translate(-50%, -50%);
-    width: 122%;
+    width: 120%;
     max-width: none;
     z-index: 1;
     pointer-events: none;
@@ -330,23 +363,23 @@ header {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 500px;
+    max-width: min(920px, 80vh);
     margin: 0 auto;
-    filter: drop-shadow(0 18px 28px rgba(41, 36, 30, 0.55));
+    filter: drop-shadow(10px 18px 9px rgb(0, 0, 0));
 }
 
 .hero-circle-cta {
     position: absolute;
     right: clamp(28px, 9vw, 130px);
-    bottom: 104px;
+    bottom: 110px;
     z-index: 4;
-    width: 164px;
-    height: 164px;
+    width: 210px;
+    height: 210px;
     border-radius: 50%;
     background-color: var(--diner-gold);
     color: var(--cream);
     font-family: var(--font-title);
-    font-size: 2rem;
+    font-size: 2.6rem;
     line-height: 1.02;
     letter-spacing: 0.03em;
     display: flex;
@@ -363,34 +396,37 @@ header {
 
 /* Featured Section */
 .featured-section {
-    background-color: var(--red-deep);
-    padding: 64px 24px 72px;
+    background: radial-gradient(ellipse 62% 58% at 50% 50%, var(--red-bright) 0%, var(--red-bright) 36%, var(--red-deep) 100%);
+    padding: 64px 0 0;
     text-align: center;
 }
 
 .featured-heading {
     font-family: var(--font-title);
+    font-weight: 400;
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     color: var(--cream);
     letter-spacing: 0.04em;
     display: inline-flex;
     align-items: center;
     gap: 18px;
-    margin-bottom: 40px;
+    margin-bottom: 44px;
+    padding: 0 24px;
 }
 
 .featured-heading i {
     color: var(--warm-cream);
-    font-size: 0.65em;
+    font-size: 0.62em;
 }
 
 .carousel-wrapper {
-    max-width: 980px;
-    margin: 0 auto 32px;
+    max-width: 1040px;
+    margin: 0 auto 36px;
+    padding: 0 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 28px;
 }
 
 .carousel-arrow {
@@ -412,55 +448,71 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
 }
 
 .carousel-card {
-    background-color: rgba(245, 166, 0, 0.35);
+    background-color: #e67e00;
     border-radius: var(--radius-md);
-    padding: 18px;
-    width: 210px;
-    height: 230px;
+    padding: 16px;
+    width: 240px;
+    height: 270px;
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0.55;
-    transform: scale(0.9);
+    opacity: 0.88;
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+.carousel-card.prev {
+    margin-right: -28px;
+}
+
+.carousel-card.next {
+    margin-left: -28px;
 }
 
 .carousel-card.active {
     background-color: var(--diner-gold);
-    width: 260px;
-    height: 290px;
+    width: 290px;
+    height: 330px;
     opacity: 1;
-    transform: scale(1);
-    box-shadow: var(--shadow-card);
+    z-index: 2;
+    box-shadow: 0 12px 28px rgba(41, 36, 30, 0.28);
 }
 
 .carousel-card img {
-    max-height: 100%;
+    width: 112%;
+    max-width: none;
+    max-height: 105%;
     object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(41, 36, 30, 0.35));
 }
 
 .featured-info-box {
-    max-width: 620px;
-    margin: 0 auto;
-    background-color: rgba(41, 36, 30, 0.35);
+    max-width: 680px;
+    margin: 0 auto 64px;
+    background-color: rgba(118, 15, 15, 0.85);
     border-radius: var(--radius-md);
-    padding: 20px 28px;
+    padding: 24px 36px;
 }
 
 .featured-item-title {
     font-family: var(--font-title);
-    font-size: 1.7rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 1.9rem;
     color: var(--cream);
     letter-spacing: 0.03em;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .featured-item-desc {
     font-size: 0.95rem;
     color: var(--warm-cream);
+    max-width: 520px;
+    margin: 0 auto;
 }
 
 /* Franchise / Partner With Us Section */
@@ -469,26 +521,27 @@ header {
 }
 
 .franchise-container {
-    max-width: 1280px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: stretch;
 }
 
 .franchise-media {
-    background-color: var(--red-deep);
-    min-height: 360px;
+    background-color: #760F0F;
+    min-height: 440px;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-end;
+    justify-content: flex-start;
     overflow: hidden;
 }
 
 .franchise-media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: left bottom;
 }
 
 .franchise-content {
