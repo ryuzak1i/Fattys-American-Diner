@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
 </head>
 <body>
 <header>
@@ -27,7 +28,7 @@
 
             <!-- Left Group -->
             <li class="nav-left">
-                <a href="#">HOME</a>
+                <a href="#home">HOME</a>
                 <a href="menu.html">MENU</a>
                 <a href="about.html">ABOUT</a>
             </li>
@@ -49,9 +50,9 @@
 <main>
     <!-- Hero Section -->
     <section class="hero-section" id="home">
-        <!-- Layer 1: Background Yellow Squiggly Vector (Top Right) -->
+        <!-- Layer 1: Background Yellow Squiggly SVG (Top Right) -->
         <div class="hero-cheese-vector" aria-hidden="true">
-            <img src="assets/elements/squiggly.svg" alt="">
+            <img src="assets/elements/squiggly.svg" alt="Squiggly Cheese">
         </div>
 
         <!-- Layer 2: Large Background "SAVORY" Text -->
@@ -61,7 +62,7 @@
 
         <!-- Layer 3: Center Hero Visuals (Transparent Cheese Behind + Transparent Smash Burger in Front) -->
         <div class="hero-burger-wrapper">
-            <img class="hero-cheese-splash" src="assets/elements/cheese-splash.svg" alt="" aria-hidden="true">
+            <img class="hero-cheese-splash" src="assets/elements/cheese-splash.svg" alt="Cheese Splash" aria-hidden="true">
             <img class="hero-burger-img" src="assets/menu-items/bacon-burger.png" alt="Fatty's Signature Smash Burger">
         </div>
 
@@ -78,7 +79,7 @@
     <section class="featured-section" id="featured-items">
         <h2 class="featured-heading">
             <i class="fa-solid fa-star"></i>
-            FEATURED ITEMS
+                FEATURED ITEMS
             <i class="fa-solid fa-star"></i>
         </h2>
 
@@ -137,7 +138,10 @@
 <footer class="site-footer">
     <div class="footer-top">
         <div class="footer-brand">
-            <img src="assets/logos/complete-logo.png" alt="Fatty's American Diner Logo">
+            <a id="brand-name" href="#home">
+                <img src="assets/logos/complete-logo.png" alt="Fatty's American Diner Logo">
+            </a>
+
             <div class="footer-socials">
                 <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
                 <a href="https://www.instagram.com/fattysamericandiner" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
