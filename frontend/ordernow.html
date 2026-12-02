@@ -8,7 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="index.js" defer></script>
 </head>
 <body>
@@ -54,14 +56,7 @@
             <!-- Full-Screen Google Map Panel -->
             <div class="order-map-panel">
                 <div class="map-container" id="branch-map" aria-label="Map of Fatty's American Diner branches">
-                    <iframe
-                        id="google-map-frame"
-                        title="Fatty's American Diner Location Map"
-                        src="https://maps.google.com/maps?q=Fatty's%20American%20Diner,%20General%20Trias,%20Cavite&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        allowfullscreen>
-                    </iframe>
+                    <div id="leaflet-map"></div>
                 </div>
             </div>
 
@@ -73,20 +68,15 @@
                         <button type="button" class="toggle-btn" data-mode="delivery" role="tab" aria-selected="false">DELIVERY</button>
                     </div>
 
-                    <div class="branch-search-box">
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <input type="search" id="branch-search" placeholder="Find name or place..." aria-label="Find branch name or place">
-                    </div>
-
                     <div class="branch-cards-list" id="branch-list">
-                        <article class="branch-card" data-branch="gentri" data-map-query="Fatty's American Diner, General Trias, Cavite">
+                        <article class="branch-card" data-branch="gentri" data-lat="14.3860" data-lng="120.8805" data-map-query="Fatty's American Diner, General Trias, Cavite">
                             <h2 class="branch-name">General Trias, Cavite</h2>
                             <p class="branch-address">Fatty's American Diner, General Trias, Cavite</p>
                             <p class="branch-hours">00:00 AM - 00:00 PM</p>
                             <button type="button" class="btn-select-branch">SELECT BRANCH</button>
                         </article>
 
-                        <article class="branch-card" data-branch="vertis" data-map-query="Ayala Malls Vertis, Fatty's American Diner">
+                        <article class="branch-card" data-branch="vertis" data-lat="14.6515" data-lng="121.0372" data-map-query="Ayala Malls Vertis, Fatty's American Diner">
                             <h2 class="branch-name">Ayala Malls Vertis</h2>
                             <p class="branch-address">Ayala Malls Vertis, Fatty's American Diner</p>
                             <p class="branch-hours">00:00 AM - 00:00 PM</p>
@@ -217,8 +207,8 @@
         <div class="footer-links">
             <h4>INFORMATION</h4>
             <ul>
-                <li><a href="index.html#franchising">Franchising</a></li>
-                <li><a href="ordernow.html#locations">Locations & Hours</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+                <li><a href="locations.html">Locations &amp; Hours</a></li>
                 <li><a href="terms.html">Terms & Conditions</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
             </ul>

@@ -48,62 +48,87 @@
 </header>
 
 <main id="about-page">
-    <!-- Hero Section -->
+    <!-- Hero Section: Complete Logo + Short Description (Left) & Food Truck Photo (Right) -->
     <section class="about-hero" id="about-hero">
-        <h1 class="about-page-title">ABOUT US</h1>
+        <div class="about-hero-split">
+            <div class="about-hero-intro">
+                <img class="about-complete-logo" src="assets/logos/complete-logo.png" alt="Fatty's American Diner Logo">
+                <p class="about-hero-desc">
+                    <b>Fatty's American Diner</b>, serving juicy smashed patties, crispy sides, and classic diner comfort food.
+                </p>
+            </div>
 
-        <div class="about-hero-visual">
-            <img class="about-hero-splash" src="" alt="" aria-hidden="true">
-            <img class="about-hero-truck" src="" alt="Fatty's American Diner Food Truck">
+            <div class="about-hero-media">
+                <img src="assets/brand-images/fattys-food.png" alt="Fatty's American Diner Food Truck">
+            </div>
+        </div>
+
+        <div class="checkered-divider descrip-border" aria-hidden="true"></div>
+    </section>
+
+    <!-- Our Journey Timeline Section -->
+    <section class="journey-section" id="our-journey">
+        <h2 class="journey-heading">OUR JOURNEY</h2>
+
+        <div class="journey-timeline">
+            <article class="journey-row">
+                <div class="journey-info">
+                    <h3 class="journey-milestone">1st Branch</h3>
+                    <p class="journey-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> General Trias, Cavite</p>
+                    <p class="journey-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> May 2026</p>
+                </div>
+
+                <div class="journey-node">
+                    <span>2026</span>
+                </div>
+
+                <div class="journey-media">
+                    <img src="assets/brand-images/about_img.jpg" alt="Fatty's American Diner General Trias Branch">
+                </div>
+            </article>
+
+            <article class="journey-row">
+                <div class="journey-info">
+                    <h3 class="journey-milestone">2nd Branch</h3>
+                    <p class="journey-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ayala Malls Vertis</p>
+                    <p class="journey-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> June 2026</p>
+                </div>
+
+                <div class="journey-node">
+                    <span>2026</span>
+                </div>
+
+                <div class="journey-media">
+                    <img src="assets/brand-images/about-img2.jpg" alt="Fatty's American Diner Ayala Malls Vertis Branch">
+                </div>
+            </article>
         </div>
 
         <div class="checkered-divider" aria-hidden="true"></div>
     </section>
 
-    <!-- Our Story Section -->
-    <section class="story-section" id="our-story">
-        <h2 class="about-section-heading">OUR STORY</h2>
-
-        <div class="story-content">
-            <p>
-                Placeholder story for Fatty's American Diner—how the food truck started serving classic American smash burgers, hotdogs, and diner favorites, and grew to serve communities in General Trias, Cavite and Taguig City.
+    <!-- Mission & Vision 2x2 Checkered Full-Bleed Grid -->
+    <section class="about-mv-grid" id="mission-vision">
+        <div class="mv-text-cell">
+            <h2 class="mv-heading">OUR <span class="text-gold">MISSION</span></h2>
+            <p class="mv-desc">
+                To serve honest, flavor-packed American diner classics at fair prices, made fresh to order, with warm service that makes every guest feel at home.
             </p>
         </div>
 
-        <div class="checkered-divider" aria-hidden="true"></div>
-    </section>
-
-    <!-- Mission Section -->
-    <section class="mission-section" id="mission">
-        <div class="about-split-container">
-            <div class="about-split-text">
-                <h2 class="about-section-heading">MISSION</h2>
-                <p>
-                    Placeholder mission statement for Fatty's American Diner—delivering bold, freshly smashed burgers and classic American diner comfort straight from our food trucks.
-                </p>
-            </div>
-
-            <div class="about-split-media">
-                <img src="assets/brand-images/about_img.jpg" alt="Fatty's American Diner Team Serving Customers">
-            </div>
+        <div class="mv-media-cell">
+            <img src="assets/brand-images/about_img.jpg" alt="Fatty's American Diner Team Serving Customers">
         </div>
 
-        <div class="checkered-divider" aria-hidden="true"></div>
-    </section>
+        <div class="mv-media-cell">
+            <img src="assets/brand-images/about-img2.jpg" alt="Fatty's American Diner Food Truck at Night">
+        </div>
 
-    <!-- Vision Section -->
-    <section class="vision-section" id="vision">
-        <div class="about-split-container reverse">
-            <div class="about-split-media">
-                <img src="assets/brand-images/about-img2.jpg" alt="Fatty's American Diner Food Truck at Night">
-            </div>
-
-            <div class="about-split-text">
-                <h2 class="about-section-heading">VISION</h2>
-                <p>
-                    Placeholder vision statement for Fatty's American Diner—becoming the go-to neighborhood food truck diner across Cavite, Metro Manila, and beyond.
-                </p>
-            </div>
+        <div class="mv-text-cell">
+            <h2 class="mv-heading">OUR <span class="text-gold">VISION</span></h2>
+            <p class="mv-desc">
+                To become the favorite smash burger diner in every neighborhood, and to bring the Fatty's experience to new communities through our franchise partners.
+            </p>
         </div>
     </section>
 </main>
@@ -132,8 +157,8 @@
         <div class="footer-links">
             <h4>INFORMATION</h4>
             <ul>
-                <li><a href="index.html#franchising">Franchising</a></li>
-                <li><a href="ordernow.html#locations">Locations & Hours</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+                <li><a href="locations.html">Locations &amp; Hours</a></li>
                 <li><a href="terms.html">Terms & Conditions</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
             </ul>

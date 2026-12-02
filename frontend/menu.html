@@ -94,7 +94,7 @@
 
     <section class="menu-content-wrapper" id="menu-section">
         <aside class="category-filter-bar" aria-label="Filter menu by category">
-            <button type="button" class="filter-btn active" data-category="whats-new" aria-label="What's New">
+            <button type="button" class="filter-btn" data-category="whats-new" aria-label="What's New">
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
                 <span class="filter-label">WHAT'S NEW</span>
             </button>
@@ -121,213 +121,340 @@
         </aside>
 
         <div class="menu-display-area">
-            <h2 class="menu-section-heading" id="category-heading">WHAT'S NEW</h2>
-
-            <div class="menu-cards-grid" id="menu-grid">
-                
-                <!--BURGERS-->
-                <article class="menu-item-card" data-category="burger">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/original-burger.png" alt="Fatty's Original">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Fatty's Original</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Fatty's Original.</p>
+            <!-- ================= WHAT'S NEW ================= -->
+            <section class="menu-category-group" id="cat-whats-new" data-category="whats-new">
+                <h2 class="menu-section-heading">WHAT'S NEW</h2>
+                <div class="menu-cards-grid">
+                    <article class="menu-item-card" data-category="burger">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/chicken-burger.png" alt="XL Hot Honey Chicken Sandwich">
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Fatty's Original to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="menu-item-card" data-category="burger">
-                    <div class="card-image-box">
-                        <span class="item-badge best-seller">BEST SELLER</span>
-                        <img src="assets/menu-items/bacon-burger.png" alt="Fatty's Bacon Original">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Fatty's Bacon Original</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Fatty's Bacon Original.</p>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">XL Hot Honey Chicken Sandwich</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for XL Hot Honey Chicken Sandwich.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add XL Hot Honey Chicken Sandwich to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Fatty's Bacon Original to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="menu-item-card" data-category="burger">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/special-burger.png" alt="Fatty's Special">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Fatty's Special</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Fatty's Special.</p>
+                    <article class="menu-item-card" data-category="sides">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <span class="item-badge best-seller">BEST SELLER</span>
+                            <img src="assets/menu-items/cheesy-jalapeno.png" alt="Cheesy Jalapeno">
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Fatty's Special to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="menu-item-card" data-category="burger">
-                    <div class="card-image-box">
-                        <span class="item-badge new">NEW</span>
-                        <img src="assets/menu-items/chicken-burger.png" alt="XL Hot Honey Chicken Sandwich">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">XL Hot Honey Chicken Sandwich</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for XL Hot Honey Chicken Sandwich.</p>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Cheesy Jalapeno</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Cheesy Jalapeno.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Cheesy Jalapeno to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add XL Hot Honey Chicken Sandwich to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
+                    </article>
 
-                <!--HOTDOGS-->
-                <article class="menu-item-card" data-category="hotdog">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/bacon-hotdog.png" alt="Bacon Wrapped Hotdog">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Bacon Wrapped Hotdog</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Bacon Wrapped Hotdog.</p>
+                    <article class="menu-item-card" data-category="sides">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <span class="item-badge best-seller">BEST SELLER</span>
+                            <img src="assets/menu-items/mozarella-sticks.png" alt="Mozzarella Sticks">
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Bacon Wrapped Hotdog to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <!--SIDES -->
-                <article class="menu-item-card" data-category="sides">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/nacho-supreme.png" alt="Fatty's Nacho Supreme">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Fatty's Nacho Supreme</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Fatty's Nacho Supreme.</p>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Mozzarella Sticks</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Mozzarella Sticks.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Mozzarella Sticks to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Fatty's Nacho Supreme to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="menu-item-card" data-category="sides">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/fries-supreme.png" alt="Fatty's Fries Supreme">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Fatty's Fries Supreme</h3>
-                            <span class="dish-price">₱ 000.00 <small>(Combo with Burger +₱30)</small></span>
-                            <p class="dish-desc">Placeholder description for Fatty's Fries Supreme.</p>
+                    <article class="menu-item-card" data-category="milkshake">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/vanilla-milkshake.png" alt="Vanilla Milkshake">
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Fatty's Fries Supreme to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="menu-item-card" data-category="sides">
-                    <div class="card-image-box">
-                        <span class="item-badge new">NEW</span>
-                        <span class="item-badge best-seller">BEST SELLER</span>
-                        <img src="assets/menu-items/cheesy-jalapeno.png" alt="Cheesy Jalapeno">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Cheesy Jalapeno</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Cheesy Jalapeno.</p>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Vanilla Milkshake</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Vanilla Milkshake.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Vanilla Milkshake to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Cheesy Jalapeno to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="menu-item-card" data-category="sides">
-                    <div class="card-image-box">
-                        <span class="item-badge new">NEW</span>
-                        <span class="item-badge best-seller">BEST SELLER</span>
-                        <img src="assets/menu-items/mozarella-sticks.png" alt="Mozzarella Sticks">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Mozzarella Sticks</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Mozzarella Sticks.</p>
+                    <article class="menu-item-card" data-category="milkshake">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/choco-milkshake.png" alt="Chocolate Milkshake">
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Mozzarella Sticks to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <!-- ================= MILKSHAKES ================= -->
-                <article class="menu-item-card" data-category="milkshake">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/vanilla-milkshake.png" alt="Vanilla Milkshake">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Vanilla Milkshake</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Vanilla Milkshake.</p>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Chocolate Milkshake</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Chocolate Milkshake.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Chocolate Milkshake to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Vanilla Milkshake to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="menu-item-card" data-category="milkshake">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/choco-milkshake.png" alt="Chocolate Milkshake">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Chocolate Milkshake</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Chocolate Milkshake.</p>
+                    <article class="menu-item-card" data-category="milkshake">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/strawberry-milkshake.png" alt="Strawberry Milkshake">
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Chocolate Milkshake to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="menu-item-card" data-category="milkshake">
-                    <div class="card-image-box">
-                        <img src="assets/menu-items/strawberry-milkshake.png" alt="Strawberry Milkshake">
-                    </div>
-                    <div class="card-details">
-                        <div class="card-info">
-                            <h3 class="dish-title">Strawberry Milkshake</h3>
-                            <span class="dish-price">₱ 000.00</span>
-                            <p class="dish-desc">Placeholder description for Strawberry Milkshake.</p>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Strawberry Milkshake</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Strawberry Milkshake.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Strawberry Milkshake to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
                         </div>
-                        <button type="button" class="btn-add-cart" aria-label="Add Strawberry Milkshake to cart">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </article>
+                    </article>
+                </div>
+            </section>
 
-            </div>
+            <!-- ================= BURGERS ================= -->
+            <section class="menu-category-group" id="cat-burger" data-category="burger">
+                <h2 class="menu-section-heading">BURGERS</h2>
+                <div class="menu-cards-grid">
+                    <article class="menu-item-card" data-category="burger">
+                        <div class="card-image-box">
+                            <img src="assets/menu-items/original-burger.png" alt="Fatty's Original">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Fatty's Original</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Fatty's Original.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Fatty's Original to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="burger">
+                        <div class="card-image-box">
+                            <span class="item-badge best-seller">BEST SELLER</span>
+                            <img src="assets/menu-items/bacon-burger.png" alt="Fatty's Bacon Original">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Fatty's Bacon Original</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Fatty's Bacon Original.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Fatty's Bacon Original to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="burger">
+                        <div class="card-image-box">
+                            <img src="assets/menu-items/special-burger.png" alt="Fatty's Special">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Fatty's Special</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Fatty's Special.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Fatty's Special to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="burger">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/chicken-burger.png" alt="XL Hot Honey Chicken Sandwich">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">XL Hot Honey Chicken Sandwich</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for XL Hot Honey Chicken Sandwich.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add XL Hot Honey Chicken Sandwich to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ================= HOTDOGS ================= -->
+            <section class="menu-category-group" id="cat-hotdog" data-category="hotdog">
+                <h2 class="menu-section-heading">HOTDOGS</h2>
+                <div class="menu-cards-grid">
+                    <article class="menu-item-card" data-category="hotdog">
+                        <div class="card-image-box">
+                            <img src="assets/menu-items/bacon-hotdog.png" alt="Bacon Wrapped Hotdog">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Bacon Wrapped Hotdog</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Bacon Wrapped Hotdog.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Bacon Wrapped Hotdog to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ================= SIDES ================= -->
+            <section class="menu-category-group" id="cat-sides" data-category="sides">
+                <h2 class="menu-section-heading">SIDES</h2>
+                <div class="menu-cards-grid">
+                    <article class="menu-item-card" data-category="sides">
+                        <div class="card-image-box">
+                            <img src="assets/menu-items/nacho-supreme.png" alt="Fatty's Nacho Supreme">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Fatty's Nacho Supreme</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Fatty's Nacho Supreme.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Fatty's Nacho Supreme to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="sides">
+                        <div class="card-image-box">
+                            <img src="assets/menu-items/fries-supreme.png" alt="Fatty's Fries Supreme">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Fatty's Fries Supreme</h3>
+                                <span class="dish-price">₱ 000.00 <small>(Combo with Burger +₱30)</small></span>
+                                <p class="dish-desc">Placeholder description for Fatty's Fries Supreme.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Fatty's Fries Supreme to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="sides">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <span class="item-badge best-seller">BEST SELLER</span>
+                            <img src="assets/menu-items/cheesy-jalapeno.png" alt="Cheesy Jalapeno">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Cheesy Jalapeno</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Cheesy Jalapeno.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Cheesy Jalapeno to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="sides">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <span class="item-badge best-seller">BEST SELLER</span>
+                            <img src="assets/menu-items/mozarella-sticks.png" alt="Mozzarella Sticks">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Mozzarella Sticks</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Mozzarella Sticks.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Mozzarella Sticks to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ================= MILKSHAKES ================= -->
+            <section class="menu-category-group" id="cat-milkshake" data-category="milkshake">
+                <h2 class="menu-section-heading">MILKSHAKES</h2>
+                <div class="menu-cards-grid">
+                    <article class="menu-item-card" data-category="milkshake">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/vanilla-milkshake.png" alt="Vanilla Milkshake">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Vanilla Milkshake</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Vanilla Milkshake.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Vanilla Milkshake to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="milkshake">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/choco-milkshake.png" alt="Chocolate Milkshake">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Chocolate Milkshake</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Chocolate Milkshake.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Chocolate Milkshake to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="menu-item-card" data-category="milkshake">
+                        <div class="card-image-box">
+                            <span class="item-badge new">NEW</span>
+                            <img src="assets/menu-items/strawberry-milkshake.png" alt="Strawberry Milkshake">
+                        </div>
+                        <div class="card-details">
+                            <div class="card-info">
+                                <h3 class="dish-title">Strawberry Milkshake</h3>
+                                <span class="dish-price">₱ 000.00</span>
+                                <p class="dish-desc">Placeholder description for Strawberry Milkshake.</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" aria-label="Add Strawberry Milkshake to cart">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </div>
     </section>
 </main>
@@ -356,8 +483,8 @@
         <div class="footer-links">
             <h4>INFORMATION</h4>
             <ul>
-                <li><a href="index.html#franchising">Franchising</a></li>
-                <li><a href="ordernow.html#locations">Locations & Hours</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+                <li><a href="locations.html">Locations &amp; Hours</a></li>
                 <li><a href="terms.html">Terms & Conditions</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
             </ul>

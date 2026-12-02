@@ -57,6 +57,8 @@
 
         <!-- Right: Product Info, Quantity Stepper & Add to Cart -->
         <div class="product-detail-panel">
+            <div id="detail-badges" class="detail-badges"></div>
+
             <div class="detail-header-row">
                 <div>
                     <h1 id="detail-title" class="detail-title">Fatty's Original</h1>
@@ -78,6 +80,23 @@
                 <summary>Ingredients + Allergens <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
                 <p>Contains wheat (brioche bun), dairy (cheddar cheese), egg &amp; soy (signature sauce). Prepared in a kitchen that handles sesame.</p>
             </details>
+
+            <!-- Burger Combo Add-On (shown only for burgers) -->
+            <div id="detail-combo-addon" class="detail-combo-addon" hidden>
+                <h2 class="combo-heading">Yay, you're almost done!</h2>
+                <p class="combo-subtext">Add Fatty's French Fries (+₱30.00) — only available in combo with a burger.</p>
+
+                <div class="combo-item-row">
+                    <img src="assets/menu-items/fries-supreme.png" alt="Fatty's French Fries" class="combo-thumb">
+                    <div class="combo-item-info">
+                        <strong>Fatty's French Fries</strong>
+                        <span>+ ₱ 30.00</span>
+                    </div>
+                    <button type="button" id="btn-add-fries-combo" class="btn-combo-plus" aria-label="Add Fatty's French Fries combo (+₱30.00)">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
 
             <div class="detail-footer-action">
                 <button type="button" id="detail-add-btn" class="btn-detail-add">

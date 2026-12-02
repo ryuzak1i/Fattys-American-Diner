@@ -11,8 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isFirstVisit || isReload) {
             sessionStorage.setItem("fattys_visited", "1");
             const hideLoader = () => pageLoader.classList.add("hidden");
-            window.addEventListener("load", () => setTimeout(hideLoader, 450));
-            setTimeout(hideLoader, 2000);
+            window.addEventListener("load", () => setTimeout(hideLoader, 3200));
+            setTimeout(hideLoader, 4500);
         } else {
             pageLoader.remove();
         }
@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (slider && slides.length > 0) {
             let currentIndex = 0;
+            let autoSlideTimer = null;
 
             const goToSlide = (index) => {
                 currentIndex = (index + slides.length) % slides.length;
@@ -53,13 +54,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             };
 
-            prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
-            nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
+            const resetAutoSlide = () => {
+                if (autoSlideTimer) clearInterval(autoSlideTimer);
+                autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 9000);
+            };
+
+            resetAutoSlide();
+
+            prevBtn?.addEventListener("click", () => {
+                goToSlide(currentIndex - 1);
+                resetAutoSlide();
+            });
+            nextBtn?.addEventListener("click", () => {
+                goToSlide(currentIndex + 1);
+                resetAutoSlide();
+            });
 
             dots.forEach((dot, i) => {
                 dot.addEventListener("click", (e) => {
                     e.preventDefault();
                     goToSlide(i);
+                    resetAutoSlide();
                 });
             });
 
@@ -72,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const deltaX = e.changedTouches[0].clientX - touchStartX;
                 if (Math.abs(deltaX) > 40) {
                     goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+                    resetAutoSlide();
                 }
             }, { passive: true });
         }
@@ -240,15 +256,60 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCartBadges();
 
     /* ======================================================================
-       5. MENU PAGE: CLICKABLE CARDS -> PRODUCT DETAIL & QUICK ADD (+)
+       5. MENU PAGE: CONTINUOUS SCROLL-SPY FILTER BAR, CLICKABLE CARDS & (+)
        ====================================================================== */
     const menuCards = document.querySelectorAll(".menu-item-card");
+    const filterButtons = document.querySelectorAll(".category-filter-bar .filter-btn");
+    const categoryGroups = document.querySelectorAll(".menu-category-group");
+
+    if (filterButtons.length > 0 && categoryGroups.length > 0) {
+        const setActiveFilter = (category) => {
+            filterButtons.forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.category === category);
+            });
+        };
+
+        // Clicking a filter button smoothly scrolls to that category section
+        filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const target = document.getElementById(`cat-${btn.dataset.category}`);
+                if (target) {
+                    setActiveFilter(btn.dataset.category);
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+        });
+
+        // Scroll-spy: nothing selected at the very top; highlights active category on scroll
+        const updateActiveCategoryOnScroll = () => {
+            const triggerY = 220;
+            let currentCategory = null;
+
+            categoryGroups.forEach((group) => {
+                const rect = group.getBoundingClientRect();
+                if (rect.top <= triggerY && rect.bottom > 140) {
+                    currentCategory = group.dataset.category;
+                }
+            });
+
+            setActiveFilter(currentCategory);
+        };
+
+        updateActiveCategoryOnScroll();
+        window.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
+    }
+
     if (menuCards.length > 0) {
         menuCards.forEach((card) => {
             const title = card.querySelector(".dish-title")?.textContent.trim() || "Menu Item";
             const price = card.querySelector(".dish-price")?.textContent.trim() || "₱ 000.00";
             const desc = card.querySelector(".dish-desc")?.textContent.trim() || "";
             const img = card.querySelector(".card-image-box img")?.getAttribute("src") || "";
+            const category = card.dataset.category || "";
+            const badges = Array.from(card.querySelectorAll(".item-badge")).map((b) => ({
+                text: b.textContent.trim(),
+                isBestSeller: b.classList.contains("best-seller")
+            }));
 
             // Quick-add (+) button adds directly to cart & opens side cart drawer
             card.querySelector(".btn-add-cart")?.addEventListener("click", (e) => {
@@ -266,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Clicking anywhere else on the card opens product-detail.html
             card.addEventListener("click", () => {
-                localStorage.setItem("fattys_selected_product", JSON.stringify({ title, price, desc, img }));
+                localStorage.setItem("fattys_selected_product", JSON.stringify({ title, price, desc, img, category, badges }));
                 window.location.href = `product-detail.html?item=${encodeURIComponent(title)}`;
             });
         });
@@ -298,22 +359,63 @@ document.addEventListener("DOMContentLoaded", () => {
         const titleEl = document.getElementById("detail-title");
         const priceEl = document.getElementById("detail-price");
         const descEl = document.getElementById("detail-desc");
+        const badgesEl = document.getElementById("detail-badges");
+        const comboAddonEl = document.getElementById("detail-combo-addon");
+        const comboBtn = document.getElementById("btn-add-fries-combo");
         const qtyValEl = document.getElementById("detail-qty-value");
         const totalEl = document.getElementById("detail-total-price");
+
+        const enlargeTargets = [
+            "fries supreme",
+            "bacon original",
+            "fatty's special",
+            "xl hot honey chicken",
+            "nacho supreme",
+            "mozzarella sticks",
+            "milkshake"
+        ];
+        const lowerTitle = product.title.toLowerCase();
+        const shouldEnlarge = enlargeTargets.some((kw) => lowerTitle.includes(kw));
 
         if (imgEl && product.img) {
             imgEl.src = product.img;
             imgEl.alt = product.title;
+            imgEl.classList.toggle("enlarge-detail", shouldEnlarge);
         }
         if (titleEl) titleEl.textContent = product.title;
         if (priceEl) priceEl.textContent = unitPrice > 0 ? formatPeso(unitPrice) : product.price;
         if (descEl && product.desc) descEl.textContent = product.desc;
+        if (badgesEl) {
+            const badges = Array.isArray(product.badges) ? product.badges : [];
+            badgesEl.innerHTML = badges.map((b) =>
+                `<span class="item-badge${b.isBestSeller ? " best-seller" : ""}">${b.text}</span>`
+            ).join("");
+        }
+
+        // Show Fatty's French Fries (+₱30.00) combo add-on only for burgers
+        const isBurger = product.category === "burger" ||
+            ["original", "special", "chicken sandwich", "burger"].some((kw) => lowerTitle.includes(kw));
+        let includeFriesCombo = false;
+
+        if (comboAddonEl) {
+            comboAddonEl.hidden = !isBurger;
+        }
 
         const syncDetailTotals = () => {
+            const comboAdd = includeFriesCombo ? 30 * qty : 0;
             if (qtyValEl) qtyValEl.textContent = qty;
-            if (totalEl) totalEl.textContent = formatPeso(unitPrice * qty);
+            if (totalEl) totalEl.textContent = formatPeso(unitPrice * qty + comboAdd);
         };
         syncDetailTotals();
+
+        comboBtn?.addEventListener("click", () => {
+            includeFriesCombo = !includeFriesCombo;
+            comboBtn.classList.toggle("added", includeFriesCombo);
+            comboBtn.innerHTML = includeFriesCombo
+                ? '<i class="fa-solid fa-check" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-plus" aria-hidden="true"></i>';
+            syncDetailTotals();
+        });
 
         document.getElementById("detail-qty-minus")?.addEventListener("click", () => {
             if (qty > 1) {
@@ -335,19 +437,65 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 cart.push({ title: product.title, price: formatPeso(unitPrice), qty });
             }
+
+            if (includeFriesCombo) {
+                const comboTitle = "Fatty's French Fries (Combo)";
+                const existingCombo = cart.find((item) => item.title === comboTitle);
+                if (existingCombo) {
+                    existingCombo.qty = (existingCombo.qty || 1) + qty;
+                } else {
+                    cart.push({ title: comboTitle, price: "₱ 30.00", qty });
+                }
+            }
+
             saveCart(cart);
             openCartDrawer();
         });
     }
 
     /* ======================================================================
-       7. ORDER NOW PAGE: GOOGLE MAPS, BRANCH CONFIRMATION & CHECKOUT REVEAL
+       7. ORDER NOW PAGE: GOOGLE MAPS + BURGER PINS, BRANCH CONFIRM & CHECKOUT
        ====================================================================== */
     const branchCards = document.querySelectorAll(".branch-card");
-    const mapFrame = document.getElementById("google-map-frame");
+    const mapContainerEl = document.getElementById("leaflet-map");
     const selectorView = document.getElementById("branch-selector-view");
     const confirmView = document.getElementById("branch-confirm-view");
     let pendingBranchCard = null;
+    let leafletMap = null;
+    const branchMarkers = {};
+
+    // Initialize Leaflet map with Google Maps tiles & custom burger icon pins
+    if (mapContainerEl && typeof L !== "undefined") {
+        leafletMap = L.map("leaflet-map", { zoomControl: true }).setView([14.52, 120.96], 11);
+
+        L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+            maxZoom: 19,
+            attribution: "&copy; Google Maps"
+        }).addTo(leafletMap);
+
+        const burgerPinIcon = L.divIcon({
+            className: "burger-map-marker",
+            html: `<div class="burger-pin-badge"><i class="fa-solid fa-burger"></i></div>`,
+            iconSize: [44, 44],
+            iconAnchor: [22, 44],
+            popupAnchor: [0, -44]
+        });
+
+        branchCards.forEach((card) => {
+            const branchId = card.dataset.branch;
+            const lat = parseFloat(card.dataset.lat);
+            const lng = parseFloat(card.dataset.lng);
+            const name = card.querySelector(".branch-name")?.textContent.trim() || "Fatty's American Diner";
+            const address = card.querySelector(".branch-address")?.textContent.trim() || "";
+
+            if (!isNaN(lat) && !isNaN(lng)) {
+                const marker = L.marker([lat, lng], { icon: burgerPinIcon })
+                    .addTo(leafletMap)
+                    .bindPopup(`<strong>${name}</strong><br>${address}`);
+                branchMarkers[branchId] = marker;
+            }
+        });
+    }
 
     if (branchCards.length > 0) {
         branchCards.forEach((card) => {
@@ -375,9 +523,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 const btn = pendingBranchCard.querySelector(".btn-select-branch");
                 if (btn) btn.textContent = "SELECTED ✓";
 
-                const query = pendingBranchCard.dataset.mapQuery;
-                if (mapFrame && query) {
-                    mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                const branchId = pendingBranchCard.dataset.branch;
+                const lat = parseFloat(pendingBranchCard.dataset.lat);
+                const lng = parseFloat(pendingBranchCard.dataset.lng);
+
+                if (leafletMap && !isNaN(lat) && !isNaN(lng)) {
+                    leafletMap.flyTo([lat, lng], 15, { duration: 0.9 });
+                    branchMarkers[branchId]?.openPopup();
                 }
                 pendingBranchCard = null;
             }
@@ -461,5 +613,62 @@ document.addEventListener("DOMContentLoaded", () => {
             renderCheckoutSummary();
             checkoutSection.scrollIntoView({ behavior: "smooth" });
         }
+    }
+
+    /* ======================================================================
+       8. HOME FEATURED ITEMS CAROUSEL (Cycles cards & updates description)
+       ====================================================================== */
+    const featuredSection = document.getElementById("featured-items");
+    if (featuredSection) {
+        const prevFeaturedBtn = document.getElementById("prev-btn");
+        const nextFeaturedBtn = document.getElementById("next-btn");
+        const prevImg = featuredSection.querySelector(".carousel-card.prev img");
+        const activeImg = featuredSection.querySelector(".carousel-card.active img");
+        const nextImg = featuredSection.querySelector(".carousel-card.next img");
+        const titleEl = featuredSection.querySelector(".featured-item-title");
+        const descEl = featuredSection.querySelector(".featured-item-desc");
+
+        const featuredItems = [
+            {
+                title: "Crispy Mozzarella Sticks",
+                desc: "Golden, crispy mozzarella sticks with a stretchy cheese center, served with our signature marinara dipping sauce.",
+                img: "assets/menu-items/mozarella-sticks.png"
+            },
+            {
+                title: "Hot Honey Crispy Chicken",
+                desc: "Crunchy buttermilk-fried chicken fillet glazed in our signature sweet-heat hot honey sauce, topped with tangy dill pickles on a toasted brioche bun.",
+                img: "assets/menu-items/chicken-burger.png"
+            },
+            {
+                title: "Loaded Diner Fries",
+                desc: "Crispy golden fries loaded with smashed burger bits, smoky bacon, warm cheese sauce, and Fatty's signature Love Sauce.",
+                img: "assets/menu-items/fries-supreme.png"
+            }
+        ];
+
+        let activeIdx = 1; // Starts on Hot Honey Crispy Chicken
+
+        const renderFeatured = () => {
+            const total = featuredItems.length;
+            const prevItem = featuredItems[(activeIdx - 1 + total) % total];
+            const activeItem = featuredItems[activeIdx];
+            const nextItem = featuredItems[(activeIdx + 1) % total];
+
+            if (prevImg) { prevImg.src = prevItem.img; prevImg.alt = prevItem.title; }
+            if (activeImg) { activeImg.src = activeItem.img; activeImg.alt = activeItem.title; }
+            if (nextImg) { nextImg.src = nextItem.img; nextImg.alt = nextItem.title; }
+            if (titleEl) titleEl.textContent = activeItem.title;
+            if (descEl) descEl.textContent = activeItem.desc;
+        };
+
+        prevFeaturedBtn?.addEventListener("click", () => {
+            activeIdx = (activeIdx - 1 + featuredItems.length) % featuredItems.length;
+            renderFeatured();
+        });
+
+        nextFeaturedBtn?.addEventListener("click", () => {
+            activeIdx = (activeIdx + 1) % featuredItems.length;
+            renderFeatured();
+        });
     }
 });
