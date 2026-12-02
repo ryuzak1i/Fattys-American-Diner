@@ -87,10 +87,19 @@ textarea {
    ========================================================================== */
 @keyframes checkerScrollRight {
     from {
-        background-position: 0 0, 0 40px, 40px -40px, -40px 0;
+        background-position-x: 0;
     }
     to {
-        background-position: 80px 0, 80px 40px, 120px -40px, 40px 0;
+        background-position-x: 1205px;
+    }
+}
+
+@keyframes checkerScrollLeft {
+    from {
+        background-position-x: 1205px;
+    }
+    to {
+        background-position-x: 0;
     }
 }
 
@@ -98,14 +107,15 @@ textarea {
     width: 100%;
     height: 80px;
     background-color: var(--cream);
-    background-image:
-        linear-gradient(45deg, var(--red-bright) 25%, transparent 25%),
-        linear-gradient(-45deg, var(--red-bright) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--red-bright) 75%),
-        linear-gradient(-45deg, transparent 75%, var(--red-bright) 75%);
-    background-size: 80px 80px;
-    background-position: 0 0, 0 40px, 40px -40px, -40px 0;
-    animation: checkerScrollRight 2.5s linear infinite;
+    background-image: url("assets/elements/checkered-border.svg");
+    background-repeat: repeat-x;
+    background-size: 1205px 80px;
+    background-position: 0 0;
+    animation: checkerScrollRight 15s linear infinite;
+}
+
+.checkered-divider.checker-left {
+    animation: checkerScrollLeft 15s linear infinite;
 }
 
 #brand-logo {
@@ -277,14 +287,16 @@ header.scrolled::before {
     padding: 6px 26px;
     border-radius: var(--radius-pill);
     border: 2px solid rgba(255, 250, 238, 0.3);
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .nav-right a:not(.cart-icon-link):hover,
 .nav-right a:not(.cart-icon-link).active {
     background-color: var(--cream);
     color: var(--red-deep);
-    border-color: var(--cream);
+    border-color: var(--charcoal);
+    transform: translateY(-3px) scale(1.1) rotate(-3deg);
+    box-shadow: 4px 5px 0 var(--charcoal);
 }
 
 body:has(#menu-page) header:not(.scrolled) .nav-right a:not(.cart-icon-link),
@@ -299,6 +311,8 @@ body:has(#about-page) header:not(.scrolled) .nav-right a:not(.cart-icon-link):ho
     background-color: var(--diner-gold);
     color: var(--charcoal);
     border-color: var(--charcoal);
+    transform: translateY(-3px) scale(1.1) rotate(-3deg);
+    box-shadow: 4px 5px 0 var(--charcoal);
 }
 
 header.scrolled .nav-right a:not(.cart-icon-link) {
@@ -312,6 +326,8 @@ header.scrolled .nav-right a:not(.cart-icon-link).active {
     background-color: var(--diner-gold);
     color: var(--charcoal);
     border-color: var(--charcoal);
+    transform: translateY(-3px) scale(1.1) rotate(-3deg);
+    box-shadow: 4px 5px 0 var(--charcoal);
 }
 
 .cart-icon-link {
@@ -323,8 +339,15 @@ header.scrolled .nav-right a:not(.cart-icon-link).active {
 }
 
 .cart-icon-link:hover {
-    color: var(--diner-gold);
+    color: var(--cream);
     transform: scale(1.08);
+}
+
+body:has(#menu-page) .cart-icon-link:hover,
+body:has(#about-page) .cart-icon-link:hover,
+body:has(#order-page) .cart-icon-link:hover,
+header.scrolled .cart-icon-link:hover {
+    color: var(--diner-gold);
 }
 
 .cart-badge {
@@ -347,10 +370,16 @@ header.scrolled .nav-right a:not(.cart-icon-link).active {
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
+body:has(#menu-page) .cart-icon-link,
+body:has(#about-page) .cart-icon-link,
+body:has(#order-page) .cart-icon-link,
 header.scrolled .cart-icon-link {
     color: var(--cream);
 }
 
+body:has(#menu-page) .cart-badge,
+body:has(#about-page) .cart-badge,
+body:has(#order-page) .cart-badge,
 header.scrolled .cart-badge {
     background-color: var(--cream);
     color: var(--red-deep);
@@ -464,12 +493,16 @@ header.scrolled .cart-badge {
     align-items: center;
     justify-content: center;
     text-align: center;
-    box-shadow: 0 10px 24px rgba(41, 36, 30, 0.38);
-    transition: transform 0.2s ease;
+    border: 4px solid var(--charcoal);
+    box-shadow: 6px 8px 0 var(--charcoal);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .hero-circle-cta:hover {
-    transform: scale(1.06) rotate(-4deg);
+    background-color: var(--cream);
+    color: var(--red-deep);
+    transform: translateY(-4px) scale(1.06) rotate(-3deg);
+    box-shadow: 8px 9px 0 var(--charcoal);
 }
 
 /* Featured Section */
@@ -482,13 +515,13 @@ header.scrolled .cart-badge {
 .featured-heading {
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-size: clamp(3rem, 6.5vw, 5rem);
     color: var(--cream);
     letter-spacing: 0.04em;
     display: inline-flex;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 44px;
+    gap: 22px;
+    margin-bottom: 48px;
     padding: 0 24px;
 }
 
@@ -532,32 +565,32 @@ header.scrolled .cart-badge {
     background-color: #e67e00;
     border-radius: var(--radius-md);
     padding: 16px;
-    width: 240px;
-    height: 270px;
+    width: 260px;
+    height: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0.88;
+    opacity: 0.72;
     position: relative;
     z-index: 1;
     overflow: visible;
 }
 
 .carousel-card.prev {
-    margin-right: -28px;
+    margin-right: -44px;
 }
 
 .carousel-card.next {
-    margin-left: -28px;
+    margin-left: -44px;
 }
 
 .carousel-card.active {
     background-color: var(--diner-gold);
-    width: 290px;
-    height: 330px;
+    width: 340px;
+    height: 400px;
     opacity: 1;
-    z-index: 2;
-    box-shadow: 0 12px 28px rgba(41, 36, 30, 0.28);
+    z-index: 3;
+    box-shadow: 0 18px 36px rgba(20, 4, 4, 0.45);
 }
 
 .carousel-card img {
@@ -566,6 +599,12 @@ header.scrolled .cart-badge {
     max-height: 105%;
     object-fit: contain;
     filter: drop-shadow(0 10px 18px rgba(41, 36, 30, 0.35));
+}
+
+.carousel-card.active img {
+    width: 132%;
+    max-height: 120%;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
 }
 
 .featured-info-box {
@@ -689,7 +728,7 @@ header.scrolled .cart-badge {
 .slider img {
     width: 100%;
     height: auto;
-    max-height: 75vh;
+    max-height: 68vh;
     flex: 0 0 100%;
     object-fit: contain;
 }
@@ -730,7 +769,7 @@ header.scrolled .cart-badge {
 
 .hero-overlay {
     position: absolute;
-    bottom: 48px;
+    bottom: 64px;
     left: 96px;
     z-index: 4;
 }
@@ -758,7 +797,7 @@ header.scrolled .cart-badge {
 
 .slider-nav {
     position: absolute;
-    bottom: 20px;
+    bottom: 48px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
@@ -794,47 +833,53 @@ header.scrolled .cart-badge {
 }
 
 .menu-content-wrapper {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 48px 24px 72px;
+    width: 100%;
+    max-width: 100%;
+    margin: -36px auto 0;
+    padding: 52px max(24px, calc((100% - 1180px) / 2)) 72px;
+    background: radial-gradient(ellipse 68% 65% at 50% 50%, var(--red-bright) 0%, var(--red-deep) 68%, #140404 100%);
+    border-radius: 56px 56px 0 0;
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 5;
     display: grid;
-    grid-template-columns: 72px 1fr;
-    gap: 24px 32px;
+    grid-template-columns: 84px 1fr;
+    gap: 24px 36px;
     align-items: start;
 }
 
 .category-filter-bar {
     position: sticky;
     top: 132px;
-    width: 72px;
+    width: 84px;
     background-color: var(--cream);
     border: 2px solid var(--diner-gold);
     border-radius: var(--radius-pill);
-    padding: 14px 10px;
+    padding: 28px 14px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 28px;
     box-shadow: var(--shadow-card);
     overflow: visible;
     z-index: 10;
 }
 
 .filter-btn {
-    min-width: 48px;
-    width: 48px;
-    height: 48px;
+    min-width: 54px;
+    width: 54px;
+    height: 54px;
     border-radius: var(--radius-pill);
     border: none;
     background: transparent;
     color: var(--red-deep);
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
-    padding: 0 13px;
-    gap: 10px;
+    padding: 0 15px;
+    gap: 12px;
     overflow: hidden;
     white-space: nowrap;
     transition: width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -890,45 +935,53 @@ header.scrolled .cart-badge {
 
 .menu-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
 }
 
 .menu-item-card {
     background-color: rgba(41, 36, 30, 0.22);
     border-radius: var(--radius-md);
-    padding: 16px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .card-image-box {
     position: relative;
     background-color: var(--warm-cream);
     border-radius: var(--radius-md);
-    height: 190px;
+    height: 290px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 6px;
     overflow: hidden;
 }
 
 .card-image-box img {
-    max-height: 100%;
+    width: 92%;
+    height: 92%;
+    max-height: 92%;
     object-fit: contain;
+    transform: scale(1.08);
+}
+
+.card-image-box img[src*="fries-supreme"] {
+    transform: scale(1.24);
 }
 
 .item-badge {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
     font-family: var(--font-nav);
-    font-size: 0.9rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 3px 10px;
+    letter-spacing: 0.08em;
+    padding: 6px 16px;
     border-radius: var(--radius-pill);
     background-color: var(--red-bright);
     color: var(--cream);
@@ -2009,6 +2062,7 @@ header.scrolled .cart-badge {
 
     .category-filter-bar {
         position: static;
+        width: 100%;
         flex-direction: row;
         justify-content: center;
     }
@@ -2023,7 +2077,8 @@ header.scrolled .cart-badge {
         display: none;
     }
 
-    .kpi-cards-grid {
+    .kpi-cards-grid,
+    .menu-cards-grid {
         grid-template-columns: 1fr;
     }
 }
