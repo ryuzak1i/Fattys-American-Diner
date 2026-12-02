@@ -1,5 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Sticky navbar scroll state
+    /* ======================================================================
+       1. PAGE LOADING SCREEN (Home page only on initial visit or reload)
+       ====================================================================== */
+    const pageLoader = document.getElementById("page-loader");
+    if (pageLoader) {
+        const navEntry = performance.getEntriesByType("navigation")[0];
+        const isReload = navEntry && navEntry.type === "reload";
+        const isFirstVisit = !sessionStorage.getItem("fattys_visited");
+
+        if (isFirstVisit || isReload) {
+            sessionStorage.setItem("fattys_visited", "1");
+            const hideLoader = () => pageLoader.classList.add("hidden");
+            window.addEventListener("load", () => setTimeout(hideLoader, 450));
+            setTimeout(hideLoader, 2000);
+        } else {
+            pageLoader.remove();
+        }
+    }
+
+    /* ======================================================================
+       2. STICKY NAVBAR SCROLL STATE (Slides in --red-deep background)
+       ====================================================================== */
     const header = document.querySelector("header");
     if (header) {
         const updateHeaderState = () => {
@@ -10,7 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", updateHeaderState, { passive: true });
     }
 
-    // Menu hero carousel (arrows, dots, and touch swipe)
+    /* ======================================================================
+       3. MENU HERO CAROUSEL (Side arrows, bottom dots, and touch swipe)
+       ====================================================================== */
     const sliderWrapper = document.querySelector(".slider-wrapper");
     if (sliderWrapper) {
         const slider = sliderWrapper.querySelector(".slider");
@@ -51,6 +74,392 @@ document.addEventListener("DOMContentLoaded", () => {
                     goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
                 }
             }, { passive: true });
+        }
+    }
+
+    /* ======================================================================
+       4. CART STATE & GLOBAL RIGHT-SIDE CART DRAWER (All public pages)
+       ====================================================================== */
+    const parsePrice = (priceStr) => {
+        const match = String(priceStr || "").replace(/,/g, "").match(/\d+(\.\d+)?/);
+        return match ? parseFloat(match[0]) : 0;
+    };
+
+    const formatPeso = (amount) => `₱ ${Number(amount || 0).toFixed(2)}`;
+
+    const getCart = () => {
+        try {
+            return JSON.parse(localStorage.getItem("fattys_cart") || "[]");
+        } catch {
+            return [];
+        }
+    };
+
+    const saveCart = (cart) => {
+        localStorage.setItem("fattys_cart", JSON.stringify(cart));
+        updateCartBadges();
+        renderCartDrawer();
+        renderCheckoutSummary();
+    };
+
+    const updateCartBadges = () => {
+        const count = getCart().reduce((sum, item) => sum + (item.qty || 1), 0);
+        document.querySelectorAll(".cart-badge").forEach((badge) => {
+            badge.textContent = count;
+        });
+    };
+
+    // Inject the right-side cart drawer & backdrop once on any page with a cart icon
+    let cartDrawer = document.getElementById("cart-drawer");
+    let cartBackdrop = document.getElementById("cart-backdrop");
+
+    if (!cartDrawer && document.querySelector(".cart-icon-link")) {
+        cartBackdrop = document.createElement("div");
+        cartBackdrop.id = "cart-backdrop";
+        cartBackdrop.className = "cart-backdrop";
+
+        cartDrawer = document.createElement("aside");
+        cartDrawer.id = "cart-drawer";
+        cartDrawer.className = "cart-drawer";
+        cartDrawer.setAttribute("aria-label", "Shopping Bag");
+        cartDrawer.innerHTML = `
+            <div class="cart-drawer-header">
+                <h2>YOUR BAG</h2>
+                <button type="button" id="close-cart-drawer" class="cart-drawer-close" aria-label="Close Bag">&times;</button>
+            </div>
+            <div id="drawer-items-list" class="cart-drawer-items"></div>
+            <div class="cart-drawer-footer">
+                <div class="drawer-subtotal-row">
+                    <span>Subtotal</span>
+                    <strong id="drawer-subtotal">₱ 0.00</strong>
+                </div>
+                <button type="button" id="drawer-checkout-btn" class="btn-drawer-checkout">CHECKOUT</button>
+            </div>
+        `;
+        document.body.appendChild(cartBackdrop);
+        document.body.appendChild(cartDrawer);
+    }
+
+    const openCartDrawer = () => {
+        renderCartDrawer();
+        cartDrawer?.classList.add("open");
+        cartBackdrop?.classList.add("open");
+    };
+
+    const closeCartDrawer = () => {
+        cartDrawer?.classList.remove("open");
+        cartBackdrop?.classList.remove("open");
+    };
+
+    function renderCartDrawer() {
+        const listEl = document.getElementById("drawer-items-list");
+        const subtotalEl = document.getElementById("drawer-subtotal");
+        const checkoutBtn = document.getElementById("drawer-checkout-btn");
+        if (!listEl || !subtotalEl) return;
+
+        const cart = getCart();
+        if (cart.length === 0) {
+            listEl.innerHTML = `<p class="drawer-empty-msg">Your bag is currently empty. <a href="menu.html">Browse the Menu</a> to add items.</p>`;
+            subtotalEl.textContent = formatPeso(0);
+            if (checkoutBtn) checkoutBtn.disabled = true;
+            return;
+        }
+
+        if (checkoutBtn) checkoutBtn.disabled = false;
+        let subtotal = 0;
+
+        listEl.innerHTML = cart.map((item, idx) => {
+            const unitPrice = parsePrice(item.price);
+            subtotal += unitPrice * (item.qty || 1);
+            return `
+                <div class="drawer-item" data-index="${idx}">
+                    <div class="drawer-item-info">
+                        <strong>${item.title}</strong>
+                        <span>${formatPeso(unitPrice)}</span>
+                    </div>
+                    <div class="drawer-item-controls">
+                        <button type="button" class="drawer-qty-minus" aria-label="Decrease quantity">−</button>
+                        <span>${item.qty || 1}</span>
+                        <button type="button" class="drawer-qty-plus" aria-label="Increase quantity">+</button>
+                        <button type="button" class="drawer-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        subtotalEl.textContent = formatPeso(subtotal);
+
+        listEl.querySelectorAll(".drawer-item").forEach((row) => {
+            const idx = Number(row.dataset.index);
+            row.querySelector(".drawer-qty-minus")?.addEventListener("click", () => {
+                const updated = getCart();
+                if (updated[idx].qty > 1) {
+                    updated[idx].qty -= 1;
+                } else {
+                    updated.splice(idx, 1);
+                }
+                saveCart(updated);
+            });
+            row.querySelector(".drawer-qty-plus")?.addEventListener("click", () => {
+                const updated = getCart();
+                updated[idx].qty = (updated[idx].qty || 1) + 1;
+                saveCart(updated);
+            });
+            row.querySelector(".drawer-item-remove")?.addEventListener("click", () => {
+                const updated = getCart();
+                updated.splice(idx, 1);
+                saveCart(updated);
+            });
+        });
+    }
+
+    // Open/close drawer listeners
+    document.querySelectorAll(".cart-icon-link").forEach((link) => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            openCartDrawer();
+        });
+    });
+
+    document.getElementById("close-cart-drawer")?.addEventListener("click", closeCartDrawer);
+    cartBackdrop?.addEventListener("click", closeCartDrawer);
+
+    // Checkout button inside the side cart drawer
+    document.getElementById("drawer-checkout-btn")?.addEventListener("click", () => {
+        const checkoutSection = document.getElementById("checkout");
+        if (checkoutSection) {
+            checkoutSection.hidden = false;
+            renderCheckoutSummary();
+            closeCartDrawer();
+            checkoutSection.scrollIntoView({ behavior: "smooth" });
+        } else {
+            window.location.href = "ordernow.html?checkout=1#checkout";
+        }
+    });
+
+    updateCartBadges();
+
+    /* ======================================================================
+       5. MENU PAGE: CLICKABLE CARDS -> PRODUCT DETAIL & QUICK ADD (+)
+       ====================================================================== */
+    const menuCards = document.querySelectorAll(".menu-item-card");
+    if (menuCards.length > 0) {
+        menuCards.forEach((card) => {
+            const title = card.querySelector(".dish-title")?.textContent.trim() || "Menu Item";
+            const price = card.querySelector(".dish-price")?.textContent.trim() || "₱ 000.00";
+            const desc = card.querySelector(".dish-desc")?.textContent.trim() || "";
+            const img = card.querySelector(".card-image-box img")?.getAttribute("src") || "";
+
+            // Quick-add (+) button adds directly to cart & opens side cart drawer
+            card.querySelector(".btn-add-cart")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const cart = getCart();
+                const existing = cart.find((item) => item.title === title);
+                if (existing) {
+                    existing.qty = (existing.qty || 1) + 1;
+                } else {
+                    cart.push({ title, price, qty: 1 });
+                }
+                saveCart(cart);
+                openCartDrawer();
+            });
+
+            // Clicking anywhere else on the card opens product-detail.html
+            card.addEventListener("click", () => {
+                localStorage.setItem("fattys_selected_product", JSON.stringify({ title, price, desc, img }));
+                window.location.href = `product-detail.html?item=${encodeURIComponent(title)}`;
+            });
+        });
+    }
+
+    /* ======================================================================
+       6. PRODUCT DETAIL PAGE: LOAD ITEM, QUANTITY STEPPER & ADD TO CART
+       ====================================================================== */
+    const detailPage = document.getElementById("product-detail-page");
+    if (detailPage) {
+        let product = {
+            title: "Fatty's Original",
+            price: "₱ 200.00",
+            desc: "Single smashed beef patty, melted cheddar cheese, onions, tangy pickles, and Fatty's signature Love Sauce.",
+            img: "assets/menu-items/original-burger.png"
+        };
+
+        try {
+            const saved = JSON.parse(localStorage.getItem("fattys_selected_product") || "null");
+            if (saved && saved.title) product = saved;
+        } catch {
+            // Keep default product
+        }
+
+        const unitPrice = parsePrice(product.price) || 200;
+        let qty = 1;
+
+        const imgEl = document.getElementById("detail-img");
+        const titleEl = document.getElementById("detail-title");
+        const priceEl = document.getElementById("detail-price");
+        const descEl = document.getElementById("detail-desc");
+        const qtyValEl = document.getElementById("detail-qty-value");
+        const totalEl = document.getElementById("detail-total-price");
+
+        if (imgEl && product.img) {
+            imgEl.src = product.img;
+            imgEl.alt = product.title;
+        }
+        if (titleEl) titleEl.textContent = product.title;
+        if (priceEl) priceEl.textContent = unitPrice > 0 ? formatPeso(unitPrice) : product.price;
+        if (descEl && product.desc) descEl.textContent = product.desc;
+
+        const syncDetailTotals = () => {
+            if (qtyValEl) qtyValEl.textContent = qty;
+            if (totalEl) totalEl.textContent = formatPeso(unitPrice * qty);
+        };
+        syncDetailTotals();
+
+        document.getElementById("detail-qty-minus")?.addEventListener("click", () => {
+            if (qty > 1) {
+                qty -= 1;
+                syncDetailTotals();
+            }
+        });
+
+        document.getElementById("detail-qty-plus")?.addEventListener("click", () => {
+            qty += 1;
+            syncDetailTotals();
+        });
+
+        document.getElementById("detail-add-btn")?.addEventListener("click", () => {
+            const cart = getCart();
+            const existing = cart.find((item) => item.title === product.title);
+            if (existing) {
+                existing.qty = (existing.qty || 1) + qty;
+            } else {
+                cart.push({ title: product.title, price: formatPeso(unitPrice), qty });
+            }
+            saveCart(cart);
+            openCartDrawer();
+        });
+    }
+
+    /* ======================================================================
+       7. ORDER NOW PAGE: GOOGLE MAPS, BRANCH CONFIRMATION & CHECKOUT REVEAL
+       ====================================================================== */
+    const branchCards = document.querySelectorAll(".branch-card");
+    const mapFrame = document.getElementById("google-map-frame");
+    const selectorView = document.getElementById("branch-selector-view");
+    const confirmView = document.getElementById("branch-confirm-view");
+    let pendingBranchCard = null;
+
+    if (branchCards.length > 0) {
+        branchCards.forEach((card) => {
+            card.addEventListener("click", () => {
+                // If already active, no confirmation needed
+                if (card.classList.contains("active")) return;
+
+                // Show branch change confirmation inside the right side tab
+                pendingBranchCard = card;
+                if (selectorView && confirmView) {
+                    selectorView.hidden = true;
+                    confirmView.hidden = false;
+                }
+            });
+        });
+
+        document.getElementById("confirm-branch-yes")?.addEventListener("click", () => {
+            if (pendingBranchCard) {
+                branchCards.forEach((c) => {
+                    c.classList.remove("active");
+                    const btn = c.querySelector(".btn-select-branch");
+                    if (btn) btn.textContent = "SELECT BRANCH";
+                });
+                pendingBranchCard.classList.add("active");
+                const btn = pendingBranchCard.querySelector(".btn-select-branch");
+                if (btn) btn.textContent = "SELECTED ✓";
+
+                const query = pendingBranchCard.dataset.mapQuery;
+                if (mapFrame && query) {
+                    mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                }
+                pendingBranchCard = null;
+            }
+            if (selectorView && confirmView) {
+                confirmView.hidden = true;
+                selectorView.hidden = false;
+            }
+        });
+
+        document.getElementById("confirm-branch-cancel")?.addEventListener("click", () => {
+            pendingBranchCard = null;
+            if (selectorView && confirmView) {
+                confirmView.hidden = true;
+                selectorView.hidden = false;
+            }
+        });
+    }
+
+    // Pickup / Delivery toggle buttons
+    const fulfillmentBtns = document.querySelectorAll(".fulfillment-toggle .toggle-btn");
+    fulfillmentBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            fulfillmentBtns.forEach((b) => {
+                b.classList.remove("active");
+                b.setAttribute("aria-selected", "false");
+            });
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+        });
+    });
+
+    // Branch search filter
+    const branchSearch = document.getElementById("branch-search");
+    if (branchSearch && branchCards.length > 0) {
+        branchSearch.addEventListener("input", () => {
+            const term = branchSearch.value.trim().toLowerCase();
+            branchCards.forEach((card) => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(term) ? "" : "none";
+            });
+        });
+    }
+
+    // Render checkout summary & reveal #checkout when navigated from basket Checkout
+    function renderCheckoutSummary() {
+        const cartItemsEl = document.getElementById("cart-items");
+        const subtotalEl = document.getElementById("cart-subtotal");
+        const totalEl = document.getElementById("cart-total");
+        if (!cartItemsEl || !subtotalEl || !totalEl) return;
+
+        const cart = getCart();
+        if (cart.length === 0) {
+            cartItemsEl.innerHTML = `<p class="cart-empty-msg">Your bag is currently empty. <a href="menu.html">Browse the Menu</a> to add items.</p>`;
+            subtotalEl.textContent = formatPeso(0);
+            totalEl.textContent = formatPeso(0);
+            return;
+        }
+
+        let subtotal = 0;
+        cartItemsEl.innerHTML = cart.map((item) => {
+            const unitPrice = parsePrice(item.price);
+            const lineTotal = unitPrice * (item.qty || 1);
+            subtotal += lineTotal;
+            return `
+                <div class="total-row">
+                    <span>${item.title} × ${item.qty || 1}</span>
+                    <span>${formatPeso(lineTotal)}</span>
+                </div>
+            `;
+        }).join("");
+
+        subtotalEl.textContent = formatPeso(subtotal);
+        totalEl.textContent = formatPeso(subtotal);
+    }
+
+    const checkoutSection = document.getElementById("checkout");
+    if (checkoutSection) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("checkout") === "1") {
+            checkoutSection.hidden = false;
+            renderCheckoutSummary();
+            checkoutSection.scrollIntoView({ behavior: "smooth" });
         }
     }
 });

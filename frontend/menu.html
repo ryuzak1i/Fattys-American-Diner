@@ -56,20 +56,33 @@
             </button>
 
             <div class="slider">
-                <img id="slide-1" src="assets/brand-images/xl-chix-burger-menu.png" alt="XL Hot Honey Chicken Sandwich">
-                <img id="slide-2" src="assets/brand-images/mozza-menu.png" alt="Crispy Mozzarella Sticks">
-                <img id="slide-3" src="assets/brand-images/jalapeno-bomb-menu.png" alt="Cheesy Jalapeno Bombs">
+                <div class="slide-item" id="slide-1">
+                    <img src="assets/brand-images/xl-chix-burger-menu.png" alt="XL Hot Honey Chicken Sandwich">
+                    <div class="slide-promo-box promo-left">
+                        <h2 class="promo-title">XL Hot Honey Chicken Sandwich</h2>
+                        <p class="promo-desc">Crispy buttermilk chicken glazed in sweet-heat hot honey with tangy pickles on a toasted brioche bun.</p>
+                        <a href="#menu-section" class="shop-button">Try Now</a>
+                    </div>
+                </div>
+
+                <div class="slide-item" id="slide-2">
+                    <img src="assets/brand-images/mozza-menu.png" alt="Crispy Mozzarella Sticks">
+                    <a href="#menu-section" class="shop-button slide-only-cta">Try Now</a>
+                </div>
+
+                <div class="slide-item" id="slide-3">
+                    <img src="assets/brand-images/jalapeno-bomb-menu.png" alt="Cheesy Jalapeno Bombs">
+                    <div class="slide-promo-box promo-right">
+                        <h2 class="promo-title">Cheesy Jalapeno Bombs</h2>
+                        <p class="promo-desc">Golden crispy bites stuffed with rich creamy cheese and a bold kick of jalapeno heat.</p>
+                        <a href="#menu-section" class="shop-button">Try Now</a>
+                    </div>
+                </div>
             </div>
 
             <button type="button" class="slider-arrow next" aria-label="Next slide">
                 <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
             </button>
-
-            <div class="hero-overlay">
-                <div class="button-container">
-                    <a href="#menu-section" class="shop-button">MUST TRY</a>
-                </div>
-            </div>
 
             <div class="slider-nav">
                 <a href="#slide-1" class="active" data-slide="0" aria-label="Slide 1"></a>
@@ -80,8 +93,6 @@
     </section>
 
     <section class="menu-content-wrapper" id="menu-section">
-        <h1 class="menu-page-title">MENU</h1>
-
         <aside class="category-filter-bar" aria-label="Filter menu by category">
             <button type="button" class="filter-btn active" data-category="whats-new" aria-label="What's New">
                 <i class="fa-solid fa-star" aria-hidden="true"></i>

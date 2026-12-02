@@ -48,62 +48,70 @@
 </header>
 
 <main id="order-page">
-    <!-- Order Now Hero Banner -->
-    <section class="order-hero" id="order-now">
-        <h1 class="order-page-title">ORDER NOW</h1>
-    </section>
-
-    <!-- Branch Locator & Fulfillment Section -->
+    <!-- Branch Locator & Full-Screen Map Section -->
     <section class="locations-section" id="locations">
         <div class="order-locator-container">
-            <!-- Left: Map Panel -->
+            <!-- Full-Screen Google Map Panel -->
             <div class="order-map-panel">
                 <div class="map-container" id="branch-map" aria-label="Map of Fatty's American Diner branches">
-                    <img src="" alt="Map showing Fatty's American Diner branches in General Trias, Cavite and Taguig City">
-                    <button type="button" class="map-pin active" data-branch="gentri" aria-label="General Trias, Cavite Branch Pin">
-                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="map-pin" data-branch="taguig" aria-label="Taguig City Branch Pin">
-                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                    </button>
+                    <iframe
+                        id="google-map-frame"
+                        title="Fatty's American Diner Location Map"
+                        src="https://maps.google.com/maps?q=Fatty's%20American%20Diner,%20General%20Trias,%20Cavite&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
                 </div>
             </div>
 
-            <!-- Right: Fulfillment Toggle, Search & Branch Cards -->
-            <div class="order-branch-panel">
-                <div class="fulfillment-toggle" role="tablist" aria-label="Order fulfillment method">
-                    <button type="button" class="toggle-btn active" data-mode="pickup" role="tab" aria-selected="true">PICK-UP</button>
-                    <button type="button" class="toggle-btn" data-mode="delivery" role="tab" aria-selected="false">DELIVERY</button>
+            <!-- Right: Sticky Fulfillment, Branch List & Branch Switch Confirmation -->
+            <aside class="order-branch-panel" aria-label="Branch and Fulfillment Selection">
+                <div id="branch-selector-view">
+                    <div class="fulfillment-toggle" role="tablist" aria-label="Order fulfillment method">
+                        <button type="button" class="toggle-btn active" data-mode="pickup" role="tab" aria-selected="true">PICK-UP</button>
+                        <button type="button" class="toggle-btn" data-mode="delivery" role="tab" aria-selected="false">DELIVERY</button>
+                    </div>
+
+                    <div class="branch-search-box">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="branch-search" placeholder="Find name or place..." aria-label="Find branch name or place">
+                    </div>
+
+                    <div class="branch-cards-list" id="branch-list">
+                        <article class="branch-card" data-branch="gentri" data-map-query="Fatty's American Diner, General Trias, Cavite">
+                            <h2 class="branch-name">General Trias, Cavite</h2>
+                            <p class="branch-address">Fatty's American Diner, General Trias, Cavite</p>
+                            <p class="branch-hours">00:00 AM - 00:00 PM</p>
+                            <button type="button" class="btn-select-branch">SELECT BRANCH</button>
+                        </article>
+
+                        <article class="branch-card" data-branch="vertis" data-map-query="Ayala Malls Vertis, Fatty's American Diner">
+                            <h2 class="branch-name">Ayala Malls Vertis</h2>
+                            <p class="branch-address">Ayala Malls Vertis, Fatty's American Diner</p>
+                            <p class="branch-hours">00:00 AM - 00:00 PM</p>
+                            <button type="button" class="btn-select-branch">SELECT BRANCH</button>
+                        </article>
+                    </div>
                 </div>
 
-                <div class="branch-search-box">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <input type="search" id="branch-search" placeholder="Find name or place..." aria-label="Find branch name or place">
+                <!-- Branch Switch Confirmation View (shown when changing branch) -->
+                <div id="branch-confirm-view" class="branch-confirm-view" hidden>
+                    <h2 class="confirm-title">Are you sure you want to change store pickup location?</h2>
+                    <p class="confirm-subtext">You may lose some items in your bag that are not available in your new location.</p>
+                    <div class="confirm-actions">
+                        <button type="button" id="confirm-branch-yes" class="btn-confirm-yes">Yes, I'm sure</button>
+                        <button type="button" id="confirm-branch-cancel" class="btn-confirm-cancel">Continue with current store</button>
+                    </div>
                 </div>
-
-                <div class="branch-cards-list" id="branch-list">
-                    <article class="branch-card active" data-branch="gentri">
-                        <h2 class="branch-name">General Trias, Cavite</h2>
-                        <p class="branch-address">[General Trias, Cavite Address Placeholder]</p>
-                        <p class="branch-hours">00:00 AM - 00:00 PM</p>
-                        <button type="button" class="btn-select-branch">SELECT BRANCH</button>
-                    </article>
-
-                    <article class="branch-card" data-branch="taguig">
-                        <h2 class="branch-name">Taguig City</h2>
-                        <p class="branch-address">[Taguig City Address Placeholder]</p>
-                        <p class="branch-hours">00:00 AM - 00:00 PM</p>
-                        <button type="button" class="btn-select-branch">SELECT BRANCH</button>
-                    </article>
-                </div>
-            </div>
+            </aside>
         </div>
-
-        <div class="checkered-divider" aria-hidden="true"></div>
     </section>
 
-    <!-- Cart Summary & Checkout Section -->
-    <section class="checkout-section" id="checkout">
+    <div class="checkered-divider" aria-hidden="true"></div>
+
+    <!-- Cart Summary & Checkout Section (hidden until Checkout is clicked in the basket) -->
+    <section class="checkout-section" id="checkout" hidden>
         <div class="checkout-container">
             <!-- Cart Summary -->
             <div class="cart-summary-card">
