@@ -72,14 +72,14 @@
                         <article class="branch-card" data-branch="gentri" data-lat="14.3860" data-lng="120.8805" data-map-query="Fatty's American Diner, General Trias, Cavite">
                             <h2 class="branch-name">General Trias, Cavite</h2>
                             <p class="branch-address">Fatty's American Diner, General Trias, Cavite</p>
-                            <p class="branch-hours">00:00 AM - 00:00 PM</p>
+                            <p class="branch-hours">Wed–Mon: 4:00 PM – 11:00 PM (Closed Tuesdays)</p>
                             <button type="button" class="btn-select-branch">SELECT BRANCH</button>
                         </article>
 
-                        <article class="branch-card" data-branch="vertis" data-lat="14.6515" data-lng="121.0372" data-map-query="Ayala Malls Vertis, Fatty's American Diner">
-                            <h2 class="branch-name">Ayala Malls Vertis</h2>
-                            <p class="branch-address">Ayala Malls Vertis, Fatty's American Diner</p>
-                            <p class="branch-hours">00:00 AM - 00:00 PM</p>
+                        <article class="branch-card" data-branch="arca-south" data-lat="14.5046" data-lng="121.0369" data-map-query="Ayala Malls Arca South, Taguig">
+                            <h2 class="branch-name">Ayala Malls Arca South, Taguig</h2>
+                            <p class="branch-address">Ayala Malls Arca South, Taguig City</p>
+                            <p class="branch-hours">Mon–Thu: 10:00 AM – 9:00 PM | Fri–Sun: 10:00 AM – 10:00 PM</p>
                             <button type="button" class="btn-select-branch">SELECT BRANCH</button>
                         </article>
                     </div>
@@ -95,90 +95,6 @@
                     </div>
                 </div>
             </aside>
-        </div>
-    </section>
-
-    <div class="checkered-divider" aria-hidden="true"></div>
-
-    <!-- Cart Summary & Checkout Section (hidden until Checkout is clicked in the basket) -->
-    <section class="checkout-section" id="checkout" hidden>
-        <div class="checkout-container">
-            <!-- Cart Summary -->
-            <div class="cart-summary-card">
-                <h2 class="checkout-heading">YOUR ORDER</h2>
-
-                <div class="cart-items-list" id="cart-items">
-                    <p class="cart-empty-msg">Your bag is currently empty. <a href="menu.html">Browse the Menu</a> to add items.</p>
-                </div>
-
-                <div class="cart-totals">
-                    <div class="total-row">
-                        <span>Subtotal</span>
-                        <span id="cart-subtotal">₱ 000.00</span>
-                    </div>
-                    <div class="total-row">
-                        <span>Delivery Fee</span>
-                        <span id="cart-delivery-fee">₱ 000.00</span>
-                    </div>
-                    <div class="total-row grand-total">
-                        <span>Total</span>
-                        <span id="cart-total">₱ 000.00</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Checkout Form -->
-            <div class="checkout-form-card">
-                <h2 class="checkout-heading">CHECKOUT DETAILS</h2>
-
-                <form id="checkout-form">
-                    <div class="form-group">
-                        <label for="customer-name">Full Name</label>
-                        <input type="text" id="customer-name" name="customerName" placeholder="Juan Dela Cruz" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="customer-phone">Contact Number</label>
-                        <input type="tel" id="customer-phone" name="customerPhone" placeholder="09XX XXX XXXX" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="customer-email">Email Address</label>
-                        <input type="email" id="customer-email" name="customerEmail" placeholder="you@example.com">
-                    </div>
-
-                    <div class="form-group" id="delivery-address-group">
-                        <label for="delivery-address">Delivery Address</label>
-                        <textarea id="delivery-address" name="deliveryAddress" rows="3" placeholder="House/Unit No., Street, Barangay, City"></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="order-notes">Order Notes</label>
-                        <textarea id="order-notes" name="orderNotes" rows="2" placeholder="Special instructions, landmarks, etc."></textarea>
-                    </div>
-
-                    <fieldset class="form-group payment-methods">
-                        <legend>Payment Method</legend>
-
-                        <label class="payment-option">
-                            <input type="radio" name="paymentMethod" value="cod" checked>
-                            <span>Cash (on Pick-up)</span>
-                        </label>
-
-                        <label class="payment-option">
-                            <input type="radio" name="paymentMethod" value="ewallet">
-                            <span>GCash / Maya / QRPH</span>
-                        </label>
-
-                        <label class="payment-option">
-                            <input type="radio" name="paymentMethod" value="card">
-                            <span>Credit / Debit Card</span>
-                        </label>
-                    </fieldset>
-
-                    <button type="submit" class="btn-place-order">PLACE ORDER</button>
-                </form>
-            </div>
         </div>
     </section>
 </main>

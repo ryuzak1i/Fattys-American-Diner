@@ -149,7 +149,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span>Subtotal</span>
                     <strong id="drawer-subtotal">₱ 0.00</strong>
                 </div>
-                <button type="button" id="drawer-checkout-btn" class="btn-drawer-checkout">CHECKOUT</button>
+                <div class="drawer-checkout-row">
+                    <div class="drawer-pickup-info">
+                        <span id="drawer-pickup-label" class="pickup-label">Pickup from:</span>
+                        <a href="ordernow.html" id="drawer-branch-link" class="pickup-branch-name">General Trias, Cavite</a>
+                    </div>
+                    <button type="button" id="drawer-checkout-btn" class="btn-drawer-checkout">Checkout</button>
+                </div>
             </div>
         `;
         document.body.appendChild(cartBackdrop);
@@ -171,7 +177,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const listEl = document.getElementById("drawer-items-list");
         const subtotalEl = document.getElementById("drawer-subtotal");
         const checkoutBtn = document.getElementById("drawer-checkout-btn");
+        const pickupLabelEl = document.getElementById("drawer-pickup-label");
+        const branchLinkEl = document.getElementById("drawer-branch-link");
         if (!listEl || !subtotalEl) return;
+
+        // Sync selected branch & fulfillment mode in the drawer footer
+        const savedBranch = localStorage.getItem("fattys_selected_branch") || "General Trias, Cavite";
+        const savedMode = localStorage.getItem("fattys_fulfillment") || "pickup";
+        if (pickupLabelEl) {
+            pickupLabelEl.textContent = savedMode === "delivery" ? "Deliver from:" : "Pickup from:";
+        }
+        if (branchLinkEl) {
+            branchLinkEl.textContent = `Fatty's – ${savedBranch}`;
+        }
 
         const cart = getCart();
         if (cart.length === 0) {
@@ -184,24 +202,30 @@ document.addEventListener("DOMContentLoaded", () => {
         if (checkoutBtn) checkoutBtn.disabled = false;
         let subtotal = 0;
 
-        listEl.innerHTML = cart.map((item, idx) => {
+        const itemsHtml = cart.map((item, idx) => {
             const unitPrice = parsePrice(item.price);
-            subtotal += unitPrice * (item.qty || 1);
+            const lineTotal = unitPrice * (item.qty || 1);
+            subtotal += lineTotal;
+            const thumbSrc = item.img || "assets/menu-items/original-burger.png";
+            const noteHtml = item.note ? `<small class="drawer-item-note">Note: ${item.note}</small>` : "";
             return `
                 <div class="drawer-item" data-index="${idx}">
+                    <img class="drawer-item-thumb" src="${thumbSrc}" alt="${item.title}">
                     <div class="drawer-item-info">
                         <strong>${item.title}</strong>
-                        <span>${formatPeso(unitPrice)}</span>
+                        ${noteHtml}
                     </div>
-                    <div class="drawer-item-controls">
+                    <div class="drawer-qty-pill">
                         <button type="button" class="drawer-qty-minus" aria-label="Decrease quantity">−</button>
                         <span>${item.qty || 1}</span>
                         <button type="button" class="drawer-qty-plus" aria-label="Increase quantity">+</button>
-                        <button type="button" class="drawer-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
                     </div>
+                    <span class="drawer-item-price">${formatPeso(lineTotal)}</span>
                 </div>
             `;
         }).join("");
+
+        listEl.innerHTML = `${itemsHtml}<a href="menu.html" class="btn-add-more-items">Add More Items</a>`;
 
         subtotalEl.textContent = formatPeso(subtotal);
 
@@ -221,11 +245,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 updated[idx].qty = (updated[idx].qty || 1) + 1;
                 saveCart(updated);
             });
-            row.querySelector(".drawer-item-remove")?.addEventListener("click", () => {
-                const updated = getCart();
-                updated.splice(idx, 1);
-                saveCart(updated);
-            });
         });
     }
 
@@ -242,14 +261,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Checkout button inside the side cart drawer
     document.getElementById("drawer-checkout-btn")?.addEventListener("click", () => {
-        const checkoutSection = document.getElementById("checkout");
-        if (checkoutSection) {
-            checkoutSection.hidden = false;
+        if (document.getElementById("checkout-page")) {
             renderCheckoutSummary();
             closeCartDrawer();
-            checkoutSection.scrollIntoView({ behavior: "smooth" });
         } else {
-            window.location.href = "ordernow.html?checkout=1#checkout";
+            window.location.href = "checkout.html";
         }
     });
 
@@ -258,6 +274,130 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ======================================================================
        5. MENU PAGE: CONTINUOUS SCROLL-SPY FILTER BAR, CLICKABLE CARDS & (+)
        ====================================================================== */
+    const PRODUCT_CATALOG = {
+        "XL Hot Honey Chicken Sandwich": {
+            title: "XL Hot Honey Chicken Sandwich",
+            price: "₱ 250.00",
+            desc: "XL crispy chicken, pickles, and hot honey glaze.",
+            img: "assets/menu-items/chicken-burger.png",
+            category: "burger",
+            badges: [{ text: "NEW", isBestSeller: false }],
+            allergens: "Ingredients: Buttermilk-fried chicken fillet, brioche bun, dill pickles, sweet-heat hot honey glaze. Allergens: Wheat, dairy, egg, honey."
+        },
+        "Cheesy Jalapeno Bombs": {
+            title: "Cheesy Jalapeno Bombs",
+            price: "₱ 120.00",
+            desc: "Crispy golden bites filled with rich, creamy cheese and a kick of jalapeño heat.",
+            img: "assets/menu-items/cheesy-jalapeno.png",
+            category: "sides",
+            badges: [{ text: "NEW", isBestSeller: false }, { text: "BEST SELLER", isBestSeller: true }],
+            allergens: "Ingredients: Cheddar & cream cheese blend, diced jalapeños, seasoned crispy breading. Allergens: Dairy, wheat, egg."
+        },
+        "Mozzarella Sticks": {
+            title: "Mozzarella Sticks",
+            price: "₱ 150.00",
+            desc: "Golden, crispy mozzarella sticks with a deliciously stretchy cheese center, served with rich marinara dipping sauce.",
+            img: "assets/menu-items/mozarella-sticks.png",
+            category: "sides",
+            badges: [{ text: "NEW", isBestSeller: false }, { text: "BEST SELLER", isBestSeller: true }],
+            allergens: "Ingredients: Mozzarella cheese, seasoned Italian breadcrumbs, house marinara sauce. Allergens: Dairy, wheat, egg."
+        },
+        "Vanilla Milkshake": {
+            title: "Vanilla Milkshake",
+            price: "₱ 120.00",
+            desc: "Thick, creamy classic vanilla bean milkshake blended to smooth diner perfection.",
+            img: "assets/menu-items/vanilla-milkshake.png",
+            category: "milkshake",
+            badges: [{ text: "NEW", isBestSeller: false }],
+            allergens: "Ingredients: Vanilla ice cream base, fresh milk, whipped cream. Allergens: Dairy."
+        },
+        "Chocolate Milkshake": {
+            title: "Chocolate Milkshake",
+            price: "₱ 120.00",
+            desc: "Rich, velvety chocolate milkshake spun with decadent cocoa and creamy soft-serve.",
+            img: "assets/menu-items/choco-milkshake.png",
+            category: "milkshake",
+            badges: [{ text: "NEW", isBestSeller: false }],
+            allergens: "Ingredients: Chocolate syrup, vanilla ice cream base, fresh milk, whipped cream. Allergens: Dairy, soy."
+        },
+        "Strawberry Milkshake": {
+            title: "Strawberry Milkshake",
+            price: "₱ 120.00",
+            desc: "Sweet, refreshing strawberry milkshake blended with real berry flavor and creamy vanilla base.",
+            img: "assets/menu-items/strawberry-milkshake.png",
+            category: "milkshake",
+            badges: [{ text: "NEW", isBestSeller: false }],
+            allergens: "Ingredients: Strawberry puree, vanilla ice cream base, fresh milk, whipped cream. Allergens: Dairy."
+        },
+        "Fatty's Original": {
+            title: "Fatty's Original",
+            price: "₱ 200.00",
+            desc: "Single patty, cheese, onions, pickles, and Fatty's signature love sauce.",
+            img: "assets/menu-items/original-burger.png",
+            category: "burger",
+            badges: [],
+            allergens: "Ingredients: Smashed beef patty, American cheddar cheese, onions, dill pickles, Fatty's Love Sauce, brioche bun. Allergens: Wheat, dairy, egg, soy."
+        },
+        "Fatty's Bacon Original": {
+            title: "Fatty's Bacon Original",
+            price: "₱ 260.00",
+            desc: "Single patty, bacon, cheese, pickles, onions, and Fatty's signature love sauce.",
+            img: "assets/menu-items/bacon-burger.png",
+            category: "burger",
+            badges: [{ text: "BEST SELLER", isBestSeller: true }],
+            allergens: "Ingredients: Smashed beef patty, smoked bacon strips, American cheddar cheese, onions, dill pickles, Fatty's Love Sauce, brioche bun. Allergens: Wheat, dairy, egg, soy."
+        },
+        "Fatty's Special": {
+            title: "Fatty's Special",
+            price: "₱ 280.00",
+            desc: "Double patty, double cheese, bacon, onion, pickle, and Fatty's signature love sauce.",
+            img: "assets/menu-items/special-burger.png",
+            category: "burger",
+            badges: [],
+            allergens: "Ingredients: Double smashed beef patties, double American cheddar, smoked bacon, onions, dill pickles, Fatty's Love Sauce, brioche bun. Allergens: Wheat, dairy, egg, soy."
+        },
+        "Bacon Wrapped Hotdog": {
+            title: "Bacon Wrapped Hotdog",
+            price: "₱ 200.00",
+            desc: "Bacon wrapped hotdog, onions, pickles, Fatty's signature love sauce.",
+            img: "assets/menu-items/bacon-hotdog.png",
+            category: "hotdog",
+            badges: [],
+            allergens: "Ingredients: All-beef frankfurter, smoked bacon wrap, onions, dill pickles, Fatty's Love Sauce, split-top bun. Allergens: Wheat, egg, soy, dairy."
+        },
+        "Fatty's Nacho Supreme": {
+            title: "Fatty's Nacho Supreme",
+            price: "₱ 190.00",
+            desc: "Nachos, burger bits, bacon bits, cheese sauce, and Fatty's signature love sauce.",
+            img: "assets/menu-items/nacho-supreme.png",
+            category: "sides",
+            badges: [],
+            allergens: "Ingredients: Corn tortilla chips, seasoned beef burger bits, crispy bacon bits, nacho cheese sauce, Fatty's Love Sauce. Allergens: Dairy, egg, soy."
+        },
+        "Fatty's Fries Supreme": {
+            title: "Fatty's Fries Supreme",
+            price: "₱ 190.00",
+            desc: "Fries, burger bits, bacon bits, cheese sauce, and Fatty's signature love sauce.",
+            img: "assets/menu-items/fries-supreme.png",
+            category: "sides",
+            badges: [],
+            allergens: "Ingredients: Crispy shoestring fries, seasoned beef burger bits, crispy bacon bits, nacho cheese sauce, Fatty's Love Sauce. Allergens: Dairy, egg, soy."
+        }
+    };
+
+    // Menu hero slider "Try Now" buttons -> save product & redirect to product-detail.html
+    document.querySelectorAll(".shop-button[data-product]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            const key = btn.dataset.product;
+            const entry = PRODUCT_CATALOG[key];
+            if (entry) {
+                e.preventDefault();
+                localStorage.setItem("fattys_selected_product", JSON.stringify(entry));
+                window.location.href = `product-detail.html?item=${encodeURIComponent(entry.title)}`;
+            }
+        });
+    });
+
     const menuCards = document.querySelectorAll(".menu-item-card");
     const filterButtons = document.querySelectorAll(".category-filter-bar .filter-btn");
     const categoryGroups = document.querySelectorAll(".menu-category-group");
@@ -314,12 +454,18 @@ document.addEventListener("DOMContentLoaded", () => {
             // Quick-add (+) button adds directly to cart & opens side cart drawer
             card.querySelector(".btn-add-cart")?.addEventListener("click", (e) => {
                 e.stopPropagation();
+                if (!localStorage.getItem("fattys_selected_branch")) {
+                    alert("Please select a branch location first before adding items to your bag.");
+                    window.location.href = "ordernow.html";
+                    return;
+                }
                 const cart = getCart();
                 const existing = cart.find((item) => item.title === title);
                 if (existing) {
                     existing.qty = (existing.qty || 1) + 1;
+                    if (!existing.img && img) existing.img = img;
                 } else {
-                    cart.push({ title, price, qty: 1 });
+                    cart.push({ title, price, img, qty: 1 });
                 }
                 saveCart(cart);
                 openCartDrawer();
@@ -327,7 +473,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Clicking anywhere else on the card opens product-detail.html
             card.addEventListener("click", () => {
-                localStorage.setItem("fattys_selected_product", JSON.stringify({ title, price, desc, img, category, badges }));
+                const catalogEntry = PRODUCT_CATALOG[title];
+                const payload = catalogEntry || { title, price, desc, img, category, badges };
+                localStorage.setItem("fattys_selected_product", JSON.stringify(payload));
                 window.location.href = `product-detail.html?item=${encodeURIComponent(title)}`;
             });
         });
@@ -338,18 +486,20 @@ document.addEventListener("DOMContentLoaded", () => {
        ====================================================================== */
     const detailPage = document.getElementById("product-detail-page");
     if (detailPage) {
-        let product = {
-            title: "Fatty's Original",
-            price: "₱ 200.00",
-            desc: "Single smashed beef patty, melted cheddar cheese, onions, tangy pickles, and Fatty's signature Love Sauce.",
-            img: "assets/menu-items/original-burger.png"
-        };
+        let product = PRODUCT_CATALOG["Fatty's Original"];
 
-        try {
-            const saved = JSON.parse(localStorage.getItem("fattys_selected_product") || "null");
-            if (saved && saved.title) product = saved;
-        } catch {
-            // Keep default product
+        const itemParam = new URLSearchParams(window.location.search).get("item");
+        if (itemParam && PRODUCT_CATALOG[itemParam]) {
+            product = PRODUCT_CATALOG[itemParam];
+        } else {
+            try {
+                const saved = JSON.parse(localStorage.getItem("fattys_selected_product") || "null");
+                if (saved && saved.title) {
+                    product = PRODUCT_CATALOG[saved.title] || saved;
+                }
+            } catch {
+                // Keep default product
+            }
         }
 
         const unitPrice = parsePrice(product.price) || 200;
@@ -359,6 +509,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const titleEl = document.getElementById("detail-title");
         const priceEl = document.getElementById("detail-price");
         const descEl = document.getElementById("detail-desc");
+        const allergensEl = document.getElementById("detail-allergens");
         const badgesEl = document.getElementById("detail-badges");
         const comboAddonEl = document.getElementById("detail-combo-addon");
         const comboBtn = document.getElementById("btn-add-fries-combo");
@@ -385,6 +536,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (titleEl) titleEl.textContent = product.title;
         if (priceEl) priceEl.textContent = unitPrice > 0 ? formatPeso(unitPrice) : product.price;
         if (descEl && product.desc) descEl.textContent = product.desc;
+        if (allergensEl && product.allergens) allergensEl.textContent = product.allergens;
         if (badgesEl) {
             const badges = Array.isArray(product.badges) ? product.badges : [];
             badgesEl.innerHTML = badges.map((b) =>
@@ -430,12 +582,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         document.getElementById("detail-add-btn")?.addEventListener("click", () => {
+            if (!localStorage.getItem("fattys_selected_branch")) {
+                alert("Please select a branch location first before adding items to your bag.");
+                window.location.href = "ordernow.html";
+                return;
+            }
+            const detailNotesEl = document.getElementById("detail-notes");
+            const note = detailNotesEl ? detailNotesEl.value.trim() : "";
             const cart = getCart();
-            const existing = cart.find((item) => item.title === product.title);
+            const existing = cart.find((item) => item.title === product.title && (item.note || "") === note);
             if (existing) {
                 existing.qty = (existing.qty || 1) + qty;
+                if (!existing.img && product.img) existing.img = product.img;
             } else {
-                cart.push({ title: product.title, price: formatPeso(unitPrice), qty });
+                cart.push({ title: product.title, price: formatPeso(unitPrice), img: product.img, note, qty });
             }
 
             if (includeFriesCombo) {
@@ -444,7 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (existingCombo) {
                     existingCombo.qty = (existingCombo.qty || 1) + qty;
                 } else {
-                    cart.push({ title: comboTitle, price: "₱ 30.00", qty });
+                    cart.push({ title: comboTitle, price: "₱ 30.00", img: "assets/menu-items/fries-supreme.png", qty });
                 }
             }
 
@@ -524,14 +684,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (btn) btn.textContent = "SELECTED ✓";
 
                 const branchId = pendingBranchCard.dataset.branch;
+                const branchName = pendingBranchCard.querySelector(".branch-name")?.textContent.trim() || "General Trias, Cavite";
                 const lat = parseFloat(pendingBranchCard.dataset.lat);
                 const lng = parseFloat(pendingBranchCard.dataset.lng);
+
+                localStorage.setItem("fattys_selected_branch", branchName);
 
                 if (leafletMap && !isNaN(lat) && !isNaN(lng)) {
                     leafletMap.flyTo([lat, lng], 15, { duration: 0.9 });
                     branchMarkers[branchId]?.openPopup();
                 }
                 pendingBranchCard = null;
+
+                // Redirect to menu.html after confirming branch so user can order
+                setTimeout(() => {
+                    window.location.href = "menu.html";
+                }, 400);
             }
             if (selectorView && confirmView) {
                 confirmView.hidden = true;
@@ -558,6 +726,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             btn.classList.add("active");
             btn.setAttribute("aria-selected", "true");
+            localStorage.setItem("fattys_fulfillment", btn.dataset.mode || "pickup");
         });
     });
 
@@ -593,9 +762,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const unitPrice = parsePrice(item.price);
             const lineTotal = unitPrice * (item.qty || 1);
             subtotal += lineTotal;
+            const noteText = item.note ? ` (${item.note})` : "";
             return `
                 <div class="total-row">
-                    <span>${item.title} × ${item.qty || 1}</span>
+                    <span>${item.title}${noteText} × ${item.qty || 1}</span>
                     <span>${formatPeso(lineTotal)}</span>
                 </div>
             `;
@@ -607,12 +777,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const checkoutSection = document.getElementById("checkout");
     if (checkoutSection) {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("checkout") === "1") {
-            checkoutSection.hidden = false;
-            renderCheckoutSummary();
-            checkoutSection.scrollIntoView({ behavior: "smooth" });
+        const branchNameEl = document.getElementById("checkout-branch-name");
+        const selectedBranch = localStorage.getItem("fattys_selected_branch") || "General Trias, Cavite";
+        if (branchNameEl) {
+            branchNameEl.textContent = `Fatty's – ${selectedBranch}`;
         }
+
+        checkoutSection.hidden = false;
+        renderCheckoutSummary();
+
+        const checkoutForm = document.getElementById("checkout-form");
+        const confirmBox = document.getElementById("order-confirmation-box");
+        const orderNumEl = document.getElementById("generated-order-number");
+        const orderDetailsEl = document.getElementById("order-confirm-details");
+
+        checkoutForm?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const orderNum = `FAD-${Math.floor(1000 + Math.random() * 9000)}`;
+            const pickupTime = document.getElementById("pickup-time")?.value || "";
+            const payment = checkoutForm.querySelector('input[name="paymentMethod"]:checked')?.value || "GCash / Maya / QRPh";
+            const branch = localStorage.getItem("fattys_selected_branch") || "General Trias, Cavite";
+
+            if (orderNumEl) orderNumEl.textContent = orderNum;
+            if (orderDetailsEl) {
+                orderDetailsEl.textContent = `Branch: Fatty's – ${branch} · Time: ${pickupTime} · Payment: ${payment}`;
+            }
+
+            checkoutForm.hidden = true;
+            if (confirmBox) confirmBox.hidden = false;
+
+            // Clear cart in storage & drawer without wiping the submitted order summary on screen
+            localStorage.setItem("fattys_cart", JSON.stringify([]));
+            updateCartBadges();
+            renderCartDrawer();
+        });
     }
 
     /* ======================================================================
@@ -622,33 +820,47 @@ document.addEventListener("DOMContentLoaded", () => {
     if (featuredSection) {
         const prevFeaturedBtn = document.getElementById("prev-btn");
         const nextFeaturedBtn = document.getElementById("next-btn");
-        const prevImg = featuredSection.querySelector(".carousel-card.prev img");
-        const activeImg = featuredSection.querySelector(".carousel-card.active img");
-        const nextImg = featuredSection.querySelector(".carousel-card.next img");
+        const prevCard = featuredSection.querySelector(".carousel-card.prev");
+        const activeCard = featuredSection.querySelector(".carousel-card.active");
+        const nextCard = featuredSection.querySelector(".carousel-card.next");
+        const infoBox = featuredSection.querySelector(".featured-info-box");
+        const prevImg = prevCard?.querySelector("img");
+        const activeImg = activeCard?.querySelector("img");
+        const nextImg = nextCard?.querySelector("img");
         const titleEl = featuredSection.querySelector(".featured-item-title");
         const descEl = featuredSection.querySelector(".featured-item-desc");
 
         const featuredItems = [
             {
-                title: "Crispy Mozzarella Sticks",
+                title: "Mozzarella Sticks",
                 desc: "Golden, crispy mozzarella sticks with a stretchy cheese center, served with our signature marinara dipping sauce.",
                 img: "assets/menu-items/mozarella-sticks.png"
             },
             {
-                title: "Hot Honey Crispy Chicken",
+                title: "XL Hot Honey Chicken Sandwich",
                 desc: "Crunchy buttermilk-fried chicken fillet glazed in our signature sweet-heat hot honey sauce, topped with tangy dill pickles on a toasted brioche bun.",
                 img: "assets/menu-items/chicken-burger.png"
             },
             {
-                title: "Loaded Diner Fries",
+                title: "Fatty's Fries Supreme",
                 desc: "Crispy golden fries loaded with smashed burger bits, smoky bacon, warm cheese sauce, and Fatty's signature Love Sauce.",
                 img: "assets/menu-items/fries-supreme.png"
             }
         ];
 
-        let activeIdx = 1; // Starts on Hot Honey Crispy Chicken
+        let activeIdx = 1; // Starts on XL Hot Honey Chicken Sandwich
 
-        const renderFeatured = () => {
+        const triggerCartoonPop = (direction) => {
+            const tiltClass = direction === "next" ? "pop-next" : "pop-prev";
+            [prevCard, activeCard, nextCard, infoBox].forEach((el) => {
+                if (!el) return;
+                el.classList.remove("pop-next", "pop-prev");
+                void el.offsetWidth; // Restart CSS keyframe animation
+                el.classList.add(tiltClass);
+            });
+        };
+
+        const renderFeatured = (direction = "next") => {
             const total = featuredItems.length;
             const prevItem = featuredItems[(activeIdx - 1 + total) % total];
             const activeItem = featuredItems[activeIdx];
@@ -659,16 +871,17 @@ document.addEventListener("DOMContentLoaded", () => {
             if (nextImg) { nextImg.src = nextItem.img; nextImg.alt = nextItem.title; }
             if (titleEl) titleEl.textContent = activeItem.title;
             if (descEl) descEl.textContent = activeItem.desc;
+            triggerCartoonPop(direction);
         };
 
         prevFeaturedBtn?.addEventListener("click", () => {
             activeIdx = (activeIdx - 1 + featuredItems.length) % featuredItems.length;
-            renderFeatured();
+            renderFeatured("prev");
         });
 
         nextFeaturedBtn?.addEventListener("click", () => {
             activeIdx = (activeIdx + 1) % featuredItems.length;
-            renderFeatured();
+            renderFeatured("next");
         });
     }
 });
