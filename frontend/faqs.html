@@ -242,7 +242,7 @@
 
             <div class="faq-apply-cta">
                 <p>Ready to bring Fatty’s American Diner to your area?</p>
-                <a href="mailto:fattysamericandiner@gmail.com?subject=Fatty%27s%20American%20Diner%20Franchise%20Application" class="info-btn">Apply for Franchising →</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7Q-jfGZuS0AFnHw1dzUR5p-AO2Qs05j0RhaEbeGUK1_c0dw/viewform" target="_blank" rel="noopener noreferrer" class="info-btn">Apply for Franchising →</a>
             </div>
 
             <h2 class="faq-category-heading">Contact Us</h2>
@@ -261,6 +261,43 @@
                     </div>
                 </details>
             </div>
+        </article>
+
+        <article class="info-card" id="inquire">
+            <h2 class="faq-category-heading">Ask Us Anything</h2>
+            <p>Have a question that isn't covered above? Send us a message and our team will see it directly in our portal.</p>
+            <form id="customer-inquiry-form" class="faq-inquiry-box">
+                <div class="checkout-field-row">
+                    <div class="form-group">
+                        <label for="inq-name">Full Name</label>
+                        <input type="text" id="inq-name" name="name" placeholder="Juan Dela Cruz" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inq-email">Email Address</label>
+                        <input type="email" id="inq-email" name="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="inq-topic">Topic</label>
+                    <select id="inq-topic" name="topic" required>
+                        <option value="General Question">General Question</option>
+                        <option value="Franchising">Franchising</option>
+                        <option value="Orders &amp; Menu">Orders &amp; Menu</option>
+                        <option value="Catering / Events">Catering / Events</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inq-message">Your Question</label>
+                    <textarea id="inq-message" name="message" rows="3" placeholder="Type your question here..." required></textarea>
+                </div>
+
+                <button type="submit" class="info-btn">Send Inquiry →</button>
+                <div id="inquiry-success-msg" class="faq-inquiry-success" hidden>
+                    Thank you! Your inquiry has been sent to our team.
+                </div>
+            </form>
         </article>
     </section>
 </main>

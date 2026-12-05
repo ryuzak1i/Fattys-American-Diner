@@ -465,9 +465,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (menuCards.length > 0) {
+        const menuOverrides = (() => {
+            try { return JSON.parse(localStorage.getItem("fattys_public_menu_overrides") || "{}"); }
+            catch { return {}; }
+        })();
+
         menuCards.forEach((card) => {
             const title = card.querySelector(".dish-title")?.textContent.trim() || "Menu Item";
-            const price = card.querySelector(".dish-price")?.textContent.trim() || "₱ 000.00";
+            const override = menuOverrides[title];
+            const priceEl = card.querySelector(".dish-price");
+            if (override) {
+                if (typeof override.price === "number" && override.price > 0 && priceEl) {
+                    priceEl.textContent = formatPeso(override.price);
+                }
+                if (override.available === false) {
+                    card.classList.add("is-unavailable");
+                }
+            }
+
+            const price = priceEl?.textContent.trim() || "₱ 000.00";
             const desc = card.querySelector(".dish-desc")?.textContent.trim() || "";
             const img = card.querySelector(".card-image-box img")?.getAttribute("src") || "";
             const category = card.dataset.category || "";
@@ -479,6 +495,10 @@ document.addEventListener("DOMContentLoaded", () => {
             // Quick-add (+) button adds directly to cart & opens side cart drawer
             card.querySelector(".btn-add-cart")?.addEventListener("click", (e) => {
                 e.stopPropagation();
+                if (card.classList.contains("is-unavailable")) {
+                    alert(`${title} is currently unavailable.`);
+                    return;
+                }
                 if (!localStorage.getItem("fattys_selected_branch")) {
                     alert("Please select a branch location first before adding items to your bag.");
                     window.location.href = "ordernow.html";
@@ -527,8 +547,29 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        const unitPrice = parsePrice(product.price) || 200;
+        let isProductAvailable = true;
+        let overriddenPrice = null;
+        try {
+            const menuOv = JSON.parse(localStorage.getItem("fattys_public_menu_overrides") || "{}");
+            const ov = menuOv[product.title];
+            if (ov) {
+                if (typeof ov.price === "number" && ov.price > 0) overriddenPrice = ov.price;
+                if (ov.available === false) isProductAvailable = false;
+            }
+        } catch {
+            // Ignore storage errors
+        }
+
+        const unitPrice = overriddenPrice || parsePrice(product.price) || 200;
         let qty = 1;
+
+        const addBtnEl = document.getElementById("detail-add-btn");
+        if (!isProductAvailable && addBtnEl) {
+            addBtnEl.disabled = true;
+            addBtnEl.textContent = "CURRENTLY UNAVAILABLE";
+            addBtnEl.style.opacity = "0.5";
+            addBtnEl.style.cursor = "not-allowed";
+        }
 
         const imgEl = document.getElementById("detail-img");
         const titleEl = document.getElementById("detail-title");
@@ -885,6 +926,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
             }
 
+            // Save customer order to shared localStorage for Admin Portal
+            try {
+                const custOrders = JSON.parse(localStorage.getItem("fattys_customer_orders") || "[]");
+                custOrders.unshift({
+                    id: `#${orderNum}`,
+                    customer: nameInput?.value.trim() || "Guest Customer",
+                    branch,
+                    fulfillment: "Pickup",
+                    payment,
+                    total: document.getElementById("cart-total")?.textContent.trim() || "₱ 0.00",
+                    status: "pending"
+                });
+                localStorage.setItem("fattys_customer_orders", JSON.stringify(custOrders));
+            } catch {
+                // Ignore storage errors
+            }
+
             checkoutForm.hidden = true;
             if (confirmBox) confirmBox.hidden = false;
 
@@ -1053,59 +1111,131 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // 10c. Topbar Search, Notifications & Account Profile Popovers
+        // 10c. Topbar Search, Full-Screen Deletable Notifications & Right-Side Account Profile Drawer
         const topbarActions = portalLayout.querySelector(".topbar-actions");
         if (topbarActions) {
-            const popover = document.createElement("div");
-            popover.className = "portal-popover";
-            popover.hidden = true;
-            topbarActions.appendChild(popover);
-
             const savedUser = (() => {
                 try { return JSON.parse(localStorage.getItem("fattys_portal_user") || "null"); }
                 catch { return null; }
             })();
             const isAdmin = Boolean(document.getElementById("tab-admin-dashboard"));
 
-            const togglePopover = (html, key) => {
-                if (!popover.hidden && popover.dataset.key === key) {
-                    popover.hidden = true;
-                    return;
-                }
-                popover.dataset.key = key;
-                popover.innerHTML = html;
-                popover.hidden = false;
+            const backdrop = document.createElement("div");
+            backdrop.className = "portal-drawer-backdrop";
+            backdrop.hidden = true;
+            document.body.appendChild(backdrop);
+
+            const profileDrawer = document.createElement("aside");
+            profileDrawer.className = "portal-profile-drawer";
+            profileDrawer.setAttribute("aria-label", "Account Profile");
+            const email = savedUser?.email || (isAdmin ? "admin@fattys.com" : "franchisee@fattys.com");
+            const roleLabel = isAdmin ? "Head Office Admin" : "Franchisee (Taguig Branch)";
+            profileDrawer.innerHTML = `
+                <div class="profile-drawer-header">
+                    <h3 class="profile-drawer-title">Account Profile</h3>
+                    <button type="button" class="drawer-close-btn" aria-label="Close Account Profile">&times;</button>
+                </div>
+                <ul class="profile-info-list">
+                    <li>
+                        <span class="profile-info-label">Name</span>
+                        <span class="profile-info-value">Juan Dela Cruz</span>
+                    </li>
+                    <li>
+                        <span class="profile-info-label">Email</span>
+                        <span class="profile-info-value">${email}</span>
+                    </li>
+                    <li>
+                        <span class="profile-info-label">Role</span>
+                        <span class="profile-info-value">${roleLabel}</span>
+                    </li>
+                    <li>
+                        <span class="profile-info-label">Status</span>
+                        <span class="profile-info-value">Active</span>
+                    </li>
+                </ul>
+            `;
+            document.body.appendChild(profileDrawer);
+
+            const notifPopover = document.createElement("div");
+            notifPopover.className = "portal-popover";
+            notifPopover.hidden = true;
+            topbarActions.appendChild(notifPopover);
+
+            const NOTIF_KEY = "fattys_portal_notifications";
+            const defaultNotifs = [
+                { id: "n1", text: "<strong>#SO-0001</strong> is currently <em>Pending</em> review." },
+                { id: "n2", text: "<strong>#SO-0003</strong> has been <em>Approved</em> for dispatch." },
+                { id: "n3", text: "Commissary inventory and price list synced." }
+            ];
+            const getNotifs = () => {
+                try {
+                    const stored = localStorage.getItem(NOTIF_KEY);
+                    return stored ? JSON.parse(stored) : defaultNotifs;
+                } catch { return defaultNotifs; }
             };
+            const renderNotifs = () => {
+                const items = getNotifs();
+                notifPopover.innerHTML = `
+                    <h4>Notifications</h4>
+                    <ul>
+                        ${items.length === 0
+                            ? `<li><span>No notifications right now.</span></li>`
+                            : items.map((n) => `
+                                <li class="notif-popover-item" data-notif-id="${n.id}">
+                                    <span>${n.text}</span>
+                                    <button type="button" class="notif-delete-btn" aria-label="Delete notification" title="Delete notification">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                            `).join("")}
+                    </ul>
+                `;
+            };
+
+            const closeProfileDrawer = () => {
+                profileDrawer.classList.remove("open");
+                backdrop.hidden = true;
+            };
+
+            topbarActions.querySelector('[aria-label="Account Profile"]')?.addEventListener("click", () => {
+                notifPopover.hidden = true;
+                profileDrawer.classList.add("open");
+                backdrop.hidden = false;
+            });
+
+            profileDrawer.querySelector(".drawer-close-btn")?.addEventListener("click", closeProfileDrawer);
+            backdrop.addEventListener("click", closeProfileDrawer);
 
             topbarActions.querySelector('[aria-label="Notifications"]')?.addEventListener("click", (e) => {
                 e.stopPropagation();
-                togglePopover(`
-                    <h4>Notifications</h4>
-                    <ul>
-                        <li><strong>#SO-0001</strong> is currently <em>Pending</em> review.</li>
-                        <li><strong>#SO-0003</strong> has been <em>Approved</em> for dispatch.</li>
-                        <li>New commissary inventory sync completed.</li>
-                    </ul>
-                `, "notifications");
+                closeProfileDrawer();
+                if (!notifPopover.hidden) {
+                    notifPopover.hidden = true;
+                    return;
+                }
+                renderNotifs();
+                notifPopover.hidden = false;
             });
 
-            topbarActions.querySelector('[aria-label="Account Profile"]')?.addEventListener("click", (e) => {
+            notifPopover.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const email = savedUser?.email || (isAdmin ? "admin@fattys.com" : "franchisee@fattys.com");
-                const roleLabel = isAdmin ? "Head Office Admin" : "Franchisee (Taguig Branch)";
-                togglePopover(`
-                    <h4>Account Profile</h4>
-                    <ul>
-                        <li><strong>User:</strong> Juan Dela Cruz</li>
-                        <li><strong>Email:</strong> ${email}</li>
-                        <li><strong>Role:</strong> ${roleLabel}</li>
-                    </ul>
-                    <a href="portal-login.html" class="logout-link" style="margin-top:12px; justify-content:center; color:var(--charcoal); border-color:var(--charcoal);">Log out</a>
-                `, "profile");
+                const delBtn = e.target.closest(".notif-delete-btn");
+                if (delBtn) {
+                    const li = delBtn.closest(".notif-popover-item");
+                    const id = li?.dataset.notifId;
+                    const updated = getNotifs().filter((n) => n.id !== id);
+                    localStorage.setItem(NOTIF_KEY, JSON.stringify(updated));
+                    renderNotifs();
+                }
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!topbarActions.contains(e.target)) notifPopover.hidden = true;
             });
 
             topbarActions.querySelector('[aria-label="Search"]')?.addEventListener("click", () => {
-                popover.hidden = true;
+                closeProfileDrawer();
+                notifPopover.hidden = true;
                 const activeSearch = portalLayout.querySelector(".portal-tab-panel.active input[type='search']");
                 if (activeSearch) {
                     activeSearch.focus();
@@ -1113,10 +1243,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     activateTab(isAdmin ? "supply-orders" : "order-supplies");
                     setTimeout(() => portalLayout.querySelector(".portal-tab-panel.active input[type='search']")?.focus(), 50);
                 }
-            });
-
-            document.addEventListener("click", (e) => {
-                if (!topbarActions.contains(e.target)) popover.hidden = true;
             });
         }
 
@@ -1133,28 +1259,51 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // 10e. Status Filter Tabs (All / Pending / Approved / Dispatched / Delivered)
+        // 10e. Status & Fulfillment Filter Tabs (Supply Orders + Customer Orders Pickup/Delivery)
         portalLayout.querySelectorAll(".status-filter-tabs").forEach((tabBar) => {
             tabBar.addEventListener("click", (e) => {
-                const btn = e.target.closest(".status-tab[data-status]");
+                const statusBtn = e.target.closest(".status-tab[data-status]");
+                const fulfillBtn = e.target.closest(".status-tab[data-fulfillment]");
+                const btn = statusBtn || fulfillBtn;
                 if (!btn) return;
+
                 tabBar.querySelectorAll(".status-tab").forEach((b) => {
                     b.classList.toggle("active", b === btn);
                     b.setAttribute("aria-selected", String(b === btn));
                 });
 
-                const filter = btn.dataset.status;
                 const section = tabBar.closest(".portal-tab-panel");
-                section?.querySelectorAll("tbody tr.order-row").forEach((row) => {
-                    const show = filter === "all" || row.dataset.status === filter;
-                    row.style.display = show ? "" : "none";
-                    const next = row.nextElementSibling;
-                    if (next && (next.classList.contains("receipt-detail-row") || next.classList.contains("packing-slip-row"))) {
-                        if (!show) next.classList.remove("open");
-                    }
-                });
+                if (statusBtn) {
+                    const filter = statusBtn.dataset.status;
+                    section?.querySelectorAll("tbody tr.order-row").forEach((row) => {
+                        const show = filter === "all" || row.dataset.status === filter;
+                        row.style.display = show ? "" : "none";
+                        const next = row.nextElementSibling;
+                        if (next && (next.classList.contains("receipt-detail-row") || next.classList.contains("packing-slip-row"))) {
+                            if (!show) next.classList.remove("open");
+                        }
+                    });
+                } else if (fulfillBtn) {
+                    applyCustomerOrderFilters();
+                }
             });
         });
+
+        function applyCustomerOrderFilters() {
+            const custSection = document.getElementById("tab-customer-orders");
+            if (!custSection) return;
+            const activeFulfill = custSection.querySelector(".status-tab[data-fulfillment].active")?.dataset.fulfillment || "all";
+            const statusFilter = document.getElementById("customer-status-filter")?.value || "all";
+
+            custSection.querySelectorAll("tbody tr").forEach((row) => {
+                const fulfillmentText = (row.cells[3]?.textContent || "").trim().toLowerCase();
+                const rowStatus = row.querySelector("select")?.value || "pending";
+                const matchFulfill = activeFulfill === "all" || fulfillmentText === activeFulfill;
+                const matchStatus = statusFilter === "all" || rowStatus === statusFilter;
+                row.style.display = matchFulfill && matchStatus ? "" : "none";
+            });
+        }
+        document.getElementById("customer-status-filter")?.addEventListener("change", applyCustomerOrderFilters);
 
         // 10f. Shared Supply Orders Store (Connects Franchisee & Admin Portals)
         const SUPPLY_ORDERS_KEY = "fattys_supply_orders";
@@ -1276,8 +1425,89 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         };
 
+        const renderStoredCustomerOrdersForAdmin = () => {
+            const custBody = document.querySelector("#tab-customer-orders tbody");
+            if (!custBody) return;
+            let custOrders = [];
+            try { custOrders = JSON.parse(localStorage.getItem("fattys_customer_orders") || "[]"); }
+            catch { custOrders = []; }
+            if (custOrders.length === 0) return;
+
+            custBody.querySelectorAll(".dynamic-cust-row").forEach((el) => el.remove());
+            const rowsHtml = custOrders.map((co) => `
+                <tr class="dynamic-cust-row" data-cust-order-id="${co.id}">
+                    <td>${co.id}</td>
+                    <td>${co.customer}</td>
+                    <td>${co.branch}</td>
+                    <td>${co.fulfillment || "Pickup"}</td>
+                    <td>${co.payment}</td>
+                    <td>—</td>
+                    <td>${co.total}</td>
+                    <td>
+                        <select aria-label="Update status for ${co.id}">
+                            <option value="pending"${co.status === "pending" ? " selected" : ""}>Pending</option>
+                            <option value="preparing"${co.status === "preparing" ? " selected" : ""}>Preparing</option>
+                            <option value="ready"${co.status === "ready" ? " selected" : ""}>Ready / Out for Delivery</option>
+                            <option value="completed"${co.status === "completed" ? " selected" : ""}>Completed</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join("");
+            custBody.insertAdjacentHTML("afterbegin", rowsHtml);
+        };
+
+        const syncPortalKPIs = () => {
+            const pendingSupplyCount = document.querySelectorAll('#tab-supply-orders tbody tr.order-row[data-status="pending"]').length;
+            const adminPendingKpi = document.querySelector("#tab-admin-dashboard .kpi-card:first-child .kpi-value");
+            if (adminPendingKpi) {
+                adminPendingKpi.textContent = String(pendingSupplyCount);
+            }
+
+            const pendingCustCount = Array.from(document.querySelectorAll("#tab-customer-orders tbody tr select"))
+                .filter((sel) => sel.value === "pending").length;
+            const adminPendingCustKpi = document.querySelector("#tab-admin-dashboard .kpi-card:nth-child(3) .kpi-value");
+            if (adminPendingCustKpi) {
+                adminPendingCustKpi.textContent = String(pendingCustCount);
+            }
+
+            const franchiseActiveCount = document.querySelectorAll('#tab-order-history tbody tr.order-row:not([data-status="delivered"])').length;
+            const franchiseActiveKpi = document.querySelector("#tab-dashboard .kpi-card:first-child .kpi-value");
+            if (franchiseActiveKpi) {
+                franchiseActiveKpi.textContent = String(franchiseActiveCount);
+            }
+        };
+
+        const syncAdminCatalogInputsFromStorage = () => {
+            try {
+                const supplyOv = JSON.parse(localStorage.getItem("fattys_commissary_overrides") || "{}");
+                document.querySelectorAll("#subtab-commissary-catalog tbody tr[data-supply-name]").forEach((row) => {
+                    const ov = supplyOv[row.dataset.supplyName];
+                    if (!ov) return;
+                    const priceInput = row.querySelector("input[type='number']");
+                    const stockCheck = row.querySelector("input[type='checkbox']");
+                    if (priceInput && typeof ov.price === "number") priceInput.value = String(ov.price);
+                    if (stockCheck && typeof ov.inStock === "boolean") stockCheck.checked = ov.inStock;
+                });
+
+                const menuOv = JSON.parse(localStorage.getItem("fattys_public_menu_overrides") || "{}");
+                document.querySelectorAll("#subtab-public-menu tbody tr[data-dish-name]").forEach((row) => {
+                    const ov = menuOv[row.dataset.dishName];
+                    if (!ov) return;
+                    const priceInput = row.querySelector("input[type='number']");
+                    const availCheck = row.querySelector("input[type='checkbox']");
+                    if (priceInput && typeof ov.price === "number") priceInput.value = String(ov.price);
+                    if (availCheck && typeof ov.available === "boolean") availCheck.checked = ov.available;
+                });
+            } catch {
+                // Ignore storage errors
+            }
+        };
+
         renderStoredOrdersForFranchisee();
         renderStoredOrdersForAdmin();
+        renderStoredCustomerOrdersForAdmin();
+        syncAdminCatalogInputsFromStorage();
+        syncPortalKPIs();
 
         // 10g. Franchisee Portal: Supply Steppers, Summary, Reorder, Submit & Catalog Filter
         const catalogGrid = document.getElementById("commissary-catalog");
@@ -1320,6 +1550,27 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         if (catalogGrid) {
+            // Apply Admin commissary price & stock overrides to Franchisee Order Supplies
+            try {
+                const supplyOv = JSON.parse(localStorage.getItem("fattys_commissary_overrides") || "{}");
+                catalogGrid.querySelectorAll(".supply-item-card").forEach((card) => {
+                    const itemName = card.querySelector(".supply-item-name")?.textContent.trim() || "";
+                    const ov = supplyOv[itemName];
+                    if (!ov) return;
+                    const priceEl = card.querySelector(".supply-item-price");
+                    if (priceEl && typeof ov.price === "number" && ov.price > 0) {
+                        priceEl.textContent = formatPeso(ov.price);
+                    }
+                    if (ov.inStock === false) {
+                        card.classList.add("is-out-of-stock");
+                        const numInput = card.querySelector("input[type='number']");
+                        if (numInput) numInput.value = "0";
+                    }
+                });
+            } catch {
+                // Ignore storage errors
+            }
+
             catalogGrid.addEventListener("click", (e) => {
                 const minusBtn = e.target.closest(".qty-minus");
                 const plusBtn = e.target.closest(".qty-plus");
@@ -1429,7 +1680,24 @@ document.addEventListener("DOMContentLoaded", () => {
                             queueBadge.className = `status-badge ${newStatus}`;
                             queueBadge.textContent = formatStatusLabel(newStatus);
                         }
+                        syncPortalKPIs();
                     }
+                } else {
+                    const custRow = e.target.closest("tr[data-cust-order-id]");
+                    if (custRow) {
+                        const custId = custRow.dataset.custOrderId;
+                        try {
+                            const custOrders = JSON.parse(localStorage.getItem("fattys_customer_orders") || "[]");
+                            const match = custOrders.find((c) => c.id === custId);
+                            if (match) {
+                                match.status = e.target.value;
+                                localStorage.setItem("fattys_customer_orders", JSON.stringify(custOrders));
+                            }
+                        } catch {
+                            // Ignore storage errors
+                        }
+                    }
+                    syncPortalKPIs();
                 }
             }
         });
@@ -1437,6 +1705,31 @@ document.addEventListener("DOMContentLoaded", () => {
         portalLayout.addEventListener("click", (e) => {
             const saveBtn = e.target.closest(".btn-save-row");
             if (saveBtn) {
+                const row = saveBtn.closest("tr");
+                if (row?.dataset.supplyName) {
+                    try {
+                        const supplyOv = JSON.parse(localStorage.getItem("fattys_commissary_overrides") || "{}");
+                        supplyOv[row.dataset.supplyName] = {
+                            price: parseFloat(row.querySelector("input[type='number']")?.value || "0") || 0,
+                            inStock: Boolean(row.querySelector("input[type='checkbox']")?.checked)
+                        };
+                        localStorage.setItem("fattys_commissary_overrides", JSON.stringify(supplyOv));
+                    } catch {
+                        // Ignore storage errors
+                    }
+                } else if (row?.dataset.dishName) {
+                    try {
+                        const menuOv = JSON.parse(localStorage.getItem("fattys_public_menu_overrides") || "{}");
+                        menuOv[row.dataset.dishName] = {
+                            price: parseFloat(row.querySelector("input[type='number']")?.value || "0") || 0,
+                            available: Boolean(row.querySelector("input[type='checkbox']")?.checked)
+                        };
+                        localStorage.setItem("fattys_public_menu_overrides", JSON.stringify(menuOv));
+                    } catch {
+                        // Ignore storage errors
+                    }
+                }
+
                 const original = saveBtn.dataset.origLabel || saveBtn.textContent;
                 saveBtn.dataset.origLabel = original;
                 saveBtn.textContent = "Saved!";
@@ -1454,6 +1747,70 @@ document.addEventListener("DOMContentLoaded", () => {
             if (addBtn) {
                 alert(`${addBtn.textContent.trim()} dialog ready.`);
             }
+        });
+
+        // 10i. Customer Inquiries in Admin Portal
+        const INQUIRIES_KEY = "fattys_customer_inquiries";
+        const custInqBody = document.querySelector("#customer-inquiries-table tbody");
+        if (custInqBody) {
+            try {
+                const inquiries = JSON.parse(localStorage.getItem(INQUIRIES_KEY) || "[]");
+                if (inquiries.length > 0) {
+                    custInqBody.innerHTML = inquiries.map((inq) => `
+                        <tr>
+                            <td>${inq.id}</td>
+                            <td>${inq.name}</td>
+                            <td>${inq.email}</td>
+                            <td>${inq.topic}</td>
+                            <td>${inq.message}</td>
+                            <td>${inq.date}</td>
+                            <td>
+                                <select aria-label="Update status for ${inq.id}">
+                                    <option value="new"${inq.status === "new" ? " selected" : ""}>New</option>
+                                    <option value="replied"${inq.status === "replied" ? " selected" : ""}>Replied</option>
+                                    <option value="resolved"${inq.status === "resolved" ? " selected" : ""}>Resolved</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `).join("");
+                }
+            } catch {
+                // Keep default empty row
+            }
+        }
+    }
+
+    /* ======================================================================
+       11. PUBLIC CUSTOMER INQUIRY FORM (faqs.html#inquire -> Admin Portal)
+       ====================================================================== */
+    const inquiryForm = document.getElementById("customer-inquiry-form");
+    if (inquiryForm) {
+        const successMsg = document.getElementById("inquiry-success-msg");
+        inquiryForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("inq-name")?.value.trim() || "";
+            const email = document.getElementById("inq-email")?.value.trim() || "";
+            const topic = document.getElementById("inq-topic")?.value || "General Question";
+            const message = document.getElementById("inq-message")?.value.trim() || "";
+            if (!name || !email || !message) return;
+
+            const INQUIRIES_KEY = "fattys_customer_inquiries";
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(INQUIRIES_KEY) || "[]"); }
+            catch { list = []; }
+
+            list.unshift({
+                id: `#CI-${Math.floor(100 + Math.random() * 900)}`,
+                name,
+                email,
+                topic,
+                message,
+                date: new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }),
+                status: "new"
+            });
+            localStorage.setItem(INQUIRIES_KEY, JSON.stringify(list));
+            inquiryForm.reset();
+            if (successMsg) successMsg.hidden = false;
         });
     }
 });
