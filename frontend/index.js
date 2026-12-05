@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
        2. STICKY NAVBAR SCROLL STATE (Slides in --red-deep background)
        ====================================================================== */
     const header = document.querySelector("header");
-    if (header) {
+    if (header && !header.classList.contains("portal-topbar") && !header.classList.contains("portal-login-header")) {
         const updateHeaderState = () => {
             header.classList.toggle("scrolled", window.scrollY > 20);
         };
@@ -1305,9 +1305,14 @@ document.addEventListener("DOMContentLoaded", () => {
         portalLayout.addEventListener("click", (e) => {
             const saveBtn = e.target.closest(".btn-save-row");
             if (saveBtn) {
-                const original = saveBtn.textContent;
+                const original = saveBtn.dataset.origLabel || saveBtn.textContent;
+                saveBtn.dataset.origLabel = original;
                 saveBtn.textContent = "Saved!";
-                setTimeout(() => { saveBtn.textContent = original; }, 1200);
+                saveBtn.classList.add("is-saved");
+                setTimeout(() => {
+                    saveBtn.textContent = original;
+                    saveBtn.classList.remove("is-saved");
+                }, 1600);
             }
             const manageBtn = e.target.closest(".btn-manage-account");
             if (manageBtn) {

@@ -2298,10 +2298,17 @@ body.checkout-body,
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--border-subtle);
+    position: relative;
+    z-index: 50;
+}
+
+.portal-topbar::before {
+    display: none;
 }
 
 .topbar-greeting h1 {
     font-family: var(--font-title);
+    font-weight: 400;
     font-size: 2.2rem;
     color: var(--charcoal);
     line-height: 1.05;
@@ -2309,9 +2316,11 @@ body.checkout-body,
 
 .portal-role {
     font-family: var(--font-nav);
-    font-size: 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--red-deep);
+    margin-top: 4px;
 }
 
 .topbar-actions {
@@ -2459,6 +2468,7 @@ body.checkout-body,
 
 .panel-title {
     font-family: var(--font-title);
+    font-weight: 400;
     font-size: 1.5rem;
     color: var(--charcoal);
     margin-bottom: 16px;
@@ -2480,9 +2490,11 @@ body.checkout-body,
 .portal-table thead th {
     background-color: var(--warm-cream);
     font-family: var(--font-nav);
-    font-size: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
+    padding: 14px 12px;
 }
 
 .status-badge {
@@ -2553,19 +2565,51 @@ body.checkout-body,
 .btn-add-item,
 .btn-save-row,
 .btn-manage-account {
-    padding: 6px 14px;
+    padding: 8px 16px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--charcoal);
     background-color: var(--cream);
     color: var(--charcoal);
     font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-quick-reorder:hover,
+.btn-save-row:hover,
+.btn-manage-account:hover {
+    background-color: var(--diner-gold);
+    color: var(--charcoal);
+}
+
+.btn-save-row.is-saved,
+.btn-save-row.is-saved:hover {
+    background-color: #059669;
+    color: #ffffff;
+    border-color: #065f46;
 }
 
 .btn-add-item {
-    background-color: var(--charcoal);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    background-color: var(--diner-gold);
+    color: var(--charcoal);
+    border: 2px solid var(--charcoal);
+    margin: 22px 0 22px;
+}
+
+.btn-add-item:hover {
+    background-color: var(--red-bright);
     color: var(--cream);
-    margin-bottom: 14px;
+    border-color: var(--red-deep);
+}
+
+.btn-plus-icon {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
 }
 
 /* Order Supplies 70/30 Split */
@@ -2596,12 +2640,22 @@ body.checkout-body,
     border: 2px solid var(--red-deep);
     border-radius: var(--radius-sm);
     padding: 8px 14px;
-    font-family: var(--font-nav);
-    font-size: 1.05rem;
-    letter-spacing: 0.03em;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
     cursor: pointer;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-toolbar select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 8px 38px 8px 14px;
+    min-width: 170px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2329241e' d='M1.41.59L6 5.17 10.59.59 12 2 6 8 0 2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
 }
 
 .filter-toolbar select:focus,
@@ -2742,6 +2796,12 @@ body.checkout-body,
     font-family: var(--font-title);
     font-size: 1.2rem;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-submit-supply:hover {
+    background-color: var(--red-bright);
+    color: var(--cream);
 }
 
 .status-filter-tabs,
@@ -2763,12 +2823,23 @@ body.checkout-body,
     font-size: 1.05rem;
     text-transform: uppercase;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.status-tab:hover,
+.subtab-btn:hover {
+    background-color: var(--diner-gold);
+    color: var(--charcoal);
 }
 
 .status-tab.active,
 .subtab-btn.active {
     background-color: var(--charcoal);
     color: var(--cream);
+}
+
+.subtab-bar {
+    margin-bottom: 22px;
 }
 
 .subtab-panel {
@@ -2789,15 +2860,39 @@ body.checkout-body,
     display: table-row;
 }
 
+.packing-slip-box,
+.receipt-box {
+    padding: 14px 18px;
+    background-color: var(--warm-cream);
+    border-radius: var(--radius-sm);
+}
+
+.packing-slip-box ul,
+.receipt-box ul {
+    padding-left: 24px;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    list-style-position: outside;
+}
+
 .portal-table select {
+    appearance: none;
+    -webkit-appearance: none;
     background-color: var(--cream);
     color: var(--charcoal);
     border: 2px solid var(--red-deep);
     border-radius: var(--radius-sm);
-    padding: 6px 10px;
-    font-family: var(--font-nav);
-    font-size: 0.95rem;
+    padding: 8px 38px 8px 14px;
+    min-width: 152px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
     cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2329241e' d='M1.41.59L6 5.17 10.59.59 12 2 6 8 0 2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
 }
 
 .btn-expand-packing-slip,
