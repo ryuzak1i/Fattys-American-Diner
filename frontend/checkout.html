@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout | Fatty's American Diner</title>
+    <link rel="icon" type="image/png" href="assets/logos/complete-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,16 +55,19 @@
                     <h2 class="checkout-heading">CONTACT INFO</h2>
                     <div class="form-group">
                         <label for="customer-name">Full Name</label>
-                        <input type="text" id="customer-name" name="customerName" form="checkout-form" placeholder="Juan Dela Cruz" required>
+                        <input type="text" id="customer-name" name="customerName" form="checkout-form" placeholder="Juan Dela Cruz" minlength="5" required>
+                        <span class="field-error" id="error-customer-name" aria-live="polite"></span>
                     </div>
                     <div class="checkout-field-row">
                         <div class="form-group">
                             <label for="customer-phone">Contact Number</label>
-                            <input type="tel" id="customer-phone" name="customerPhone" form="checkout-form" placeholder="09XX XXX XXXX" required>
+                            <input type="tel" id="customer-phone" name="customerPhone" form="checkout-form" placeholder="09171234567" inputmode="numeric" maxlength="11" required>
+                            <span class="field-error" id="error-customer-phone" aria-live="polite"></span>
                         </div>
                         <div class="form-group">
                             <label for="customer-email">Email Address</label>
-                            <input type="email" id="customer-email" name="customerEmail" form="checkout-form" placeholder="you@example.com">
+                            <input type="email" id="customer-email" name="customerEmail" form="checkout-form" placeholder="you@example.com" required>
+                            <span class="field-error" id="error-customer-email" aria-live="polite"></span>
                         </div>
                     </div>
                 </div>

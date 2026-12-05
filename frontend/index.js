@@ -31,6 +31,31 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", updateHeaderState, { passive: true });
     }
 
+    /* Hamburger Mobile Navigation Toggle */
+    const hamburgerBtn = document.querySelector(".hamburger-menu");
+    const navbarEl = document.querySelector(".navbar");
+    if (hamburgerBtn && navbarEl) {
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+        hamburgerBtn.addEventListener("click", () => {
+            const isOpen = navbarEl.classList.toggle("nav-open");
+            hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navbarEl.querySelectorAll(".nav-left a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navbarEl.classList.remove("nav-open");
+                hamburgerBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 720 && navbarEl.classList.contains("nav-open")) {
+                navbarEl.classList.remove("nav-open");
+                hamburgerBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
     /* ======================================================================
        3. MENU HERO CAROUSEL (Side arrows, bottom dots, and touch swipe)
        ====================================================================== */
@@ -791,8 +816,61 @@ document.addEventListener("DOMContentLoaded", () => {
         const orderNumEl = document.getElementById("generated-order-number");
         const orderDetailsEl = document.getElementById("order-confirm-details");
 
+        const nameInput = document.getElementById("customer-name");
+        const phoneInput = document.getElementById("customer-phone");
+        const emailInput = document.getElementById("customer-email");
+        const nameErrEl = document.getElementById("error-customer-name");
+        const phoneErrEl = document.getElementById("error-customer-phone");
+        const emailErrEl = document.getElementById("error-customer-email");
+
+        const fullNameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)+$/;
+        const phoneRegex = /^\d{10,11}$/;
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/i;
+
+        const setFieldError = (input, errEl, message) => {
+            if (errEl) errEl.textContent = message;
+            if (input) input.classList.toggle("input-invalid", Boolean(message));
+            return !message;
+        };
+
+        const validateFullName = () => {
+            const val = nameInput?.value.trim() || "";
+            if (!val) return setFieldError(nameInput, nameErrEl, "Full name is required.");
+            if (/\d/.test(val)) return setFieldError(nameInput, nameErrEl, "Full name must contain letters only (no numbers).");
+            if (val.length < 5 || !fullNameRegex.test(val)) {
+                return setFieldError(nameInput, nameErrEl, "Please enter your full name (first and last name, letters only, min. 5 characters).");
+            }
+            return setFieldError(nameInput, nameErrEl, "");
+        };
+
+        const validatePhone = () => {
+            const val = phoneInput?.value.trim() || "";
+            if (!val) return setFieldError(phoneInput, phoneErrEl, "Contact number is required.");
+            if (/[^\d]/.test(val)) return setFieldError(phoneInput, phoneErrEl, "Contact number must contain numbers only (no letters or symbols).");
+            if (!phoneRegex.test(val)) return setFieldError(phoneInput, phoneErrEl, "Please enter a valid 10- to 11-digit contact number.");
+            return setFieldError(phoneInput, phoneErrEl, "");
+        };
+
+        const validateEmail = () => {
+            const val = emailInput?.value.trim() || "";
+            if (!val) return setFieldError(emailInput, emailErrEl, "Email address is required.");
+            if (!emailRegex.test(val)) {
+                return setFieldError(emailInput, emailErrEl, "Please enter a valid email with @ and .com (e.g., name@example.com).");
+            }
+            return setFieldError(emailInput, emailErrEl, "");
+        };
+
+        nameInput?.addEventListener("input", validateFullName);
+        phoneInput?.addEventListener("input", validatePhone);
+        emailInput?.addEventListener("input", validateEmail);
+
         checkoutForm?.addEventListener("submit", (e) => {
             e.preventDefault();
+            const isNameOk = validateFullName();
+            const isPhoneOk = validatePhone();
+            const isEmailOk = validateEmail();
+            if (!isNameOk || !isPhoneOk || !isEmailOk) return;
+
             const orderNum = `FAD-${Math.floor(1000 + Math.random() * 9000)}`;
             const pickupTime = document.getElementById("pickup-time")?.value || "";
             const payment = checkoutForm.querySelector('input[name="paymentMethod"]:checked')?.value || "GCash / Maya / QRPh";
@@ -800,7 +878,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (orderNumEl) orderNumEl.textContent = orderNum;
             if (orderDetailsEl) {
-                orderDetailsEl.textContent = `Branch: Fatty's – ${branch} · Time: ${pickupTime} · Payment: ${payment}`;
+                orderDetailsEl.innerHTML = `
+                    <span><strong>Branch:</strong> Fatty's – ${branch}</span>
+                    <span><strong>Pickup Time:</strong> ${pickupTime}</span>
+                    <span><strong>Payment:</strong> ${payment}</span>
+                `;
             }
 
             checkoutForm.hidden = true;
@@ -882,6 +964,359 @@ document.addEventListener("DOMContentLoaded", () => {
         nextFeaturedBtn?.addEventListener("click", () => {
             activeIdx = (activeIdx + 1) % featuredItems.length;
             renderFeatured("next");
+        });
+    }
+
+    /* ======================================================================
+       9. PORTAL LOGIN (portal-login.html)
+       ====================================================================== */
+    const portalLoginForm = document.getElementById("portal-login-form");
+    if (portalLoginForm) {
+        const loginEmailEl = document.getElementById("login-email");
+        const loginPassEl = document.getElementById("login-password");
+        const loginErrEl = document.getElementById("portal-login-error");
+        const forgotLink = document.getElementById("forgot-password-link");
+
+        portalLoginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = loginEmailEl?.value.trim().toLowerCase() || "";
+            const password = loginPassEl?.value || "";
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                if (loginErrEl) loginErrEl.textContent = "Please enter a valid email address.";
+                return;
+            }
+            if (password.length < 4) {
+                if (loginErrEl) loginErrEl.textContent = "Password must be at least 4 characters.";
+                return;
+            }
+
+            if (loginErrEl) loginErrEl.textContent = "";
+            const role = email.includes("admin") ? "admin" : "franchisee";
+            localStorage.setItem("fattys_portal_user", JSON.stringify({ email, role }));
+            window.location.href = role === "admin" ? "admin-portal.html" : "franchisee-portal.html";
+        });
+
+        forgotLink?.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (loginErrEl) {
+                loginErrEl.style.color = "var(--charcoal)";
+                loginErrEl.textContent = "Please contact Fatty's Head Office to reset your portal password.";
+            }
+        });
+    }
+
+    /* ======================================================================
+       10. FRANCHISEE & ADMIN PORTALS (Tabs, Popovers, Steppers, Filters)
+       ====================================================================== */
+    const portalLayout = document.querySelector(".portal-layout");
+    if (portalLayout) {
+        // 10a. Sidebar Tab Switching
+        const navLinks = portalLayout.querySelectorAll(".portal-nav-link[data-tab]");
+        const tabPanels = portalLayout.querySelectorAll(".portal-tab-panel");
+
+        const activateTab = (tabId) => {
+            navLinks.forEach((lnk) => {
+                lnk.classList.toggle("active", lnk.dataset.tab === tabId);
+            });
+            tabPanels.forEach((panel) => {
+                const match = panel.id === `tab-${tabId}` || panel.id === `tab-admin-${tabId}`;
+                panel.classList.toggle("active", match);
+            });
+        };
+
+        navLinks.forEach((lnk) => {
+            lnk.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (lnk.dataset.tab) activateTab(lnk.dataset.tab);
+            });
+        });
+
+        portalLayout.querySelectorAll(".btn-place-supply-order").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                activateTab("order-supplies");
+            });
+        });
+
+        // 10b. Subtab Switching (Admin Portal)
+        portalLayout.querySelectorAll(".subtab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const parent = btn.closest(".portal-tab-panel");
+                if (!parent) return;
+                parent.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const targetId = btn.dataset.subtab;
+                parent.querySelectorAll(".subtab-panel").forEach((p) => {
+                    p.classList.toggle("active", p.id === `subtab-${targetId}`);
+                });
+            });
+        });
+
+        // 10c. Topbar Search, Notifications & Account Profile Popovers
+        const topbarActions = portalLayout.querySelector(".topbar-actions");
+        if (topbarActions) {
+            const popover = document.createElement("div");
+            popover.className = "portal-popover";
+            popover.hidden = true;
+            topbarActions.appendChild(popover);
+
+            const savedUser = (() => {
+                try { return JSON.parse(localStorage.getItem("fattys_portal_user") || "null"); }
+                catch { return null; }
+            })();
+            const isAdmin = Boolean(document.getElementById("tab-admin-dashboard"));
+
+            const togglePopover = (html, key) => {
+                if (!popover.hidden && popover.dataset.key === key) {
+                    popover.hidden = true;
+                    return;
+                }
+                popover.dataset.key = key;
+                popover.innerHTML = html;
+                popover.hidden = false;
+            };
+
+            topbarActions.querySelector('[aria-label="Notifications"]')?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                togglePopover(`
+                    <h4>Notifications</h4>
+                    <ul>
+                        <li><strong>#SO-0001</strong> is currently <em>Pending</em> review.</li>
+                        <li><strong>#SO-0003</strong> has been <em>Approved</em> for dispatch.</li>
+                        <li>New commissary inventory sync completed.</li>
+                    </ul>
+                `, "notifications");
+            });
+
+            topbarActions.querySelector('[aria-label="Account Profile"]')?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const email = savedUser?.email || (isAdmin ? "admin@fattys.com" : "franchisee@fattys.com");
+                const roleLabel = isAdmin ? "Head Office Admin" : "Franchisee (Taguig Branch)";
+                togglePopover(`
+                    <h4>Account Profile</h4>
+                    <ul>
+                        <li><strong>User:</strong> Juan Dela Cruz</li>
+                        <li><strong>Email:</strong> ${email}</li>
+                        <li><strong>Role:</strong> ${roleLabel}</li>
+                    </ul>
+                    <a href="portal-login.html" class="logout-link" style="margin-top:12px; justify-content:center; color:var(--charcoal); border-color:var(--charcoal);">Log out</a>
+                `, "profile");
+            });
+
+            topbarActions.querySelector('[aria-label="Search"]')?.addEventListener("click", () => {
+                popover.hidden = true;
+                const activeSearch = portalLayout.querySelector(".portal-tab-panel.active input[type='search']");
+                if (activeSearch) {
+                    activeSearch.focus();
+                } else {
+                    activateTab(isAdmin ? "supply-orders" : "order-supplies");
+                    setTimeout(() => portalLayout.querySelector(".portal-tab-panel.active input[type='search']")?.focus(), 50);
+                }
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!topbarActions.contains(e.target)) popover.hidden = true;
+            });
+        }
+
+        // 10d. Expandable Receipts & Packing Slips
+        portalLayout.addEventListener("click", (e) => {
+            const expandBtn = e.target.closest(".btn-expand-receipt, .btn-expand-packing-slip");
+            if (expandBtn) {
+                const row = expandBtn.closest("tr");
+                const detailRow = row?.nextElementSibling;
+                if (detailRow && (detailRow.classList.contains("receipt-detail-row") || detailRow.classList.contains("packing-slip-row"))) {
+                    const isOpen = detailRow.classList.toggle("open");
+                    expandBtn.setAttribute("aria-expanded", String(isOpen));
+                }
+            }
+        });
+
+        // 10e. Status Filter Tabs (All / Pending / Approved / Dispatched / Delivered)
+        portalLayout.querySelectorAll(".status-filter-tabs").forEach((tabBar) => {
+            tabBar.addEventListener("click", (e) => {
+                const btn = e.target.closest(".status-tab[data-status]");
+                if (!btn) return;
+                tabBar.querySelectorAll(".status-tab").forEach((b) => {
+                    b.classList.toggle("active", b === btn);
+                    b.setAttribute("aria-selected", String(b === btn));
+                });
+
+                const filter = btn.dataset.status;
+                const section = tabBar.closest(".portal-tab-panel");
+                section?.querySelectorAll("tbody tr.order-row").forEach((row) => {
+                    const show = filter === "all" || row.dataset.status === filter;
+                    row.style.display = show ? "" : "none";
+                    const next = row.nextElementSibling;
+                    if (next && (next.classList.contains("receipt-detail-row") || next.classList.contains("packing-slip-row"))) {
+                        if (!show) next.classList.remove("open");
+                    }
+                });
+            });
+        });
+
+        // 10f. Franchisee Portal: Supply Steppers, Summary, Reorder, Submit & Catalog Filter
+        const catalogGrid = document.getElementById("commissary-catalog");
+        const summaryItemsEl = document.getElementById("supply-summary-items");
+        const summaryTotalEl = document.getElementById("supply-order-total");
+        const supplyOrderForm = document.getElementById("supply-order-form");
+
+        const syncSupplySummary = () => {
+            if (!catalogGrid || !summaryItemsEl || !summaryTotalEl) return;
+            const selected = [];
+            let total = 0;
+
+            catalogGrid.querySelectorAll(".supply-item-card").forEach((card) => {
+                const input = card.querySelector("input[type='number']");
+                const qty = parseInt(input?.value || "0", 10) || 0;
+                if (qty > 0) {
+                    const name = card.querySelector(".supply-item-name")?.textContent.trim() || "Supply Item";
+                    const rawPrice = parsePrice(card.querySelector(".supply-item-price")?.textContent || "0");
+                    const unitPrice = rawPrice > 0 ? rawPrice : 350;
+                    const lineTotal = unitPrice * qty;
+                    total += lineTotal;
+                    selected.push({ name, qty, lineTotal });
+                }
+            });
+
+            if (selected.length === 0) {
+                summaryItemsEl.innerHTML = `<p class="empty-summary-msg">No supplies selected yet.</p>`;
+            } else {
+                summaryItemsEl.innerHTML = selected.map((item) =>
+                    `<div class="total-row" style="margin-bottom:8px;"><span>${item.name} × ${item.qty}</span><span>${formatPeso(item.lineTotal)}</span></div>`
+                ).join("");
+            }
+            summaryTotalEl.textContent = formatPeso(total);
+        };
+
+        if (catalogGrid) {
+            catalogGrid.addEventListener("click", (e) => {
+                const minusBtn = e.target.closest(".qty-minus");
+                const plusBtn = e.target.closest(".qty-plus");
+                if (!minusBtn && !plusBtn) return;
+
+                const stepper = (minusBtn || plusBtn).closest(".qty-stepper");
+                const input = stepper?.querySelector("input[type='number']");
+                if (!input) return;
+                let val = parseInt(input.value || "0", 10) || 0;
+                if (minusBtn && val > 0) val -= 1;
+                if (plusBtn) val += 1;
+                input.value = String(val);
+                syncSupplySummary();
+            });
+
+            catalogGrid.addEventListener("input", (e) => {
+                if (e.target.matches("input[type='number']")) {
+                    if (parseInt(e.target.value || "0", 10) < 0) e.target.value = "0";
+                    syncSupplySummary();
+                }
+            });
+
+            const supplySearch = document.getElementById("supply-search");
+            const supplyCatFilter = document.getElementById("supply-category-filter");
+            const filterCatalog = () => {
+                const q = (supplySearch?.value || "").trim().toLowerCase();
+                const cat = supplyCatFilter?.value || "all";
+                catalogGrid.querySelectorAll(".supply-item-card").forEach((card) => {
+                    const name = card.querySelector(".supply-item-name")?.textContent.toLowerCase() || "";
+                    const matchText = !q || name.includes(q);
+                    const matchCat = cat === "all" || card.dataset.category === cat;
+                    card.style.display = matchText && matchCat ? "" : "none";
+                });
+            };
+            supplySearch?.addEventListener("input", filterCatalog);
+            supplyCatFilter?.addEventListener("change", filterCatalog);
+
+            // Quick Reorder Staples
+            portalLayout.querySelectorAll(".btn-quick-reorder").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const stapleName = btn.closest(".staple-item")?.querySelector(".staple-name")?.textContent.trim().toLowerCase() || "";
+                    const matchCard = Array.from(catalogGrid.querySelectorAll(".supply-item-card")).find((c) =>
+                        (c.querySelector(".supply-item-name")?.textContent.toLowerCase() || "").includes(stapleName.split(" ")[0])
+                    ) || catalogGrid.querySelector(".supply-item-card");
+
+                    const input = matchCard?.querySelector("input[type='number']");
+                    if (input) {
+                        input.value = String((parseInt(input.value || "0", 10) || 0) + 1);
+                        syncSupplySummary();
+                    }
+                    activateTab("order-supplies");
+                });
+            });
+
+            // Submit Supply Order
+            supplyOrderForm?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const totalText = summaryTotalEl?.textContent || "₱ 0.00";
+                if (parsePrice(totalText) <= 0) {
+                    alert("Please select at least 1 supply item before submitting.");
+                    return;
+                }
+
+                const deliveryDate = document.getElementById("preferred-delivery-date")?.value || "TBD";
+                const orderId = `#SO-${Math.floor(1000 + Math.random() * 9000)}`;
+                const today = new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+                const historyBody = document.querySelector("#tab-order-history tbody");
+
+                if (historyBody) {
+                    const rowHtml = `
+                        <tr class="order-row" data-status="pending">
+                            <td>${orderId}</td>
+                            <td>${today}</td>
+                            <td>${deliveryDate}</td>
+                            <td>${totalText}</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button type="button" class="btn-expand-receipt" aria-expanded="false" aria-label="Toggle itemized receipt for ${orderId}">
+                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="receipt-detail-row">
+                            <td colspan="6">
+                                <div class="receipt-box">
+                                    <h4>Itemized Receipt — ${orderId}</h4>
+                                    <p>Submitted for ${deliveryDate} (${totalText})</p>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    historyBody.insertAdjacentHTML("afterbegin", rowHtml);
+                }
+
+                catalogGrid.querySelectorAll("input[type='number']").forEach((inp) => { inp.value = "0"; });
+                syncSupplySummary();
+                supplyOrderForm.reset();
+                activateTab("order-history");
+            });
+        }
+
+        // 10g. Admin Portal: Order Status Selectors & Row Action Buttons
+        portalLayout.addEventListener("change", (e) => {
+            if (e.target.matches(".portal-table select")) {
+                const row = e.target.closest("tr.order-row");
+                if (row) {
+                    row.dataset.status = e.target.value;
+                }
+            }
+        });
+
+        portalLayout.addEventListener("click", (e) => {
+            const saveBtn = e.target.closest(".btn-save-row");
+            if (saveBtn) {
+                const original = saveBtn.textContent;
+                saveBtn.textContent = "Saved!";
+                setTimeout(() => { saveBtn.textContent = original; }, 1200);
+            }
+            const manageBtn = e.target.closest(".btn-manage-account");
+            if (manageBtn) {
+                alert("Account management updated for this franchisee.");
+            }
+            const addBtn = e.target.closest(".btn-add-item");
+            if (addBtn) {
+                alert(`${addBtn.textContent.trim()} dialog ready.`);
+            }
         });
     }
 });
