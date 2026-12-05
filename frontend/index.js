@@ -905,38 +905,161 @@ document.addEventListener("DOMContentLoaded", () => {
         phoneInput?.addEventListener("input", validatePhone);
         emailInput?.addEventListener("input", validateEmail);
 
+        // Store hours validation for Pickup Time
+        const pickupTimeInput = document.getElementById("pickup-time");
+        const pickupHoursHint = document.getElementById("pickup-hours-hint");
+        const pickupTimeErrEl = document.getElementById("error-pickup-time");
+        const getBranchHoursForToday = () => {
+            const day = new Date().getDay(); // 0=Sun .. 6=Sat
+            const isGenTri = selectedBranch.toLowerCase().includes("general trias") || selectedBranch.toLowerCase().includes("cavite");
+            if (isGenTri) {
+                if (day === 2) {
+                    return { closed: true, min: "", max: "", hint: "General Trias, Cavite is closed on Tuesdays (Open Wed–Mon, 4:00 PM – 11:00 PM)." };
+                }
+                return { closed: false, min: "16:00", max: "23:00", hint: "Store hours (General Trias): Wed–Mon, 4:00 PM – 11:00 PM (Closed Tuesdays)" };
+            }
+            // Ayala Malls Arca South, Taguig
+            if (day >= 1 && day <= 4) {
+                return { closed: false, min: "10:00", max: "21:00", hint: "Store hours (Arca South): Mon–Thu, 10:00 AM – 9:00 PM" };
+            }
+            return { closed: false, min: "10:00", max: "22:00", hint: "Store hours (Arca South): Fri–Sun, 10:00 AM – 10:00 PM" };
+        };
+
+        const branchHours = getBranchHoursForToday();
+        if (pickupHoursHint) pickupHoursHint.textContent = branchHours.hint;
+        if (pickupTimeInput && !branchHours.closed) {
+            pickupTimeInput.min = branchHours.min;
+            pickupTimeInput.max = branchHours.max;
+        }
+
+        const validatePickupTime = () => {
+            if (branchHours.closed) {
+                return setFieldError(pickupTimeInput, pickupTimeErrEl, branchHours.hint);
+            }
+            const val = pickupTimeInput?.value || "";
+            if (!val) return setFieldError(pickupTimeInput, pickupTimeErrEl, "Please select a pickup time within store hours.");
+            if (val < branchHours.min || val > branchHours.max) {
+                return setFieldError(pickupTimeInput, pickupTimeErrEl, `Selected time is outside store hours (${branchHours.hint}).`);
+            }
+            return setFieldError(pickupTimeInput, pickupTimeErrEl, "");
+        };
+        pickupTimeInput?.addEventListener("input", validatePickupTime);
+
+        // Payment confirmation toggle (E-Wallet proof upload vs Credit/Debit Card)
+        const ewalletBox = document.getElementById("ewallet-proof-box");
+        const cardBox = document.getElementById("card-confirm-box");
+        const refNumInput = document.getElementById("payment-ref-number");
+        const proofFileInput = document.getElementById("payment-proof-file");
+        const proofFilenameEl = document.getElementById("payment-proof-filename");
+        const proofPreviewEl = document.getElementById("payment-proof-preview");
+        const proofErrEl = document.getElementById("error-payment-proof");
+        const cardBrandEl = document.getElementById("card-brand");
+        const cardLast4El = document.getElementById("card-last4");
+        const cardCheckEl = document.getElementById("card-confirm-check");
+        const cardErrEl = document.getElementById("error-card-confirm");
+        let uploadedProofDataUrl = "";
+
+        const syncPaymentPanels = () => {
+            const selectedMethod = checkoutForm?.querySelector('input[name="paymentMethod"]:checked')?.value || "GCash / Maya / QRPh";
+            const isCard = selectedMethod.toLowerCase().includes("card");
+            if (ewalletBox) ewalletBox.hidden = isCard;
+            if (cardBox) cardBox.hidden = !isCard;
+            if (proofErrEl) proofErrEl.textContent = "";
+            if (cardErrEl) cardErrEl.textContent = "";
+        };
+
+        checkoutForm?.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+            radio.addEventListener("change", syncPaymentPanels);
+        });
+        syncPaymentPanels();
+
+        proofFileInput?.addEventListener("change", () => {
+            const file = proofFileInput.files?.[0];
+            if (!file) return;
+            if (proofFilenameEl) proofFilenameEl.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = () => {
+                uploadedProofDataUrl = typeof reader.result === "string" ? reader.result : "";
+                if (proofPreviewEl && uploadedProofDataUrl) {
+                    proofPreviewEl.src = uploadedProofDataUrl;
+                    proofPreviewEl.hidden = false;
+                }
+                if (proofErrEl) proofErrEl.textContent = "";
+            };
+            reader.readAsDataURL(file);
+        });
+
+        const validatePaymentConfirmation = () => {
+            const selectedMethod = checkoutForm?.querySelector('input[name="paymentMethod"]:checked')?.value || "GCash / Maya / QRPh";
+            const isCard = selectedMethod.toLowerCase().includes("card");
+            if (isCard) {
+                const last4 = (cardLast4El?.value || "").trim();
+                if (last4 && !/^\d{4}$/.test(last4)) {
+                    if (cardErrEl) cardErrEl.textContent = "Last 4 digits must be 4 numbers.";
+                    return false;
+                }
+                if (!cardCheckEl?.checked) {
+                    if (cardErrEl) cardErrEl.textContent = "Please check the confirmation box for your card payment.";
+                    return false;
+                }
+                if (cardErrEl) cardErrEl.textContent = "";
+                return true;
+            }
+            const ref = (refNumInput?.value || "").trim();
+            if (!ref) {
+                if (proofErrEl) proofErrEl.textContent = "Please enter your payment reference number.";
+                return false;
+            }
+            if (!uploadedProofDataUrl && (!proofFileInput?.files || proofFileInput.files.length === 0)) {
+                if (proofErrEl) proofErrEl.textContent = "Please upload a screenshot of your payment confirmation.";
+                return false;
+            }
+            if (proofErrEl) proofErrEl.textContent = "";
+            return true;
+        };
+
         checkoutForm?.addEventListener("submit", (e) => {
             e.preventDefault();
             const isNameOk = validateFullName();
             const isPhoneOk = validatePhone();
             const isEmailOk = validateEmail();
-            if (!isNameOk || !isPhoneOk || !isEmailOk) return;
+            const isTimeOk = validatePickupTime();
+            const isPayOk = validatePaymentConfirmation();
+            if (!isNameOk || !isPhoneOk || !isEmailOk || !isTimeOk || !isPayOk) return;
 
             const orderNum = `FAD-${Math.floor(1000 + Math.random() * 9000)}`;
             const pickupTime = document.getElementById("pickup-time")?.value || "";
             const payment = checkoutForm.querySelector('input[name="paymentMethod"]:checked')?.value || "GCash / Maya / QRPh";
             const branch = localStorage.getItem("fattys_selected_branch") || "General Trias, Cavite";
+            const isCard = payment.toLowerCase().includes("card");
+            const proofSummary = isCard
+                ? `${cardBrandEl?.value || "Card"}${cardLast4El?.value ? ` (•••• ${cardLast4El.value.trim()})` : ""}`
+                : `Ref: ${(refNumInput?.value || "").trim()}`;
 
             if (orderNumEl) orderNumEl.textContent = orderNum;
             if (orderDetailsEl) {
                 orderDetailsEl.innerHTML = `
                     <span><strong>Branch:</strong> Fatty's – ${branch}</span>
                     <span><strong>Pickup Time:</strong> ${pickupTime}</span>
-                    <span><strong>Payment:</strong> ${payment}</span>
+                    <span><strong>Payment:</strong> ${payment} (${proofSummary})</span>
                 `;
             }
 
             // Save customer order to shared localStorage for Admin Portal
             try {
                 const custOrders = JSON.parse(localStorage.getItem("fattys_customer_orders") || "[]");
+                const todayISO = new Date().toISOString().slice(0, 10);
                 custOrders.unshift({
                     id: `#${orderNum}`,
                     customer: nameInput?.value.trim() || "Guest Customer",
                     branch,
                     fulfillment: "Pickup",
                     payment,
+                    proofSummary,
+                    proofImg: isCard ? "" : uploadedProofDataUrl,
                     total: document.getElementById("cart-total")?.textContent.trim() || "₱ 0.00",
-                    status: "pending"
+                    status: "pending",
+                    dateISO: todayISO
                 });
                 localStorage.setItem("fattys_customer_orders", JSON.stringify(custOrders));
             } catch {
@@ -1274,36 +1397,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const section = tabBar.closest(".portal-tab-panel");
                 if (statusBtn) {
-                    const filter = statusBtn.dataset.status;
-                    section?.querySelectorAll("tbody tr.order-row").forEach((row) => {
-                        const show = filter === "all" || row.dataset.status === filter;
-                        row.style.display = show ? "" : "none";
-                        const next = row.nextElementSibling;
-                        if (next && (next.classList.contains("receipt-detail-row") || next.classList.contains("packing-slip-row"))) {
-                            if (!show) next.classList.remove("open");
-                        }
-                    });
+                    if (section?.id === "tab-supply-orders") {
+                        applySupplyOrderFilters();
+                    } else {
+                        const filter = statusBtn.dataset.status;
+                        section?.querySelectorAll("tbody tr.order-row").forEach((row) => {
+                            const show = filter === "all" || row.dataset.status === filter;
+                            row.style.display = show ? "" : "none";
+                            const next = row.nextElementSibling;
+                            if (next && (next.classList.contains("receipt-detail-row") || next.classList.contains("packing-slip-row"))) {
+                                if (!show) next.classList.remove("open");
+                            }
+                        });
+                    }
                 } else if (fulfillBtn) {
                     applyCustomerOrderFilters();
                 }
             });
         });
 
+        function applySupplyOrderFilters() {
+            const supplySection = document.getElementById("tab-supply-orders");
+            if (!supplySection) return;
+            const activeStatus = supplySection.querySelector(".status-tab[data-status].active")?.dataset.status || "all";
+            const dateVal = document.getElementById("supply-date-filter")?.value || "";
+
+            supplySection.querySelectorAll("tbody tr.order-row").forEach((row) => {
+                const matchStatus = activeStatus === "all" || row.dataset.status === activeStatus;
+                const rowDate = row.dataset.date || "";
+                const matchDate = !dateVal || rowDate === dateVal;
+                const show = matchStatus && matchDate;
+                row.style.display = show ? "" : "none";
+                const next = row.nextElementSibling;
+                if (next && next.classList.contains("packing-slip-row") && !show) {
+                    next.classList.remove("open");
+                }
+            });
+        }
+        document.getElementById("supply-date-filter")?.addEventListener("change", applySupplyOrderFilters);
+
         function applyCustomerOrderFilters() {
             const custSection = document.getElementById("tab-customer-orders");
             if (!custSection) return;
             const activeFulfill = custSection.querySelector(".status-tab[data-fulfillment].active")?.dataset.fulfillment || "all";
             const statusFilter = document.getElementById("customer-status-filter")?.value || "all";
+            const dateVal = document.getElementById("customer-date-filter")?.value || "";
 
             custSection.querySelectorAll("tbody tr").forEach((row) => {
                 const fulfillmentText = (row.cells[3]?.textContent || "").trim().toLowerCase();
                 const rowStatus = row.querySelector("select")?.value || "pending";
+                const rowDate = row.dataset.date || "";
                 const matchFulfill = activeFulfill === "all" || fulfillmentText === activeFulfill;
                 const matchStatus = statusFilter === "all" || rowStatus === statusFilter;
-                row.style.display = matchFulfill && matchStatus ? "" : "none";
+                const matchDate = !dateVal || rowDate === dateVal;
+                row.style.display = matchFulfill && matchStatus && matchDate ? "" : "none";
             });
         }
         document.getElementById("customer-status-filter")?.addEventListener("change", applyCustomerOrderFilters);
+        document.getElementById("customer-date-filter")?.addEventListener("change", applyCustomerOrderFilters);
 
         // 10f. Shared Supply Orders Store (Connects Franchisee & Admin Portals)
         const SUPPLY_ORDERS_KEY = "fattys_supply_orders";
@@ -1346,6 +1497,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <ul>
                                     ${(o.items || []).map((it) => `<li>${it.name} × ${it.qty} — ${formatPeso(it.lineTotal)}</li>`).join("")}
                                 </ul>
+                                ${o.notes ? `<p class="packing-slip-notes"><strong>Note:</strong> ${o.notes}</p>` : ""}
                             </div>
                         </td>
                     </tr>
@@ -1377,7 +1529,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (supplyBody) {
                 supplyBody.querySelectorAll(".dynamic-supply-row").forEach((el) => el.remove());
                 const rowsHtml = orders.map((o) => `
-                    <tr class="order-row dynamic-supply-row" data-status="${o.status}" data-order-id="${o.id}">
+                    <tr class="order-row dynamic-supply-row" data-status="${o.status}" data-order-id="${o.id}" data-date="${o.deliveryDate || ""}">
                         <td>${o.id}</td>
                         <td>${o.branch}</td>
                         <td>${o.deliveryDate}</td>
@@ -1403,6 +1555,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <ul>
                                     ${(o.items || []).map((it) => `<li>${it.name} × ${it.qty}</li>`).join("")}
                                 </ul>
+                                ${o.notes ? `<p class="packing-slip-notes"><strong>Franchisee Note:</strong> ${o.notes}</p>` : ""}
                             </div>
                         </td>
                     </tr>
@@ -1435,13 +1588,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             custBody.querySelectorAll(".dynamic-cust-row").forEach((el) => el.remove());
             const rowsHtml = custOrders.map((co) => `
-                <tr class="dynamic-cust-row" data-cust-order-id="${co.id}">
+                <tr class="dynamic-cust-row" data-cust-order-id="${co.id}" data-date="${co.dateISO || ""}">
                     <td>${co.id}</td>
                     <td>${co.customer}</td>
                     <td>${co.branch}</td>
                     <td>${co.fulfillment || "Pickup"}</td>
                     <td>${co.payment}</td>
-                    <td>—</td>
+                    <td>${co.proofSummary ? `<a href="#" class="proof-link" data-proof-order="${co.id}">${co.proofImg ? "View Proof" : co.proofSummary}</a>` : "—"}</td>
                     <td>${co.total}</td>
                     <td>
                         <select aria-label="Update status for ${co.id}">
@@ -1470,10 +1623,52 @@ document.addEventListener("DOMContentLoaded", () => {
                 adminPendingCustKpi.textContent = String(pendingCustCount);
             }
 
+            // New Inquiries KPI + Red Pill Badges
+            let custInquiries = [];
+            try { custInquiries = JSON.parse(localStorage.getItem("fattys_customer_inquiries") || "[]"); }
+            catch { custInquiries = []; }
+            const newCustInqCount = custInquiries.filter((i) => i.status === "new").length;
+            const newFranchiseInqCount = Array.from(document.querySelectorAll("#subtab-franchise-inquiries tbody tr select"))
+                .filter((sel) => sel.value === "new").length;
+            const totalNewInquiries = newCustInqCount + newFranchiseInqCount;
+
+            const adminNewInqKpi = document.querySelector("#tab-admin-dashboard .kpi-card:nth-child(4) .kpi-value");
+            if (adminNewInqKpi) {
+                adminNewInqKpi.textContent = String(totalNewInquiries);
+            }
+
+            const navInqBadge = document.getElementById("nav-inquiries-badge");
+            if (navInqBadge) {
+                navInqBadge.textContent = String(totalNewInquiries);
+                navInqBadge.hidden = totalNewInquiries === 0;
+            }
+            const subtabInqBadge = document.getElementById("subtab-inquiries-badge");
+            if (subtabInqBadge) {
+                subtabInqBadge.textContent = String(newCustInqCount);
+                subtabInqBadge.hidden = newCustInqCount === 0;
+            }
+
+            // Franchisee Portal KPIs: Active Orders, Next Delivery Date & Monthly Spend
             const franchiseActiveCount = document.querySelectorAll('#tab-order-history tbody tr.order-row:not([data-status="delivered"])').length;
             const franchiseActiveKpi = document.querySelector("#tab-dashboard .kpi-card:first-child .kpi-value");
             if (franchiseActiveKpi) {
                 franchiseActiveKpi.textContent = String(franchiseActiveCount);
+            }
+
+            const orders = getSupplyOrders();
+            const nextDeliveryKpi = document.querySelector("#tab-dashboard .kpi-card:nth-child(2) .kpi-value");
+            if (nextDeliveryKpi) {
+                const upcoming = orders
+                    .filter((o) => o.status !== "delivered" && o.deliveryDate && o.deliveryDate !== "TBD")
+                    .map((o) => o.deliveryDate)
+                    .sort();
+                nextDeliveryKpi.textContent = upcoming.length > 0 ? upcoming[0] : "No upcoming";
+            }
+
+            const monthlySpendKpi = document.querySelector("#tab-dashboard .kpi-card:nth-child(3) .kpi-value");
+            if (monthlySpendKpi) {
+                const spendTotal = orders.reduce((sum, o) => sum + parsePrice(o.totalText || "0"), 0);
+                monthlySpendKpi.textContent = formatPeso(spendTotal);
             }
         };
 
@@ -1497,6 +1692,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     const availCheck = row.querySelector("input[type='checkbox']");
                     if (priceInput && typeof ov.price === "number") priceInput.value = String(ov.price);
                     if (availCheck && typeof ov.available === "boolean") availCheck.checked = ov.available;
+                });
+
+                const frInqStatus = JSON.parse(localStorage.getItem("fattys_franchise_inquiries_status") || "{}");
+                document.querySelectorAll("#subtab-franchise-inquiries tbody tr").forEach((row) => {
+                    const id = row.cells[0]?.textContent.trim();
+                    const sel = row.querySelector("select");
+                    if (id && sel && frInqStatus[id]) {
+                        sel.value = frInqStatus[id];
+                    }
                 });
             } catch {
                 // Ignore storage errors
@@ -1636,6 +1840,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 const deliveryDate = document.getElementById("preferred-delivery-date")?.value || "TBD";
+                const notes = document.getElementById("supply-order-notes")?.value.trim() || "";
                 const branch = document.getElementById("summary-branch-name")?.textContent.trim() || "Taguig City";
                 const orderId = `#SO-${Math.floor(1000 + Math.random() * 9000)}`;
                 const today = new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
@@ -1648,10 +1853,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     deliveryDate,
                     totalText,
                     status: "pending",
+                    notes,
                     items: selected
                 });
                 saveSupplyOrders(orders);
                 renderStoredOrdersForFranchisee();
+                syncPortalKPIs();
+
+                try {
+                    const notifs = JSON.parse(localStorage.getItem("fattys_portal_notifications") || "[]");
+                    notifs.unshift({ id: `n-${Date.now()}`, text: `<strong>${orderId}</strong> submitted for ${deliveryDate}.` });
+                    localStorage.setItem("fattys_portal_notifications", JSON.stringify(notifs));
+                } catch {
+                    // Ignore storage errors
+                }
 
                 catalogGrid.querySelectorAll("input[type='number']").forEach((inp) => { inp.value = "0"; });
                 syncSupplySummary();
@@ -1696,6 +1911,18 @@ document.addEventListener("DOMContentLoaded", () => {
                         } catch {
                             // Ignore storage errors
                         }
+                    } else if (e.target.closest("#subtab-franchise-inquiries")) {
+                        const tr = e.target.closest("tr");
+                        const inqId = tr?.cells[0]?.textContent.trim();
+                        if (inqId) {
+                            try {
+                                const frInqStatus = JSON.parse(localStorage.getItem("fattys_franchise_inquiries_status") || "{}");
+                                frInqStatus[inqId] = e.target.value;
+                                localStorage.setItem("fattys_franchise_inquiries_status", JSON.stringify(frInqStatus));
+                            } catch {
+                                // Ignore storage errors
+                            }
+                        }
                     }
                     syncPortalKPIs();
                 }
@@ -1703,6 +1930,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         portalLayout.addEventListener("click", (e) => {
+            const proofLink = e.target.closest(".proof-link[data-proof-order]");
+            if (proofLink) {
+                e.preventDefault();
+                try {
+                    const custOrders = JSON.parse(localStorage.getItem("fattys_customer_orders") || "[]");
+                    const found = custOrders.find((c) => c.id === proofLink.dataset.proofOrder);
+                    if (found?.proofImg) {
+                        const win = window.open("", "_blank");
+                        if (win) {
+                            win.document.write(`<title>Proof — ${found.id}</title><p style="font-family:sans-serif"><strong>${found.id}</strong> (${found.proofSummary || found.payment})</p><img src="${found.proofImg}" style="max-width:100%;border-radius:8px;">`);
+                        }
+                    } else {
+                        alert(`${proofLink.dataset.proofOrder}: ${found?.proofSummary || "No image proof attached."}`);
+                    }
+                } catch {
+                    // Ignore
+                }
+                return;
+            }
             const saveBtn = e.target.closest(".btn-save-row");
             if (saveBtn) {
                 const row = saveBtn.closest("tr");
@@ -1749,20 +1995,27 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // 10i. Customer Inquiries in Admin Portal
+        // 10i. Customer Inquiries in Admin Portal (Accordion + Status Sync)
         const INQUIRIES_KEY = "fattys_customer_inquiries";
         const custInqBody = document.querySelector("#customer-inquiries-table tbody");
         if (custInqBody) {
             try {
                 const inquiries = JSON.parse(localStorage.getItem(INQUIRIES_KEY) || "[]");
                 if (inquiries.length > 0) {
-                    custInqBody.innerHTML = inquiries.map((inq) => `
-                        <tr>
+                    custInqBody.innerHTML = inquiries.map((inq) => {
+                        const preview = inq.message.length > 36 ? `${inq.message.slice(0, 36)}...` : inq.message;
+                        return `
+                        <tr data-inquiry-id="${inq.id}">
                             <td>${inq.id}</td>
                             <td>${inq.name}</td>
                             <td>${inq.email}</td>
                             <td>${inq.topic}</td>
-                            <td>${inq.message}</td>
+                            <td class="inquiry-msg-cell">
+                                <details class="inquiry-msg-accordion">
+                                    <summary>${preview}</summary>
+                                    <p>${inq.message}</p>
+                                </details>
+                            </td>
                             <td>${inq.date}</td>
                             <td>
                                 <select aria-label="Update status for ${inq.id}">
@@ -1771,9 +2024,26 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <option value="resolved"${inq.status === "resolved" ? " selected" : ""}>Resolved</option>
                                 </select>
                             </td>
-                        </tr>
-                    `).join("");
+                        </tr>`;
+                    }).join("");
                 }
+
+                custInqBody.addEventListener("change", (e) => {
+                    if (!e.target.matches("select")) return;
+                    const tr = e.target.closest("tr[data-inquiry-id]");
+                    if (!tr) return;
+                    try {
+                        const list = JSON.parse(localStorage.getItem(INQUIRIES_KEY) || "[]");
+                        const match = list.find((item) => item.id === tr.dataset.inquiryId);
+                        if (match) {
+                            match.status = e.target.value;
+                            localStorage.setItem(INQUIRIES_KEY, JSON.stringify(list));
+                        }
+                    } catch {
+                        // Ignore storage errors
+                    }
+                    syncPortalKPIs();
+                });
             } catch {
                 // Keep default empty row
             }
@@ -1799,8 +2069,9 @@ document.addEventListener("DOMContentLoaded", () => {
             try { list = JSON.parse(localStorage.getItem(INQUIRIES_KEY) || "[]"); }
             catch { list = []; }
 
+            const newId = `#CI-${Math.floor(100 + Math.random() * 900)}`;
             list.unshift({
-                id: `#CI-${Math.floor(100 + Math.random() * 900)}`,
+                id: newId,
                 name,
                 email,
                 topic,
@@ -1809,6 +2080,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 status: "new"
             });
             localStorage.setItem(INQUIRIES_KEY, JSON.stringify(list));
+
+            try {
+                const notifs = JSON.parse(localStorage.getItem("fattys_portal_notifications") || "[]");
+                notifs.unshift({ id: `n-${Date.now()}`, text: `New <strong>${topic}</strong> inquiry (${newId}) from ${name}.` });
+                localStorage.setItem("fattys_portal_notifications", JSON.stringify(notifs));
+            } catch {
+                // Ignore storage errors
+            }
+
             inquiryForm.reset();
             if (successMsg) successMsg.hidden = false;
         });

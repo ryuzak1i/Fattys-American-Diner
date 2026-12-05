@@ -61,7 +61,7 @@
                     <div class="checkout-field-row">
                         <div class="form-group">
                             <label for="customer-phone">Contact Number</label>
-                            <input type="tel" id="customer-phone" name="customerPhone" form="checkout-form" placeholder="09171234567" inputmode="numeric" maxlength="11" required>
+                            <input type="tel" id="customer-phone" name="customerPhone" form="checkout-form" placeholder="09XXXXXXX" inputmode="numeric" maxlength="11" required>
                             <span class="field-error" id="error-customer-phone" aria-live="polite"></span>
                         </div>
                         <div class="form-group">
@@ -112,6 +112,8 @@
                     <div class="form-group" id="pickup-time-group">
                         <label for="pickup-time">Time of Delivery / Pickup</label>
                         <input type="time" id="pickup-time" name="pickupTime" required>
+                        <small id="pickup-hours-hint" class="checkout-hours-hint"></small>
+                        <span class="field-error" id="error-pickup-time" aria-live="polite"></span>
                     </div>
 
                     <div class="form-group">
@@ -132,6 +134,53 @@
                             <span>Credit or Debit Card</span>
                         </label>
                     </fieldset>
+
+                    <!-- E-Wallet / QRPh Confirmation Upload -->
+                    <div id="ewallet-proof-box" class="payment-proof-panel">
+                        <p class="payment-proof-info">
+                            Send payment to <strong>Fatty's American Diner</strong> (GCash / Maya / QRPh: <strong>0954 176 4119</strong>), then enter your reference number and upload a screenshot below.
+                        </p>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="payment-ref-number">Reference Number</label>
+                            <input type="text" id="payment-ref-number" name="paymentRefNumber" placeholder="e.g., 1029384756">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Proof of Payment Screenshot</label>
+                            <label class="proof-upload-label" for="payment-proof-file">
+                                <i class="fa-solid fa-upload" aria-hidden="true"></i>
+                                <span id="payment-proof-filename">Upload Payment Screenshot</span>
+                                <input type="file" id="payment-proof-file" name="paymentProof" accept="image/*">
+                            </label>
+                            <img id="payment-proof-preview" class="proof-preview-img" alt="Payment proof preview" hidden>
+                        </div>
+                        <span class="field-error" id="error-payment-proof" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Credit / Debit Card Confirmation -->
+                    <div id="card-confirm-box" class="payment-proof-panel" hidden>
+                        <p class="payment-proof-info">
+                            Confirm your card details below (or pay via card terminal upon pickup at the counter).
+                        </p>
+                        <div class="checkout-field-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="card-brand">Card Type</label>
+                                <select id="card-brand" name="cardBrand">
+                                    <option value="Visa">Visa</option>
+                                    <option value="Mastercard">Mastercard</option>
+                                    <option value="Terminal at Pickup">Pay via Card Terminal at Pickup</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="card-last4">Last 4 Digits (if paid online)</label>
+                                <input type="text" id="card-last4" name="cardLast4" inputmode="numeric" maxlength="4" placeholder="1234">
+                            </div>
+                        </div>
+                        <label class="card-confirm-check">
+                            <input type="checkbox" id="card-confirm-check">
+                            <span>I confirm payment via Credit / Debit Card (or at the store card terminal upon pickup).</span>
+                        </label>
+                        <span class="field-error" id="error-card-confirm" aria-live="polite"></span>
+                    </div>
 
                     <button type="submit" class="btn-place-order">PLACE ORDER</button>
                 </form>

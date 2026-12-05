@@ -51,6 +51,7 @@
                     <a href="#tab-franchisees-inquiries" class="portal-nav-link" data-tab="franchisees-inquiries">
                         <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
                         <span>Franchisees &amp; Inquiries</span>
+                        <span class="pill-notif-badge" id="nav-inquiries-badge" hidden>0</span>
                     </a>
                 </li>
             </ul>
@@ -634,7 +635,10 @@
                 <div class="subtab-bar" role="tablist" aria-label="Franchisees and Inquiries Sub-tabs">
                     <button type="button" class="subtab-btn active" data-subtab="active-franchisees" role="tab" aria-selected="true">Active Franchisees</button>
                     <button type="button" class="subtab-btn" data-subtab="franchise-inquiries" role="tab" aria-selected="false">Franchise Inquiries</button>
-                    <button type="button" class="subtab-btn" data-subtab="customer-inquiries" role="tab" aria-selected="false">Customer Inquiries</button>
+                    <button type="button" class="subtab-btn" data-subtab="customer-inquiries" role="tab" aria-selected="false">
+                        Customer Inquiries
+                        <span class="pill-notif-badge" id="subtab-inquiries-badge" hidden>0</span>
+                    </button>
                 </div>
 
                 <!-- Sub-tab 1: Active Franchisees -->
