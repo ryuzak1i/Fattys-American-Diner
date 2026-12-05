@@ -480,6 +480,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 if (override.available === false) {
                     card.classList.add("is-unavailable");
+                    if (!card.querySelector(".unavailable-badge")) {
+                        const badge = document.createElement("span");
+                        badge.className = "unavailable-badge";
+                        badge.textContent = "UNAVAILABLE";
+                        card.appendChild(badge);
+                    }
                 }
             }
 
@@ -919,10 +925,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 return { closed: false, min: "16:00", max: "23:00", hint: "Store hours (General Trias): Wed–Mon, 4:00 PM – 11:00 PM (Closed Tuesdays)" };
             }
             // Ayala Malls Arca South, Taguig
+            const arcaFullHint = "Store hours (Arca South): Mon–Thu, 10:00 AM – 9:00 PM | Fri–Sun, 10:00 AM – 10:00 PM";
             if (day >= 1 && day <= 4) {
-                return { closed: false, min: "10:00", max: "21:00", hint: "Store hours (Arca South): Mon–Thu, 10:00 AM – 9:00 PM" };
+                return { closed: false, min: "10:00", max: "21:00", hint: arcaFullHint };
             }
-            return { closed: false, min: "10:00", max: "22:00", hint: "Store hours (Arca South): Fri–Sun, 10:00 AM – 10:00 PM" };
+            return { closed: false, min: "10:00", max: "22:00", hint: arcaFullHint };
         };
 
         const branchHours = getBranchHoursForToday();
@@ -1647,6 +1654,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 subtabInqBadge.textContent = String(newCustInqCount);
                 subtabInqBadge.hidden = newCustInqCount === 0;
             }
+            const subtabFranchiseBadge = document.getElementById("subtab-franchise-inquiries-badge");
+            if (subtabFranchiseBadge) {
+                subtabFranchiseBadge.textContent = String(newFranchiseInqCount);
+                subtabFranchiseBadge.hidden = newFranchiseInqCount === 0;
+            }
 
             // Franchisee Portal KPIs: Active Orders, Next Delivery Date & Monthly Spend
             const franchiseActiveCount = document.querySelectorAll('#tab-order-history tbody tr.order-row:not([data-status="delivered"])').length;
@@ -1701,6 +1713,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (id && sel && frInqStatus[id]) {
                         sel.value = frInqStatus[id];
                     }
+                    if (sel) row.dataset.inqStatus = sel.value;
                 });
             } catch {
                 // Ignore storage errors
@@ -1914,6 +1927,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     } else if (e.target.closest("#subtab-franchise-inquiries")) {
                         const tr = e.target.closest("tr");
                         const inqId = tr?.cells[0]?.textContent.trim();
+                        if (tr) tr.dataset.inqStatus = e.target.value;
                         if (inqId) {
                             try {
                                 const frInqStatus = JSON.parse(localStorage.getItem("fattys_franchise_inquiries_status") || "{}");
@@ -2005,7 +2019,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     custInqBody.innerHTML = inquiries.map((inq) => {
                         const preview = inq.message.length > 36 ? `${inq.message.slice(0, 36)}...` : inq.message;
                         return `
-                        <tr data-inquiry-id="${inq.id}">
+                        <tr data-inquiry-id="${inq.id}" data-inq-status="${inq.status}">
                             <td>${inq.id}</td>
                             <td>${inq.name}</td>
                             <td>${inq.email}</td>
@@ -2032,6 +2046,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (!e.target.matches("select")) return;
                     const tr = e.target.closest("tr[data-inquiry-id]");
                     if (!tr) return;
+                    tr.dataset.inqStatus = e.target.value;
                     try {
                         const list = JSON.parse(localStorage.getItem(INQUIRIES_KEY) || "[]");
                         const match = list.find((item) => item.id === tr.dataset.inquiryId);
