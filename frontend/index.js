@@ -1156,14 +1156,137 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // 10f. Franchisee Portal: Supply Steppers, Summary, Reorder, Submit & Catalog Filter
+        // 10f. Shared Supply Orders Store (Connects Franchisee & Admin Portals)
+        const SUPPLY_ORDERS_KEY = "fattys_supply_orders";
+        const getSupplyOrders = () => {
+            try { return JSON.parse(localStorage.getItem(SUPPLY_ORDERS_KEY) || "[]"); }
+            catch { return []; }
+        };
+        const saveSupplyOrders = (orders) => {
+            localStorage.setItem(SUPPLY_ORDERS_KEY, JSON.stringify(orders));
+        };
+        const formatStatusLabel = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "Pending");
+
+        const renderStoredOrdersForFranchisee = () => {
+            const historyBody = document.querySelector("#tab-order-history tbody");
+            const recentBody = document.querySelector("#tab-dashboard .recent-orders-panel tbody");
+            if (!historyBody && !recentBody) return;
+
+            const orders = getSupplyOrders();
+            if (orders.length === 0) return;
+
+            if (historyBody) {
+                historyBody.querySelectorAll(".dynamic-supply-row").forEach((el) => el.remove());
+                const rowsHtml = orders.map((o) => `
+                    <tr class="order-row dynamic-supply-row" data-status="${o.status}">
+                        <td>${o.id}</td>
+                        <td>${o.orderDate}</td>
+                        <td>${o.deliveryDate}</td>
+                        <td>${o.totalText}</td>
+                        <td><span class="status-badge ${o.status}">${formatStatusLabel(o.status)}</span></td>
+                        <td>
+                            <button type="button" class="btn-expand-receipt" aria-expanded="false" aria-label="Toggle itemized receipt for ${o.id}">
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr class="receipt-detail-row dynamic-supply-row">
+                        <td colspan="6">
+                            <div class="receipt-box">
+                                <h4>Itemized Receipt — ${o.id}</h4>
+                                <ul>
+                                    ${(o.items || []).map((it) => `<li>${it.name} × ${it.qty} — ${formatPeso(it.lineTotal)}</li>`).join("")}
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                `).join("");
+                historyBody.insertAdjacentHTML("afterbegin", rowsHtml);
+            }
+
+            if (recentBody) {
+                recentBody.querySelectorAll(".dynamic-supply-row").forEach((el) => el.remove());
+                const recentHtml = orders.slice(0, 5).map((o) => `
+                    <tr class="dynamic-supply-row">
+                        <td>${o.id}</td>
+                        <td>${o.deliveryDate}</td>
+                        <td><span class="status-badge ${o.status}">${formatStatusLabel(o.status)}</span></td>
+                    </tr>
+                `).join("");
+                recentBody.insertAdjacentHTML("afterbegin", recentHtml);
+            }
+        };
+
+        const renderStoredOrdersForAdmin = () => {
+            const supplyBody = document.querySelector("#tab-supply-orders tbody");
+            const queueBody = document.querySelector("#tab-admin-dashboard .incoming-queue-panel tbody");
+            if (!supplyBody && !queueBody) return;
+
+            const orders = getSupplyOrders();
+            if (orders.length === 0) return;
+
+            if (supplyBody) {
+                supplyBody.querySelectorAll(".dynamic-supply-row").forEach((el) => el.remove());
+                const rowsHtml = orders.map((o) => `
+                    <tr class="order-row dynamic-supply-row" data-status="${o.status}" data-order-id="${o.id}">
+                        <td>${o.id}</td>
+                        <td>${o.branch}</td>
+                        <td>${o.deliveryDate}</td>
+                        <td>${o.totalText}</td>
+                        <td>
+                            <select aria-label="Update status for ${o.id}">
+                                <option value="pending"${o.status === "pending" ? " selected" : ""}>Pending</option>
+                                <option value="approved"${o.status === "approved" ? " selected" : ""}>Approved</option>
+                                <option value="dispatched"${o.status === "dispatched" ? " selected" : ""}>Dispatched</option>
+                                <option value="delivered"${o.status === "delivered" ? " selected" : ""}>Delivered</option>
+                            </select>
+                        </td>
+                        <td>
+                            <button type="button" class="btn-expand-packing-slip" aria-expanded="false" aria-label="Toggle packing slip for ${o.id}">
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr class="packing-slip-row dynamic-supply-row">
+                        <td colspan="6">
+                            <div class="packing-slip-box">
+                                <h4>Itemized Packing Slip — ${o.id} (${o.branch})</h4>
+                                <ul>
+                                    ${(o.items || []).map((it) => `<li>${it.name} × ${it.qty}</li>`).join("")}
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                `).join("");
+                supplyBody.insertAdjacentHTML("afterbegin", rowsHtml);
+            }
+
+            if (queueBody) {
+                queueBody.querySelectorAll(".dynamic-supply-row").forEach((el) => el.remove());
+                const queueHtml = orders.slice(0, 5).map((o) => `
+                    <tr class="dynamic-supply-row" data-order-id="${o.id}">
+                        <td>${o.id}</td>
+                        <td>${o.branch}</td>
+                        <td>${o.deliveryDate}</td>
+                        <td>${o.totalText}</td>
+                        <td><span class="status-badge ${o.status}">${formatStatusLabel(o.status)}</span></td>
+                    </tr>
+                `).join("");
+                queueBody.insertAdjacentHTML("afterbegin", queueHtml);
+            }
+        };
+
+        renderStoredOrdersForFranchisee();
+        renderStoredOrdersForAdmin();
+
+        // 10g. Franchisee Portal: Supply Steppers, Summary, Reorder, Submit & Catalog Filter
         const catalogGrid = document.getElementById("commissary-catalog");
         const summaryItemsEl = document.getElementById("supply-summary-items");
         const summaryTotalEl = document.getElementById("supply-order-total");
         const supplyOrderForm = document.getElementById("supply-order-form");
 
-        const syncSupplySummary = () => {
-            if (!catalogGrid || !summaryItemsEl || !summaryTotalEl) return;
+        const collectSelectedSupplies = () => {
+            if (!catalogGrid) return { selected: [], total: 0 };
             const selected = [];
             let total = 0;
 
@@ -1179,6 +1302,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     selected.push({ name, qty, lineTotal });
                 }
             });
+            return { selected, total };
+        };
+
+        const syncSupplySummary = () => {
+            if (!catalogGrid || !summaryItemsEl || !summaryTotalEl) return;
+            const { selected, total } = collectSelectedSupplies();
 
             if (selected.length === 0) {
                 summaryItemsEl.innerHTML = `<p class="empty-summary-msg">No supplies selected yet.</p>`;
@@ -1245,45 +1374,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
 
-            // Submit Supply Order
+            // Submit Supply Order -> saves to shared localStorage for Admin Portal
             supplyOrderForm?.addEventListener("submit", (e) => {
                 e.preventDefault();
-                const totalText = summaryTotalEl?.textContent || "₱ 0.00";
-                if (parsePrice(totalText) <= 0) {
+                const { selected, total } = collectSelectedSupplies();
+                const totalText = formatPeso(total);
+                if (total <= 0 || selected.length === 0) {
                     alert("Please select at least 1 supply item before submitting.");
                     return;
                 }
 
                 const deliveryDate = document.getElementById("preferred-delivery-date")?.value || "TBD";
+                const branch = document.getElementById("summary-branch-name")?.textContent.trim() || "Taguig City";
                 const orderId = `#SO-${Math.floor(1000 + Math.random() * 9000)}`;
                 const today = new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
-                const historyBody = document.querySelector("#tab-order-history tbody");
 
-                if (historyBody) {
-                    const rowHtml = `
-                        <tr class="order-row" data-status="pending">
-                            <td>${orderId}</td>
-                            <td>${today}</td>
-                            <td>${deliveryDate}</td>
-                            <td>${totalText}</td>
-                            <td><span class="status-badge pending">Pending</span></td>
-                            <td>
-                                <button type="button" class="btn-expand-receipt" aria-expanded="false" aria-label="Toggle itemized receipt for ${orderId}">
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr class="receipt-detail-row">
-                            <td colspan="6">
-                                <div class="receipt-box">
-                                    <h4>Itemized Receipt — ${orderId}</h4>
-                                    <p>Submitted for ${deliveryDate} (${totalText})</p>
-                                </div>
-                            </td>
-                        </tr>
-                    `;
-                    historyBody.insertAdjacentHTML("afterbegin", rowHtml);
-                }
+                const orders = getSupplyOrders();
+                orders.unshift({
+                    id: orderId,
+                    branch,
+                    orderDate: today,
+                    deliveryDate,
+                    totalText,
+                    status: "pending",
+                    items: selected
+                });
+                saveSupplyOrders(orders);
+                renderStoredOrdersForFranchisee();
 
                 catalogGrid.querySelectorAll("input[type='number']").forEach((inp) => { inp.value = "0"; });
                 syncSupplySummary();
@@ -1292,12 +1409,27 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        // 10g. Admin Portal: Order Status Selectors & Row Action Buttons
+        // 10h. Admin Portal: Order Status Selectors & Row Action Buttons
         portalLayout.addEventListener("change", (e) => {
             if (e.target.matches(".portal-table select")) {
                 const row = e.target.closest("tr.order-row");
                 if (row) {
-                    row.dataset.status = e.target.value;
+                    const newStatus = e.target.value;
+                    row.dataset.status = newStatus;
+                    const orderId = row.dataset.orderId || row.cells[0]?.textContent.trim();
+                    if (orderId) {
+                        const orders = getSupplyOrders();
+                        const match = orders.find((o) => o.id === orderId);
+                        if (match) {
+                            match.status = newStatus;
+                            saveSupplyOrders(orders);
+                        }
+                        const queueBadge = document.querySelector(`#tab-admin-dashboard .incoming-queue-panel tr[data-order-id="${orderId}"] .status-badge`);
+                        if (queueBadge) {
+                            queueBadge.className = `status-badge ${newStatus}`;
+                            queueBadge.textContent = formatStatusLabel(newStatus);
+                        }
+                    }
                 }
             }
         });
