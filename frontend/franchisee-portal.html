@@ -61,9 +61,6 @@
             </div>
 
             <div class="topbar-actions">
-                <button type="button" class="icon-btn" aria-label="Search">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                </button>
                 <button type="button" class="icon-btn" aria-label="Notifications">
                     <i class="fa-regular fa-bell" aria-hidden="true"></i>
                 </button>
@@ -467,7 +464,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="supply-order-notes">Notes</label>
+                                <label for="supply-order-notes">Delivery Notes</label>
                                 <textarea id="supply-order-notes" name="notes" rows="3" placeholder="Delivery instructions or special requests..."></textarea>
                             </div>
 
@@ -561,6 +558,18 @@
                 </div>
             </section>
         </main>
+    </div>
+</div>
+
+<!-- Confirm Supply Order Modal -->
+<div id="confirm-supply-modal" class="confirm-order-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-supply-title" hidden>
+    <div class="confirm-order-dialog">
+        <h3 id="confirm-supply-title" class="confirm-order-heading">CONFIRM SUPPLY ORDER?</h3>
+        <p class="confirm-order-text">Are you sure you want to submit this supply order? Once placed, orders cannot be cancelled.</p>
+        <div class="confirm-order-actions">
+            <button type="button" id="cancel-supply-order" class="btn-modal-cancel">Go Back</button>
+            <button type="button" id="confirm-supply-order" class="btn-modal-confirm">Yes, Place Order</button>
+        </div>
     </div>
 </div>
 </body>

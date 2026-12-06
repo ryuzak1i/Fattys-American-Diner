@@ -1631,7 +1631,7 @@ body:has(#checkout-page) .cart-badge {
 
 .fulfillment-toggle {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
     margin-bottom: 16px;
 }
@@ -2003,6 +2003,89 @@ body.checkout-body,
     height: 18px;
     margin-top: 2px;
     flex-shrink: 0;
+}
+
+.confirm-order-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 4, 4, 0.55);
+    z-index: 250;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.confirm-order-modal[hidden] {
+    display: none;
+}
+
+.confirm-order-dialog {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    border: 3px solid var(--red-deep);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    max-width: 440px;
+    width: 100%;
+    padding: 28px 26px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.confirm-order-heading {
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 1.9rem;
+    color: var(--red-deep);
+}
+
+.confirm-order-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--charcoal);
+}
+
+.confirm-order-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.btn-modal-cancel,
+.btn-modal-confirm {
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-modal-cancel {
+    background-color: var(--warm-cream);
+    color: var(--charcoal);
+    border: 2px solid var(--charcoal);
+}
+
+.btn-modal-cancel:hover {
+    background-color: var(--charcoal);
+    color: var(--cream);
+}
+
+.btn-modal-confirm {
+    background-color: var(--red-bright);
+    color: var(--cream);
+    border: 2px solid var(--red-bright);
+}
+
+.btn-modal-confirm:hover {
+    background-color: var(--red-deep);
+    border-color: var(--red-deep);
 }
 
 .btn-place-order {

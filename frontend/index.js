@@ -919,10 +919,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const day = new Date().getDay(); // 0=Sun .. 6=Sat
             const isGenTri = selectedBranch.toLowerCase().includes("general trias") || selectedBranch.toLowerCase().includes("cavite");
             if (isGenTri) {
+                const genTriHint = "Store hours (Maple Grove, General Trias, Cavite): Mon–Sun, 4:00 PM – 11:00 PM (Except Tuesdays)";
                 if (day === 2) {
-                    return { closed: true, min: "", max: "", hint: "General Trias, Cavite is closed on Tuesdays (Open Wed–Mon, 4:00 PM – 11:00 PM)." };
+                    return { closed: true, min: "", max: "", hint: "Maple Grove, General Trias, Cavite is closed on Tuesdays (Open Mon–Sun, 4:00 PM – 11:00 PM except Tuesdays)." };
                 }
-                return { closed: false, min: "16:00", max: "23:00", hint: "Store hours (General Trias): Wed–Mon, 4:00 PM – 11:00 PM (Closed Tuesdays)" };
+                return { closed: false, min: "16:00", max: "23:00", hint: genTriHint };
             }
             // Ayala Malls Arca South, Taguig
             const arcaFullHint = "Store hours (Arca South): Mon–Thu, 10:00 AM – 9:00 PM | Fri–Sun, 10:00 AM – 10:00 PM";
@@ -1025,15 +1026,11 @@ document.addEventListener("DOMContentLoaded", () => {
             return true;
         };
 
-        checkoutForm?.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const isNameOk = validateFullName();
-            const isPhoneOk = validatePhone();
-            const isEmailOk = validateEmail();
-            const isTimeOk = validatePickupTime();
-            const isPayOk = validatePaymentConfirmation();
-            if (!isNameOk || !isPhoneOk || !isEmailOk || !isTimeOk || !isPayOk) return;
+        const confirmModal = document.getElementById("confirm-order-modal");
+        const cancelModalBtn = document.getElementById("cancel-place-order");
+        const confirmModalBtn = document.getElementById("confirm-place-order");
 
+        const finalizeOrderSubmission = () => {
             const orderNum = `FAD-${Math.floor(1000 + Math.random() * 9000)}`;
             const pickupTime = document.getElementById("pickup-time")?.value || "";
             const payment = checkoutForm.querySelector('input[name="paymentMethod"]:checked')?.value || "GCash / Maya / QRPh";
@@ -1080,6 +1077,35 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.setItem("fattys_cart", JSON.stringify([]));
             updateCartBadges();
             renderCartDrawer();
+        };
+
+        checkoutForm?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const isNameOk = validateFullName();
+            const isPhoneOk = validatePhone();
+            const isEmailOk = validateEmail();
+            const isTimeOk = validatePickupTime();
+            const isPayOk = validatePaymentConfirmation();
+            if (!isNameOk || !isPhoneOk || !isEmailOk || !isTimeOk || !isPayOk) return;
+
+            if (confirmModal) {
+                confirmModal.hidden = false;
+            } else {
+                finalizeOrderSubmission();
+            }
+        });
+
+        cancelModalBtn?.addEventListener("click", () => {
+            if (confirmModal) confirmModal.hidden = true;
+        });
+
+        confirmModal?.addEventListener("click", (e) => {
+            if (e.target === confirmModal) confirmModal.hidden = true;
+        });
+
+        confirmModalBtn?.addEventListener("click", () => {
+            if (confirmModal) confirmModal.hidden = true;
+            finalizeOrderSubmission();
         });
     }
 
@@ -1842,15 +1868,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
 
-            // Submit Supply Order -> saves to shared localStorage for Admin Portal
-            supplyOrderForm?.addEventListener("submit", (e) => {
-                e.preventDefault();
+            // Submit Supply Order -> confirm first, then save to shared localStorage for Admin Portal
+            const confirmSupplyModal = document.getElementById("confirm-supply-modal");
+            const cancelSupplyBtn = document.getElementById("cancel-supply-order");
+            const confirmSupplyBtn = document.getElementById("confirm-supply-order");
+
+            const finalizeSupplyOrder = () => {
                 const { selected, total } = collectSelectedSupplies();
                 const totalText = formatPeso(total);
-                if (total <= 0 || selected.length === 0) {
-                    alert("Please select at least 1 supply item before submitting.");
-                    return;
-                }
+                if (total <= 0 || selected.length === 0) return;
 
                 const deliveryDate = document.getElementById("preferred-delivery-date")?.value || "TBD";
                 const notes = document.getElementById("supply-order-notes")?.value.trim() || "";
@@ -1885,6 +1911,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 syncSupplySummary();
                 supplyOrderForm.reset();
                 activateTab("order-history");
+            };
+
+            supplyOrderForm?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const { selected, total } = collectSelectedSupplies();
+                if (total <= 0 || selected.length === 0) {
+                    alert("Please select at least 1 supply item before submitting.");
+                    return;
+                }
+                if (confirmSupplyModal) {
+                    confirmSupplyModal.hidden = false;
+                } else {
+                    finalizeSupplyOrder();
+                }
+            });
+
+            cancelSupplyBtn?.addEventListener("click", () => {
+                if (confirmSupplyModal) confirmSupplyModal.hidden = true;
+            });
+
+            confirmSupplyModal?.addEventListener("click", (e) => {
+                if (e.target === confirmSupplyModal) confirmSupplyModal.hidden = true;
+            });
+
+            confirmSupplyBtn?.addEventListener("click", () => {
+                if (confirmSupplyModal) confirmSupplyModal.hidden = true;
+                finalizeSupplyOrder();
             });
         }
 

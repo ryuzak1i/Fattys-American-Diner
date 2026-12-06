@@ -84,10 +84,6 @@
                             <span>Subtotal</span>
                             <span id="cart-subtotal">₱ 0.00</span>
                         </div>
-                        <div class="total-row">
-                            <span>Pickup / Service Fee</span>
-                            <span id="cart-delivery-fee">₱ 0.00</span>
-                        </div>
                         <div class="total-row grand-total">
                             <span>Total</span>
                             <span id="cart-total">₱ 0.00</span>
@@ -110,15 +106,10 @@
 
                 <form id="checkout-form">
                     <div class="form-group" id="pickup-time-group">
-                        <label for="pickup-time">Time of Delivery / Pickup</label>
+                        <label for="pickup-time">Time of Pickup</label>
                         <input type="time" id="pickup-time" name="pickupTime" required>
                         <small id="pickup-hours-hint" class="checkout-hours-hint"></small>
                         <span class="field-error" id="error-pickup-time" aria-live="polite"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="order-notes">Order Notes</label>
-                        <textarea id="order-notes" name="orderNotes" rows="2" placeholder="Special instructions, requests, etc."></textarea>
                     </div>
 
                     <fieldset class="form-group payment-methods">
@@ -196,6 +187,18 @@
         </div>
     </section>
 </main>
+
+<!-- Confirm Place Order Modal -->
+<div id="confirm-order-modal" class="confirm-order-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-order-title" hidden>
+    <div class="confirm-order-dialog">
+        <h3 id="confirm-order-title" class="confirm-order-heading">CONFIRM YOUR ORDER?</h3>
+        <p class="confirm-order-text">Are you sure you want to place this order? Once placed, orders cannot be cancelled.</p>
+        <div class="confirm-order-actions">
+            <button type="button" id="cancel-place-order" class="btn-modal-cancel">Go Back</button>
+            <button type="button" id="confirm-place-order" class="btn-modal-confirm">Yes, Place Order</button>
+        </div>
+    </div>
+</div>
 
 <footer class="site-footer">
     <div class="footer-top">
