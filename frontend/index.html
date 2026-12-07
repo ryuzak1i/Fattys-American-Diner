@@ -121,11 +121,10 @@
                 </div>
             </div>
 
-            <!-- Right: Full-Height Borderless Video Placeholder (replace src with your video path) -->
+            <!-- Right: Full-Height Borderless Video (auto-playing loop, no controls) -->
             <div class="featured-video-col">
-                <video class="featured-video-player" controls muted loop playsinline poster="assets/brand-images/about_img.jpg">
-                    <!-- Hardcode your video file path below, e.g. assets/videos/featured-items.mp4 -->
-                    <source src="assets/videos/featured-items.mp4" type="video/mp4">
+                <video class="featured-video-player" autoplay muted loop playsinline>
+                    <source src="assets/videos/fattys_video2.mp4" type="video/mp4">
                 </video>
             </div>
         </div>
@@ -151,6 +150,7 @@
 
     <!-- Customer Feedback / Reviews Swiper Section -->
     <section class="feedback-section" id="customer-love">
+        <div class="checkered-divider feedback-top-divider" aria-hidden="true"></div>
         <h2 class="feedback-heading">CUSTOMER LOVE</h2>
 
         <div class="feedback-swiper-row">
@@ -278,7 +278,6 @@
             </button>
         </div>
 
-        <div class="checkered-divider" aria-hidden="true"></div>
     </section>
 
 </main>

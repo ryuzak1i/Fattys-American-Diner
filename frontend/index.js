@@ -68,37 +68,65 @@ document.addEventListener("DOMContentLoaded", () => {
         const nextBtn = sliderWrapper.querySelector(".slider-arrow.next");
 
         if (slider && slides.length > 0) {
-            let currentIndex = 0;
-            let autoSlideTimer = null;
+            const realCount = slides.length;
+            const firstClone = slides[0].cloneNode(true);
+            const lastClone = slides[realCount - 1].cloneNode(true);
+            slider.appendChild(firstClone);
+            slider.insertBefore(lastClone, slides[0]);
 
-            const goToSlide = (index) => {
-                currentIndex = (index + slides.length) % slides.length;
-                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+            let trackIndex = 1;
+            let autoSlideTimer = null;
+            let isTransitioning = false;
+
+            const setTrackPosition = (idx, animate = true) => {
+                slider.style.transition = animate ? "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+                slider.style.transform = `translateX(-${idx * 100}%)`;
+                const realIdx = ((idx - 1) % realCount + realCount) % realCount;
                 dots.forEach((dot, i) => {
-                    dot.classList.toggle("active", i === currentIndex);
+                    dot.classList.toggle("active", i === realIdx);
                 });
             };
 
+            setTrackPosition(trackIndex, false);
+
+            const goToSlide = (nextTrackIdx) => {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                trackIndex = nextTrackIdx;
+                setTrackPosition(trackIndex, true);
+            };
+
+            slider.addEventListener("transitionend", () => {
+                isTransitioning = false;
+                if (trackIndex === 0) {
+                    trackIndex = realCount;
+                    setTrackPosition(trackIndex, false);
+                } else if (trackIndex === realCount + 1) {
+                    trackIndex = 1;
+                    setTrackPosition(trackIndex, false);
+                }
+            });
+
             const resetAutoSlide = () => {
                 if (autoSlideTimer) clearInterval(autoSlideTimer);
-                autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 9000);
+                autoSlideTimer = setInterval(() => goToSlide(trackIndex + 1), 9000);
             };
 
             resetAutoSlide();
 
             prevBtn?.addEventListener("click", () => {
-                goToSlide(currentIndex - 1);
+                goToSlide(trackIndex - 1);
                 resetAutoSlide();
             });
             nextBtn?.addEventListener("click", () => {
-                goToSlide(currentIndex + 1);
+                goToSlide(trackIndex + 1);
                 resetAutoSlide();
             });
 
             dots.forEach((dot, i) => {
                 dot.addEventListener("click", (e) => {
                     e.preventDefault();
-                    goToSlide(i);
+                    goToSlide(i + 1);
                     resetAutoSlide();
                 });
             });
@@ -111,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
             sliderWrapper.addEventListener("touchend", (e) => {
                 const deltaX = e.changedTouches[0].clientX - touchStartX;
                 if (Math.abs(deltaX) > 40) {
-                    goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+                    goToSlide(deltaX < 0 ? trackIndex + 1 : trackIndex - 1);
                     resetAutoSlide();
                 }
             }, { passive: true });
@@ -1214,19 +1242,21 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         feedbackPrev?.addEventListener("click", () => {
-            if (feedbackTrack.scrollLeft <= 10) {
-                feedbackTrack.scrollTo({ left: feedbackTrack.scrollWidth, behavior: "smooth" });
-            } else {
-                feedbackTrack.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+            const step = getScrollStep();
+            if (feedbackTrack.scrollLeft <= 10 && feedbackTrack.lastElementChild) {
+                feedbackTrack.prepend(feedbackTrack.lastElementChild);
+                feedbackTrack.scrollLeft += step;
             }
+            feedbackTrack.scrollBy({ left: -step, behavior: "smooth" });
         });
 
         feedbackNext?.addEventListener("click", () => {
-            if (feedbackTrack.scrollLeft + feedbackTrack.clientWidth >= feedbackTrack.scrollWidth - 10) {
-                feedbackTrack.scrollTo({ left: 0, behavior: "smooth" });
-            } else {
-                feedbackTrack.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+            const step = getScrollStep();
+            if (feedbackTrack.scrollLeft + feedbackTrack.clientWidth >= feedbackTrack.scrollWidth - step && feedbackTrack.firstElementChild) {
+                feedbackTrack.appendChild(feedbackTrack.firstElementChild);
+                feedbackTrack.scrollLeft -= step;
             }
+            feedbackTrack.scrollBy({ left: step, behavior: "smooth" });
         });
     }
 
