@@ -627,10 +627,10 @@ body:has(#checkout-page) .cart-badge {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     height: calc(100vh - 82px);
     max-height: calc(100vh - 82px);
-    min-height: 540px;
+    min-height: 460px;
     overflow: hidden;
     align-items: stretch;
 }
@@ -816,57 +816,40 @@ body:has(#checkout-page) .cart-badge {
 
 .feedback-swiper-row {
     width: 100%;
-    padding: 0 18px;
+    padding: 0;
     margin-bottom: 0;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.feedback-arrow {
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: 2px solid var(--cream);
-    background-color: rgba(20, 4, 4, 0.55);
-    color: var(--cream);
-    font-size: 1.05rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.feedback-arrow:hover {
-    background-color: var(--diner-gold);
-    color: var(--charcoal);
-    border-color: var(--diner-gold);
+    display: block;
 }
 
 .feedback-viewport {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
     overflow: hidden;
+}
+
+@keyframes feedbackMarquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
 .feedback-track {
     display: flex;
+    width: max-content;
     gap: 20px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
     padding: 6px 0 12px;
+    animation: feedbackMarquee 55s linear infinite;
 }
 
-.feedback-track::-webkit-scrollbar {
-    display: none;
+.feedback-viewport:hover .feedback-track {
+    animation-play-state: paused;
 }
 
 .feedback-card {
-    flex: 0 0 calc((100% - 60px) / 4);
-    min-width: 260px;
+    flex: 0 0 340px;
+    width: 340px;
     min-height: 220px;
     background-color: var(--cream);
     color: var(--charcoal);
@@ -4905,20 +4888,13 @@ body:has(.info-page) .cart-badge {
     }
 
     .feedback-swiper-row {
-        padding: 0 10px;
-        gap: 8px;
-        margin-bottom: 56px;
-    }
-
-    .feedback-track {
-        gap: 16px;
-        scroll-snap-type: x mandatory;
+        padding: 0;
+        margin-bottom: 0;
     }
 
     .feedback-card {
-        flex: 0 0 100%;
-        min-width: 100%;
-        scroll-snap-align: start;
+        flex: 0 0 280px;
+        width: 280px;
     }
 
     .featured-carousel {

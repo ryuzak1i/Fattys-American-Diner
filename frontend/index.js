@@ -473,17 +473,21 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Scroll-spy: nothing selected at the very top; highlights active category on scroll
+        // Scroll-spy: automatically highlights the category section currently in view
         const updateActiveCategoryOnScroll = () => {
-            const triggerY = 220;
+            const triggerY = Math.min(280, window.innerHeight * 0.4);
             let currentCategory = null;
 
             categoryGroups.forEach((group) => {
                 const rect = group.getBoundingClientRect();
-                if (rect.top <= triggerY && rect.bottom > 140) {
+                if (rect.top <= triggerY) {
                     currentCategory = group.dataset.category;
                 }
             });
+
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40 && categoryGroups.length > 0) {
+                currentCategory = categoryGroups[categoryGroups.length - 1].dataset.category;
+            }
 
             setActiveFilter(currentCategory);
         };
@@ -1230,34 +1234,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ======================================================================
-       8b. CUSTOMER LOVE FEEDBACK SWIPER (Manual Prev/Next Arrow Navigation)
+       8b. CUSTOMER LOVE INFINITE MARQUEE (Duplicates cards for seamless loop)
        ====================================================================== */
     const feedbackTrack = document.getElementById("feedback-track");
-    if (feedbackTrack) {
-        const feedbackPrev = document.getElementById("feedback-prev");
-        const feedbackNext = document.getElementById("feedback-next");
-        const getScrollStep = () => {
-            const firstCard = feedbackTrack.querySelector(".feedback-card");
-            return firstCard ? firstCard.getBoundingClientRect().width + 20 : 340;
-        };
-
-        feedbackPrev?.addEventListener("click", () => {
-            const step = getScrollStep();
-            if (feedbackTrack.scrollLeft <= 10 && feedbackTrack.lastElementChild) {
-                feedbackTrack.prepend(feedbackTrack.lastElementChild);
-                feedbackTrack.scrollLeft += step;
-            }
-            feedbackTrack.scrollBy({ left: -step, behavior: "smooth" });
-        });
-
-        feedbackNext?.addEventListener("click", () => {
-            const step = getScrollStep();
-            if (feedbackTrack.scrollLeft + feedbackTrack.clientWidth >= feedbackTrack.scrollWidth - step && feedbackTrack.firstElementChild) {
-                feedbackTrack.appendChild(feedbackTrack.firstElementChild);
-                feedbackTrack.scrollLeft -= step;
-            }
-            feedbackTrack.scrollBy({ left: step, behavior: "smooth" });
-        });
+    if (feedbackTrack && !feedbackTrack.dataset.cloned) {
+        feedbackTrack.dataset.cloned = "true";
+        feedbackTrack.innerHTML += feedbackTrack.innerHTML;
     }
 
     /* ======================================================================
