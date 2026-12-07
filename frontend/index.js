@@ -735,6 +735,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 // If already active, no confirmation needed
                 if (card.classList.contains("active")) return;
 
+                // Gently center map on the clicked branch while showing confirmation
+                const branchId = card.dataset.branch;
+                const lat = parseFloat(card.dataset.lat);
+                const lng = parseFloat(card.dataset.lng);
+                if (leafletMap && !isNaN(lat) && !isNaN(lng)) {
+                    leafletMap.panTo([lat, lng], { animate: true, duration: 0.45 });
+                    branchMarkers[branchId]?.openPopup();
+                }
+
                 // Show branch change confirmation inside the right side tab
                 pendingBranchCard = card;
                 if (selectorView && confirmView) {
@@ -755,23 +764,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 const btn = pendingBranchCard.querySelector(".btn-select-branch");
                 if (btn) btn.textContent = "SELECTED ✓";
 
-                const branchId = pendingBranchCard.dataset.branch;
                 const branchName = pendingBranchCard.querySelector(".branch-name")?.textContent.trim() || "General Trias, Cavite";
-                const lat = parseFloat(pendingBranchCard.dataset.lat);
-                const lng = parseFloat(pendingBranchCard.dataset.lng);
-
                 localStorage.setItem("fattys_selected_branch", branchName);
-
-                if (leafletMap && !isNaN(lat) && !isNaN(lng)) {
-                    leafletMap.flyTo([lat, lng], 15, { duration: 0.9 });
-                    branchMarkers[branchId]?.openPopup();
-                }
                 pendingBranchCard = null;
 
-                // Redirect to menu.html after confirming branch so user can order
+                if (selectorView && confirmView) {
+                    confirmView.hidden = true;
+                    selectorView.hidden = false;
+                }
+
+                // Show clear confirmation message and smoothly fade to menu.html
+                let banner = selectorView?.querySelector(".branch-redirect-banner");
+                if (!banner && selectorView) {
+                    banner = document.createElement("div");
+                    banner.className = "branch-redirect-banner";
+                    selectorView.appendChild(banner);
+                }
+                if (banner) {
+                    banner.textContent = `Pickup store set to Fatty's – ${branchName}. Taking you to the menu...`;
+                }
+
+                const orderPageEl = document.getElementById("order-page");
+                setTimeout(() => {
+                    orderPageEl?.classList.add("is-transitioning");
+                }, 550);
                 setTimeout(() => {
                     window.location.href = "menu.html";
-                }, 400);
+                }, 950);
+                return;
             }
             if (selectorView && confirmView) {
                 confirmView.hidden = true;
@@ -1178,6 +1198,35 @@ document.addEventListener("DOMContentLoaded", () => {
         nextFeaturedBtn?.addEventListener("click", () => {
             activeIdx = (activeIdx + 1) % featuredItems.length;
             renderFeatured("next");
+        });
+    }
+
+    /* ======================================================================
+       8b. CUSTOMER LOVE FEEDBACK SWIPER (Manual Prev/Next Arrow Navigation)
+       ====================================================================== */
+    const feedbackTrack = document.getElementById("feedback-track");
+    if (feedbackTrack) {
+        const feedbackPrev = document.getElementById("feedback-prev");
+        const feedbackNext = document.getElementById("feedback-next");
+        const getScrollStep = () => {
+            const firstCard = feedbackTrack.querySelector(".feedback-card");
+            return firstCard ? firstCard.getBoundingClientRect().width + 20 : 340;
+        };
+
+        feedbackPrev?.addEventListener("click", () => {
+            if (feedbackTrack.scrollLeft <= 10) {
+                feedbackTrack.scrollTo({ left: feedbackTrack.scrollWidth, behavior: "smooth" });
+            } else {
+                feedbackTrack.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+            }
+        });
+
+        feedbackNext?.addEventListener("click", () => {
+            if (feedbackTrack.scrollLeft + feedbackTrack.clientWidth >= feedbackTrack.scrollWidth - 10) {
+                feedbackTrack.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+                feedbackTrack.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+            }
         });
     }
 

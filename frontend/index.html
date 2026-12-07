@@ -76,45 +76,58 @@
 
     <!-- Featured Items Section -->
     <section class="featured-section" id="featured-items">
-        <h2 class="featured-heading">
-            <i class="fa-solid fa-star"></i>
-                FEATURED ITEMS
-            <i class="fa-solid fa-star"></i>
-        </h2>
+        <div class="featured-split-layout">
+            <!-- Left: Featured Heading, Card Swiper & Square Info Box -->
+            <div class="featured-left-col">
+                <h2 class="featured-heading">
+                    <i class="fa-solid fa-star"></i>
+                        FEATURED ITEMS
+                    <i class="fa-solid fa-star"></i>
+                </h2>
 
-        <div class="carousel-wrapper">
-            <button class="carousel-arrow" id="prev-btn" aria-label="Previous featured item">
-                <i class="fa-solid fa-caret-left"></i>
-            </button>
+                <div class="carousel-wrapper">
+                    <button class="carousel-arrow" id="prev-btn" aria-label="Previous featured item">
+                        <i class="fa-solid fa-caret-left"></i>
+                    </button>
 
-            <div class="carousel-track">
-                <!-- Previous Card -->
-                <div class="carousel-card side prev">
-                    <img src="assets/menu-items/mozarella-sticks.png" alt="Mozzarella Sticks">
+                    <div class="carousel-track">
+                        <!-- Previous Card -->
+                        <div class="carousel-card side prev">
+                            <img src="assets/menu-items/mozarella-sticks.png" alt="Mozzarella Sticks">
+                        </div>
+
+                        <!-- Active Center Card -->
+                        <div class="carousel-card active">
+                            <img src="assets/menu-items/chicken-burger.png" alt="XL Hot Honey Chicken Sandwich">
+                        </div>
+
+                        <!-- Next Card -->
+                        <div class="carousel-card side next">
+                            <img src="assets/menu-items/fries-supreme.png" alt="Fatty's Fries Supreme">
+                        </div>
+                    </div>
+
+                    <button class="carousel-arrow" id="next-btn" aria-label="Next featured item">
+                        <i class="fa-solid fa-caret-right"></i>
+                    </button>
                 </div>
 
-                <!-- Active Center Card -->
-                <div class="carousel-card active">
-                    <img src="assets/menu-items/chicken-burger.png" alt="XL Hot Honey Chicken Sandwich">
-                </div>
-
-                <!-- Next Card -->
-                <div class="carousel-card side next">
-                    <img src="assets/menu-items/fries-supreme.png" alt="Fatty's Fries Supreme">
+                <!-- Bottom Info Box -->
+                <div class="featured-info-box">
+                    <h3 class="featured-item-title">XL Hot Honey Chicken Sandwich</h3>
+                    <p class="featured-item-desc">
+                        Crunchy buttermilk-fried chicken fillet glazed in our signature sweet-heat hot honey sauce, topped with tangy dill pickles on a toasted brioche bun.
+                    </p>
                 </div>
             </div>
 
-            <button class="carousel-arrow" id="next-btn" aria-label="Next featured item">
-                <i class="fa-solid fa-caret-right"></i>
-            </button>
-        </div>
-
-        <!-- Bottom Info Box -->
-        <div class="featured-info-box">
-            <h3 class="featured-item-title">XL Hot Honey Chicken Sandwich</h3>
-            <p class="featured-item-desc">
-                Crunchy buttermilk-fried chicken fillet glazed in our signature sweet-heat hot honey sauce, topped with tangy dill pickles on a toasted brioche bun.
-            </p>
+            <!-- Right: Full-Height Borderless Video Placeholder (replace src with your video path) -->
+            <div class="featured-video-col">
+                <video class="featured-video-player" controls muted loop playsinline poster="assets/brand-images/about_img.jpg">
+                    <!-- Hardcode your video file path below, e.g. assets/videos/featured-items.mp4 -->
+                    <source src="assets/videos/featured-items.mp4" type="video/mp4">
+                </video>
+            </div>
         </div>
 
         <div class="checkered-divider" aria-hidden="true"></div>
@@ -135,6 +148,139 @@
             </div>
         </div>
     </section>
+
+    <!-- Customer Feedback / Reviews Swiper Section -->
+    <section class="feedback-section" id="customer-love">
+        <h2 class="feedback-heading">CUSTOMER LOVE</h2>
+
+        <div class="feedback-swiper-row">
+            <button type="button" class="feedback-arrow" id="feedback-prev" aria-label="Previous reviews">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <div class="feedback-viewport">
+                <div class="feedback-track" id="feedback-track">
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Crispy edges on the smash patty and the Love Sauce hits every time! Easily our go-to burger spot in Cavite.</p>
+                        <span class="feedback-author">Anonymous · General Trias</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">The XL Hot Honey Chicken Sandwich is huge, crunchy, and has the best sweet-heat glaze. Pair it with the Vanilla Milkshake!</p>
+                        <span class="feedback-author">Guest Diner · Taguig</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Super stretchy mozzarella sticks and loaded Fries Supreme. Great value for the portion size and super friendly crew.</p>
+                        <span class="feedback-author">Burger Enthusiast</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Ordered pickup online and my food was hot and ready right on time. The Bacon Original never disappoints.</p>
+                        <span class="feedback-author">Diner Regular</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Thick, creamy Chocolate Milkshake and crispy Cheesy Jalapeño Bombs—authentic American diner vibes without leaving the city.</p>
+                        <span class="feedback-author">Weekend Foodie</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Tried the Bacon Wrapped Hotdog and Fatty's Special—both were packed with flavor. Definitely coming back with friends.</p>
+                        <span class="feedback-author">Happy Customer</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">The double patty on Fatty's Special is juicy and charred to perfection. Worth every peso!</p>
+                        <span class="feedback-author">Anonymous · Maple Grove</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Love how easy it is to customize my burger with no pickles using the notes box. Accurate order every single time.</p>
+                        <span class="feedback-author">Regular Pickup Guest</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Nacho Supreme is loaded with real beef bits, bacon, and warm cheese sauce. Best snack to share!</p>
+                        <span class="feedback-author">Taguig Foodie</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Strawberry Milkshake tastes fresh and creamy, not overly artificial. Pairs amazingly with salty fries.</p>
+                        <span class="feedback-author">Shake Lover</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Started following them since their food truck days and the quality at Ayala Malls Arca South is still top-tier.</p>
+                        <span class="feedback-author">Day One Fan</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Fast pickup at the counter—just showed my FAD order number and grabbed my bag piping hot.</p>
+                        <span class="feedback-author">Anonymous · Taguig</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Cheesy Jalapeño Bombs have just the right kick of heat. My friends cleared two orders in five minutes.</p>
+                        <span class="feedback-author">Spice Fanatic</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Fatty's Original for ₱200 is unbeatable. Soft brioche bun, melted cheese, and that signature Love Sauce.</p>
+                        <span class="feedback-author">Cavite Local</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">The marinara dip that comes with the Mozzarella Sticks tastes homemade and rich. 10/10 side dish.</p>
+                        <span class="feedback-author">Cheese Lover</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Clean diner aesthetic, super accommodating staff, and generous portions. Always worth the drive to Maple Grove.</p>
+                        <span class="feedback-author">Midnight Craver</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Added the ₱30 fries combo to my Bacon Original and it was the most satisfying lunch I've had all week.</p>
+                        <span class="feedback-author">Office Diner</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Even after a 15-minute ride home, the XL Hot Honey Chicken stayed super crispy. Amazing batter!</p>
+                        <span class="feedback-author">Chicken Sandwich Fan</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Love that they're open until 11 PM in General Trias—perfect for late-night smash burger cravings.</p>
+                        <span class="feedback-author">Night Owl</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Everything from the burgers to the shakes feels thoughtfully made. Easily a 5-star diner experience.</p>
+                        <span class="feedback-author">Anonymous Diner</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Ordered for the whole barkada and everyone left full and happy. Fries Supreme disappeared in seconds!</p>
+                        <span class="feedback-author">Barkada Favorite</span>
+                    </article>
+                    <article class="feedback-card">
+                        <div class="feedback-stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="feedback-comment">Simple menu done extraordinarily well. Every single item tastes fresh off the griddle.</p>
+                        <span class="feedback-author">First-Time Visitor</span>
+                    </article>
+                </div>
+            </div>
+
+            <button type="button" class="feedback-arrow" id="feedback-next" aria-label="Next reviews">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="checkered-divider" aria-hidden="true"></div>
+    </section>
+
 </main>
 
 <footer class="site-footer">
