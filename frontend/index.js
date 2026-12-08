@@ -465,6 +465,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Clicking a filter button smoothly scrolls to that category section
         filterButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
+                btn.blur();
                 const target = document.getElementById(`cat-${btn.dataset.category}`);
                 if (target) {
                     setActiveFilter(btn.dataset.category);
@@ -494,6 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateActiveCategoryOnScroll();
         window.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
+        document.body.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
     }
 
     if (menuCards.length > 0) {

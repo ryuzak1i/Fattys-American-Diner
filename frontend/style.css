@@ -43,7 +43,7 @@
 
 html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
 }
 
@@ -58,7 +58,7 @@ body {
     color: var(--cream);
     line-height: 1.5;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
 }
 
@@ -627,10 +627,10 @@ body:has(#checkout-page) .cart-badge {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     height: calc(100vh - 82px);
     max-height: calc(100vh - 82px);
-    min-height: 460px;
+    min-height: 540px;
     overflow: hidden;
     align-items: stretch;
 }
@@ -848,37 +848,37 @@ body:has(#checkout-page) .cart-badge {
 }
 
 .feedback-card {
-    flex: 0 0 340px;
-    width: 340px;
-    min-height: 220px;
+    flex: 0 0 420px;
+    width: 420px;
+    min-height: 270px;
     background-color: var(--cream);
     color: var(--charcoal);
     border-radius: var(--radius-lg);
-    padding: 28px 24px;
+    padding: 34px 30px;
     text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
     box-shadow: var(--shadow-card);
 }
 
 .feedback-stars {
     display: flex;
-    gap: 4px;
+    gap: 5px;
     color: var(--diner-gold);
-    font-size: 1rem;
+    font-size: 1.15rem;
 }
 
 .feedback-comment {
-    font-size: 0.94rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.65;
     color: var(--charcoal);
     flex: 1;
 }
 
 .feedback-author {
     font-family: var(--font-nav);
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--red-deep);
@@ -4631,6 +4631,21 @@ body:has(.info-page) .cart-badge {
         font-size: 1.1rem;
     }
 
+    .category-filter-bar .filter-btn:not(.active),
+    .category-filter-bar .filter-btn:not(.active):hover,
+    .category-filter-bar .filter-btn:not(.active):focus {
+        width: 38px;
+        padding: 0 9px;
+        background: transparent;
+        color: var(--red-deep);
+        transform: none;
+        box-shadow: none;
+    }
+
+    .category-filter-bar .filter-btn:not(.active) .filter-label {
+        opacity: 0;
+    }
+
     .category-filter-bar .filter-btn.active {
         width: max-content;
         padding: 0 14px;
@@ -4893,8 +4908,8 @@ body:has(.info-page) .cart-badge {
     }
 
     .feedback-card {
-        flex: 0 0 280px;
-        width: 280px;
+        flex: 0 0 320px;
+        width: 320px;
     }
 
     .featured-carousel {
