@@ -515,30 +515,38 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
     }
 
-    const featuredSlider = document.querySelector(".featured-card-slider");
-    if (featuredSlider) {
-        const track = featuredSlider.querySelector(".featured-slider-track");
-        const slides = featuredSlider.querySelectorAll(".featured-floating-card");
-        const prevBtn = featuredSlider.querySelector(".featured-slider-prev");
-        const nextBtn = featuredSlider.querySelector(".featured-slider-next");
-        const dots = featuredSlider.querySelectorAll(".featured-slider-dot");
-        let activeSlide = 0;
-
-        const goToSlide = (index) => {
-            if (!track || slides.length === 0) return;
-            activeSlide = (index + slides.length) % slides.length;
-            track.style.transform = `translateX(-${activeSlide * 100}%)`;
-            dots.forEach((dot, i) => {
-                const isActive = i === activeSlide;
-                dot.classList.toggle("active", isActive);
-                dot.setAttribute("aria-selected", String(isActive));
+    const featuredStack = document.querySelector(".featured-cards-stack");
+    if (featuredStack) {
+        featuredStack.querySelectorAll(".featured-btn-details[data-product]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const entry = PRODUCT_CATALOG[btn.dataset.product];
+                if (entry) {
+                    localStorage.setItem("fattys_selected_product", JSON.stringify(entry));
+                    window.location.href = `product-detail.html?item=${encodeURIComponent(entry.title)}`;
+                }
             });
-        };
+        });
 
-        prevBtn?.addEventListener("click", () => goToSlide(activeSlide - 1));
-        nextBtn?.addEventListener("click", () => goToSlide(activeSlide + 1));
-        dots.forEach((dot, i) => {
-            dot.addEventListener("click", () => goToSlide(i));
+        featuredStack.querySelectorAll(".featured-btn-bag[data-product]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const entry = PRODUCT_CATALOG[btn.dataset.product];
+                if (!entry) return;
+                if (!localStorage.getItem("fattys_selected_branch")) {
+                    alert("Please select a branch location first before adding items to your bag.");
+                    window.location.href = "ordernow.html";
+                    return;
+                }
+                const cart = getCart();
+                const existing = cart.find((item) => item.title === entry.title);
+                if (existing) {
+                    existing.qty = (existing.qty || 1) + 1;
+                    if (!existing.img && entry.img) existing.img = entry.img;
+                } else {
+                    cart.push({ title: entry.title, price: entry.price, img: entry.img, qty: 1 });
+                }
+                saveCart(cart);
+                openCartDrawer();
+            });
         });
     }
 
@@ -1394,6 +1402,30 @@ document.addEventListener("DOMContentLoaded", () => {
         // 10a. Sidebar Tab Switching
         const navLinks = portalLayout.querySelectorAll(".portal-nav-link[data-tab]");
         const tabPanels = portalLayout.querySelectorAll(".portal-tab-panel");
+        const sidebarEl = portalLayout.querySelector(".portal-sidebar");
+        const hamburgerBtn = portalLayout.querySelector(".portal-hamburger-btn");
+        let sidebarBackdrop = document.querySelector(".portal-sidebar-backdrop");
+
+        if (sidebarEl && hamburgerBtn) {
+            if (!sidebarBackdrop) {
+                sidebarBackdrop = document.createElement("div");
+                sidebarBackdrop.className = "portal-sidebar-backdrop";
+                sidebarBackdrop.hidden = true;
+                document.body.appendChild(sidebarBackdrop);
+            }
+            const setSidebarOpen = (open) => {
+                sidebarEl.classList.toggle("open", open);
+                sidebarBackdrop.hidden = !open;
+                hamburgerBtn.setAttribute("aria-expanded", String(open));
+            };
+            hamburgerBtn.addEventListener("click", () => {
+                setSidebarOpen(!sidebarEl.classList.contains("open"));
+            });
+            sidebarBackdrop.addEventListener("click", () => setSidebarOpen(false));
+            navLinks.forEach((lnk) => {
+                lnk.addEventListener("click", () => setSidebarOpen(false));
+            });
+        }
 
         const activateTab = (tabId) => {
             navLinks.forEach((lnk) => {

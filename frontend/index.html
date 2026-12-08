@@ -70,6 +70,8 @@
             <img class="hero-burger-img" src="assets/menu-items/bacon-burger.png" alt="Fatty's Signature Smash Burger">
         </div>
 
+        <a href="menu.html" class="hero-mobile-menu-btn">BROWSE FULL MENU</a>
+
         <!-- Checkered Diner Border -->
         <div class="checkered-divider" aria-hidden="true"></div>
     </section>
@@ -77,29 +79,38 @@
     <!-- Featured Items Video Section -->
     <section class="featured-section" id="featured-items">
         <div class="featured-split-layout">
-            <!-- Left: Floating Card Slider Placeholder -->
+            <!-- Left: Featured Video Dishes Column -->
             <div class="featured-left-col">
-                <div class="featured-card-slider" aria-label="Featured card slider">
-                    <div class="featured-slider-viewport">
-                        <div class="featured-slider-track">
-                            <div class="featured-floating-card"></div>
-                            <div class="featured-floating-card"></div>
-                            <div class="featured-floating-card"></div>
+                <h2 class="featured-video-heading">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <span>FEATURED ITEMS</span>
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                </h2>
+                <div class="featured-cards-stack" aria-label="Featured dishes from the video">
+                    <article class="featured-floating-card" data-product="Fatty's Original">
+                        <div class="featured-dish-info">
+                            <h3 class="featured-dish-title">Fatty's Original</h3>
+                            <span class="featured-dish-price">₱ 200.00</span>
+                            <p class="featured-dish-desc">Single patty, cheese, onions, pickles, and Fatty's signature love sauce.</p>
                         </div>
-                    </div>
-                    <div class="featured-slider-controls">
-                        <button type="button" class="featured-slider-arrow featured-slider-prev" aria-label="Previous card">
-                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                        <div class="featured-slider-dots" role="tablist" aria-label="Card slides">
-                            <button type="button" class="featured-slider-dot active" aria-label="Slide 1" aria-selected="true"></button>
-                            <button type="button" class="featured-slider-dot" aria-label="Slide 2" aria-selected="false"></button>
-                            <button type="button" class="featured-slider-dot" aria-label="Slide 3" aria-selected="false"></button>
+                        <div class="featured-dish-actions">
+                            <button type="button" class="featured-btn-details" data-product="Fatty's Original">VIEW DETAILS</button>
+                            <button type="button" class="featured-btn-bag" data-product="Fatty's Original">ADD TO BAG</button>
                         </div>
-                        <button type="button" class="featured-slider-arrow featured-slider-next" aria-label="Next card">
-                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                    </div>
+                    </article>
+
+                    <article class="featured-floating-card" data-product="Fatty's Bacon Original">
+                        <div class="featured-dish-info">
+                            <span class="item-badge best-seller">BEST SELLER</span>
+                            <h3 class="featured-dish-title">Fatty's Bacon Original</h3>
+                            <span class="featured-dish-price">₱ 260.00</span>
+                            <p class="featured-dish-desc">Single patty, bacon, cheese, pickles, onions, and Fatty's signature love sauce.</p>
+                        </div>
+                        <div class="featured-dish-actions">
+                            <button type="button" class="featured-btn-details" data-product="Fatty's Bacon Original">VIEW DETAILS</button>
+                            <button type="button" class="featured-btn-bag" data-product="Fatty's Bacon Original">ADD TO BAG</button>
+                        </div>
+                    </article>
                 </div>
             </div>
 
@@ -114,6 +125,49 @@
         <div class="checkered-divider" aria-hidden="true"></div>
     </section>
 
+    <!-- Crafted the Fatty's Way 3-Card Story Section -->
+    <section class="craft-story-section" id="our-craft">
+        <div class="craft-story-container">
+            <h2 class="craft-story-heading">CRAFTED THE FATTY'S WAY</h2>
+
+            <div class="craft-cards-grid">
+                <article class="craft-card">
+                    <div class="craft-card-media">
+                        <img src="assets/brand-images/smash-burger.jpg" alt="100% Pure Beef Smash Patties">
+                    </div>
+                    <div class="craft-card-overlay">
+                        <h3 class="craft-card-title">100% Pure Beef Smash Patties</h3>
+                        <p class="craft-card-desc">Smashed fresh on the grill for crispy edges and juicy flavor.</p>
+                    </div>
+                </article>
+
+                <article class="craft-card">
+                    <div class="craft-card-media">
+                        <img src="assets/brand-images/brioche-cheddar.png" alt="Toasted Brioche and Real Cheddar">
+                    </div>
+                    <div class="craft-card-overlay">
+                        <h3 class="craft-card-title">Toasted Brioche &amp; Real Cheddar</h3>
+                        <p class="craft-card-desc">Layered with melted cheddar, crisp pickles, and toasted brioche.</p>
+                    </div>
+                </article>
+
+                <article class="craft-card">
+                    <div class="craft-card-media">
+                        <img src="assets/brand-images/love-sauce.png" alt="Signature House Love Sauce">
+                    </div>
+                    <div class="craft-card-overlay">
+                        <h3 class="craft-card-title">Signature House Love Sauce</h3>
+                        <p class="craft-card-desc">Finished with our smoky, tangy house-made Love Sauce.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="craft-story-cta">
+                <a href="about.html" class="btn-read-story">READ OUR STORY</a>
+            </div>
+        </div>
+    </section>
+
     <section class="franchise-section" id="franchising">
         <div class="franchise-container">
             <div class="franchise-media">
@@ -121,11 +175,19 @@
             </div>
 
             <div class="franchise-content">
+                <div class="franchise-stars" aria-hidden="true">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
                 <h2 class="franchise-title">
                     <span class="franchise-line-1">PARTNER</span>
                     <span class="franchise-line-2">WITH US</span>
                 </h2>
-                <a href="faqs.html#franchising" class="btn-inquire">INQUIRE NOW →</a>
+                <div class="franchise-actions">
+                    <a href="faqs.html#franchising" class="btn-inquire">INQUIRE NOW →</a>
+                    <a href="faqs.html#franchising" class="btn-inquire btn-inquire-secondary">READ FRANCHISE FAQS</a>
+                </div>
             </div>
         </div>
     </section>
