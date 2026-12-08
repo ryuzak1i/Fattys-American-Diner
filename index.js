@@ -259,7 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const unitPrice = parsePrice(item.price);
             const lineTotal = unitPrice * (item.qty || 1);
             subtotal += lineTotal;
-            const thumbSrc = item.img || "assets/menu-items/original-burger.png";
+            const thumbSrc = item.img || "assets/menu-items/original-burger.webp";
             const noteHtml = item.note ? `<small class="drawer-item-note">Note: ${item.note}</small>` : "";
             return `
                 <div class="drawer-item" data-index="${idx}">
@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "XL Hot Honey Chicken Sandwich",
             price: "₱ 250.00",
             desc: "XL crispy chicken, pickles, and hot honey glaze.",
-            img: "assets/menu-items/chicken-burger.png",
+            img: "assets/menu-items/chicken-burger.webp",
             category: "burger",
             badges: [{ text: "NEW", isBestSeller: false }],
             allergens: "Ingredients: Buttermilk-fried chicken fillet, brioche bun, dill pickles, sweet-heat hot honey glaze. Allergens: Wheat, dairy, egg, honey."
@@ -341,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Cheesy Jalapeno Bombs",
             price: "₱ 120.00",
             desc: "Crispy golden bites filled with rich, creamy cheese and a kick of jalapeño heat.",
-            img: "assets/menu-items/cheesy-jalapeno.png",
+            img: "assets/menu-items/cheesy-jalapeno.webp",
             category: "sides",
             badges: [{ text: "NEW", isBestSeller: false }, { text: "BEST SELLER", isBestSeller: true }],
             allergens: "Ingredients: Cheddar & cream cheese blend, diced jalapeños, seasoned crispy breading. Allergens: Dairy, wheat, egg."
@@ -350,7 +350,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Mozzarella Sticks",
             price: "₱ 150.00",
             desc: "Golden, crispy mozzarella sticks with a deliciously stretchy cheese center, served with rich marinara dipping sauce.",
-            img: "assets/menu-items/mozarella-sticks.png",
+            img: "assets/menu-items/mozarella-sticks.webp",
             category: "sides",
             badges: [{ text: "NEW", isBestSeller: false }, { text: "BEST SELLER", isBestSeller: true }],
             allergens: "Ingredients: Mozzarella cheese, seasoned Italian breadcrumbs, house marinara sauce. Allergens: Dairy, wheat, egg."
@@ -359,7 +359,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Vanilla Milkshake",
             price: "₱ 120.00",
             desc: "Thick, creamy classic vanilla bean milkshake blended to smooth diner perfection.",
-            img: "assets/menu-items/vanilla-milkshake.png",
+            img: "assets/menu-items/vanilla-milkshake.webp",
             category: "milkshake",
             badges: [{ text: "NEW", isBestSeller: false }],
             allergens: "Ingredients: Vanilla ice cream base, fresh milk, whipped cream. Allergens: Dairy."
@@ -368,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Chocolate Milkshake",
             price: "₱ 120.00",
             desc: "Rich, velvety chocolate milkshake spun with decadent cocoa and creamy soft-serve.",
-            img: "assets/menu-items/choco-milkshake.png",
+            img: "assets/menu-items/choco-milkshake.webp",
             category: "milkshake",
             badges: [{ text: "NEW", isBestSeller: false }],
             allergens: "Ingredients: Chocolate syrup, vanilla ice cream base, fresh milk, whipped cream. Allergens: Dairy, soy."
@@ -377,7 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Strawberry Milkshake",
             price: "₱ 120.00",
             desc: "Sweet, refreshing strawberry milkshake blended with real berry flavor and creamy vanilla base.",
-            img: "assets/menu-items/strawberry-milkshake.png",
+            img: "assets/menu-items/strawberry-milkshake.webp",
             category: "milkshake",
             badges: [{ text: "NEW", isBestSeller: false }],
             allergens: "Ingredients: Strawberry puree, vanilla ice cream base, fresh milk, whipped cream. Allergens: Dairy."
@@ -386,7 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Fatty's Original",
             price: "₱ 200.00",
             desc: "Single patty, cheese, onions, pickles, and Fatty's signature love sauce.",
-            img: "assets/menu-items/original-burger.png",
+            img: "assets/menu-items/original-burger.webp",
             category: "burger",
             badges: [],
             allergens: "Ingredients: Smashed beef patty, American cheddar cheese, onions, dill pickles, Fatty's Love Sauce, brioche bun. Allergens: Wheat, dairy, egg, soy."
@@ -395,7 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Fatty's Bacon Original",
             price: "₱ 260.00",
             desc: "Single patty, bacon, cheese, pickles, onions, and Fatty's signature love sauce.",
-            img: "assets/menu-items/bacon-burger.png",
+            img: "assets/menu-items/bacon-burger.webp",
             category: "burger",
             badges: [{ text: "BEST SELLER", isBestSeller: true }],
             allergens: "Ingredients: Smashed beef patty, smoked bacon strips, American cheddar cheese, onions, dill pickles, Fatty's Love Sauce, brioche bun. Allergens: Wheat, dairy, egg, soy."
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Fatty's Special",
             price: "₱ 280.00",
             desc: "Double patty, double cheese, bacon, onion, pickle, and Fatty's signature love sauce.",
-            img: "assets/menu-items/special-burger.png",
+            img: "assets/menu-items/special-burger.webp",
             category: "burger",
             badges: [],
             allergens: "Ingredients: Double smashed beef patties, double American cheddar, smoked bacon, onions, dill pickles, Fatty's Love Sauce, brioche bun. Allergens: Wheat, dairy, egg, soy."
@@ -413,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Bacon Wrapped Hotdog",
             price: "₱ 200.00",
             desc: "Bacon wrapped hotdog, onions, pickles, Fatty's signature love sauce.",
-            img: "assets/menu-items/bacon-hotdog.png",
+            img: "assets/menu-items/bacon-hotdog.webp",
             category: "hotdog",
             badges: [],
             allergens: "Ingredients: All-beef frankfurter, smoked bacon wrap, onions, dill pickles, Fatty's Love Sauce, split-top bun. Allergens: Wheat, egg, soy, dairy."
@@ -422,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Fatty's Nacho Supreme",
             price: "₱ 190.00",
             desc: "Nachos, burger bits, bacon bits, cheese sauce, and Fatty's signature love sauce.",
-            img: "assets/menu-items/nacho-supreme.png",
+            img: "assets/menu-items/nacho-supreme.webp",
             category: "sides",
             badges: [],
             allergens: "Ingredients: Corn tortilla chips, seasoned beef burger bits, crispy bacon bits, nacho cheese sauce, Fatty's Love Sauce. Allergens: Dairy, egg, soy."
@@ -431,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Fatty's Fries Supreme",
             price: "₱ 190.00",
             desc: "Fries, burger bits, bacon bits, cheese sauce, and Fatty's signature love sauce.",
-            img: "assets/menu-items/fries-supreme.png",
+            img: "assets/menu-items/fries-supreme.webp",
             category: "sides",
             badges: [],
             allergens: "Ingredients: Crispy shoestring fries, seasoned beef burger bits, crispy bacon bits, nacho cheese sauce, Fatty's Love Sauce. Allergens: Dairy, egg, soy."
@@ -813,7 +813,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (existingCombo) {
                     existingCombo.qty = (existingCombo.qty || 1) + qty;
                 } else {
-                    cart.push({ title: comboTitle, price: "₱ 30.00", img: "assets/menu-items/fries-supreme.png", qty });
+                    cart.push({ title: comboTitle, price: "₱ 30.00", img: "assets/menu-items/fries-supreme.webp", qty });
                 }
             }
 
@@ -1287,17 +1287,17 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 title: "Mozzarella Sticks",
                 desc: "Golden, crispy mozzarella sticks with a stretchy cheese center, served with our signature marinara dipping sauce.",
-                img: "assets/menu-items/mozarella-sticks.png"
+                img: "assets/menu-items/mozarella-sticks.webp"
             },
             {
                 title: "XL Hot Honey Chicken Sandwich",
                 desc: "Crunchy buttermilk-fried chicken fillet glazed in our signature sweet-heat hot honey sauce, topped with tangy dill pickles on a toasted brioche bun.",
-                img: "assets/menu-items/chicken-burger.png"
+                img: "assets/menu-items/chicken-burger.webp"
             },
             {
                 title: "Fatty's Fries Supreme",
                 desc: "Crispy golden fries loaded with smashed burger bits, smoky bacon, warm cheese sauce, and Fatty's signature Love Sauce.",
-                img: "assets/menu-items/fries-supreme.png"
+                img: "assets/menu-items/fries-supreme.webp"
             }
         ];
 
