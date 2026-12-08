@@ -4681,14 +4681,26 @@ body.checkout-body,
    Information Pages (faqs.html, locations.html, terms.html, privacy.html)
    ========================================================================== */
 .info-page {
-    background: radial-gradient(ellipse 64% 62% at 50% 35%, var(--red-bright) 0%, var(--red-deep) 66%, #140404 100%);
+    background-color: var(--cream);
     min-height: calc(100vh - 82px);
-    padding: 56px 24px 80px;
+    padding: 0 0 80px;
+}
+
+.info-page-banner {
+    background-color: var(--red-deep);
+    padding: 48px 24px 44px;
+    margin-bottom: 40px;
+}
+
+.info-page-banner-inner {
+    max-width: 960px;
+    margin: 0 auto;
 }
 
 .info-page-container {
-    max-width: 1000px;
+    max-width: 960px;
     margin: 0 auto;
+    padding: 0 24px;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -4697,17 +4709,19 @@ body.checkout-body,
 .info-page-title {
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: clamp(2.8rem, 6vw, 4.4rem);
-    color: var(--cream);
+    font-size: clamp(2.6rem, 5.5vw, 4rem);
+    color: #ffffff;
     letter-spacing: 0.04em;
-    text-align: center;
+    text-align: left;
+    margin-bottom: 8px;
 }
 
 .info-page-subhead {
-    text-align: center;
-    color: var(--warm-cream);
-    font-size: 1.05rem;
-    margin-bottom: 12px;
+    text-align: left;
+    color: rgba(255, 250, 238, 0.9);
+    font-size: 0.96rem;
+    max-width: 620px;
+    margin-bottom: 0;
 }
 
 .info-branches-grid {
@@ -4718,12 +4732,12 @@ body.checkout-body,
 }
 
 .info-card {
-    background-color: var(--cream);
+    background-color: #ffffff;
     color: var(--charcoal);
     border: 1px solid rgba(41, 36, 30, 0.12);
-    border-radius: var(--radius-lg);
+    border-radius: 16px;
     padding: 32px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 16px rgba(41, 36, 30, 0.06);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -4731,20 +4745,19 @@ body.checkout-body,
 }
 
 .info-card h2 {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 1.35rem;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 1.55rem;
+    letter-spacing: 0.02em;
     color: var(--red-deep);
-    margin-top: 10px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-subtle);
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: none;
 }
 
 .info-card h2:first-child,
 .info-card p:first-child + h2 {
     margin-top: 0;
-    padding-top: 0;
-    border-top: none;
 }
 
 .info-card ul,
@@ -4764,19 +4777,32 @@ body.checkout-body,
 }
 
 .info-btn {
-    padding: 8px 18px;
-    border-radius: var(--radius-pill);
-    background-color: var(--diner-gold);
-    color: var(--charcoal);
-    border: 2px solid var(--charcoal);
+    padding: 9px 18px;
+    border-radius: 8px;
+    background-color: #b81d1d;
+    color: #ffffff;
+    border: none;
     font-family: var(--font-title);
-    font-size: 1rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .info-btn:hover {
-    background-color: var(--red-bright);
-    color: var(--cream);
+    background-color: var(--red-deep);
+    color: #ffffff;
+}
+
+.info-btn-outline {
+    background-color: #ffffff;
+    color: var(--red-deep);
+    border: 1.5px solid rgba(118, 15, 15, 0.45);
+}
+
+.info-btn-outline:hover {
+    background-color: var(--cream);
+    color: var(--red-deep);
 }
 
 .info-inline-link {
@@ -4794,28 +4820,28 @@ body.checkout-body,
 }
 
 .info-table thead th {
-    background-color: var(--red-deep);
-    color: var(--cream);
+    background-color: #efe5c4;
+    color: var(--charcoal);
 }
 
 .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
 }
 
 .faq-item {
-    background-color: var(--warm-cream);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 18px 22px;
+    background-color: var(--cream);
+    border: 1px solid rgba(41, 36, 30, 0.14);
+    border-radius: 10px;
+    padding: 14px 18px;
 }
 
 .faq-item summary {
     font-family: var(--font-body);
     font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--red-deep);
+    font-size: 0.98rem;
+    color: var(--charcoal);
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -4825,11 +4851,10 @@ body.checkout-body,
 }
 
 .faq-inquiry-box {
-    margin-top: 18px;
-    padding: 24px;
-    background-color: var(--warm-cream);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
+    margin-top: 8px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
 }
 
 .faq-inquiry-success {
@@ -5456,7 +5481,16 @@ body:has(.info-page) .cart-badge {
     }
 
     .info-page {
-        padding: 36px 16px 56px;
+        padding: 0 0 56px;
+    }
+
+    .info-page-banner {
+        padding: 36px 16px 32px;
+        margin-bottom: 28px;
+    }
+
+    .info-page-container {
+        padding: 0 16px;
     }
 
     .info-card {
