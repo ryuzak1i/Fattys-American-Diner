@@ -1309,8 +1309,8 @@ body:has(#checkout-page) .cart-badge {
 
     .craft-card-overlay,
     .craft-card:hover .craft-card-overlay {
-        height: auto;
-        min-height: 120px;
+        transform: translateY(calc(100% - 130px));
+        justify-content: flex-start;
         padding: 16px 18px;
         backdrop-filter: blur(6px);
     }
@@ -1330,11 +1330,8 @@ body:has(#checkout-page) .cart-badge {
 
 .craft-card-overlay {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 86px;
-    padding: 18px 22px;
+    inset: 0;
+    padding: 20px 22px;
     background: rgba(245, 166, 0, 0.92);
     color: var(--charcoal);
     display: flex;
@@ -1342,11 +1339,13 @@ body:has(#checkout-page) .cart-badge {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s ease;
+    transform: translateY(calc(100% - 86px));
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s ease;
+    will-change: transform;
 }
 
 .craft-card:hover .craft-card-overlay {
-    height: 100%;
+    transform: translateY(0);
     background: rgba(245, 166, 0, 0.94);
     backdrop-filter: blur(8px);
 }
