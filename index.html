@@ -7,15 +7,15 @@
     <link rel="icon" type="image/png" href="assets/logos/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    <link rel="preload" as="image" href="assets/menu-items/bacon-burger.webp" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
     <script src="index.js" defer></script>
 </head>
 <body>
-<div id="page-loader" class="page-loader" aria-hidden="true">
-    <img src="assets/logos/complete-logo.webp" alt="Fatty's American Diner">
-</div>
 <header>
     <nav class="navbar">
         <button class="hamburger-menu" aria-label="Toggle navigation">
@@ -26,7 +26,7 @@
             <!-- Center Group -->
             <li class="nav-center">
                 <a id="brand-name" href="#home">
-                    <img id="brand-logo" src="assets/logos/fattys-logo.webp" alt="Fatty's American Diner Logo">
+                    <img id="brand-logo" src="assets/logos/fattys-logo.webp" alt="Fatty's American Diner Logo" width="360" height="234">
                 </a>
             </li>
 
@@ -67,7 +67,7 @@
         <!-- Layer 3: Center Hero Visuals (Transparent Cheese Behind + Transparent Smash Burger in Front) -->
         <div class="hero-burger-wrapper">
             <img class="hero-cheese-splash" src="assets/elements/cheese-splash.svg" alt="Cheese Splash" aria-hidden="true">
-            <img class="hero-burger-img" src="assets/menu-items/bacon-burger.webp" alt="Fatty's Signature Smash Burger">
+            <img class="hero-burger-img" fetchpriority="high" decoding="sync" src="assets/menu-items/bacon-burger.webp" alt="Fatty's Signature Smash Burger" width="720" height="720">
         </div>
 
         <a href="menu.html" class="hero-mobile-menu-btn">BROWSE FULL MENU</a>
@@ -116,7 +116,7 @@
 
             <!-- Right: Full-Height Borderless Video (auto-playing loop, no controls) -->
             <div class="featured-video-col">
-                <video class="featured-video-player" autoplay muted loop playsinline>
+                <video class="featured-video-player" autoplay muted loop playsinline preload="metadata">
                     <source src="assets/brand-images/fattys-video.mp4" type="video/mp4">
                 </video>
             </div>
@@ -133,7 +133,7 @@
             <div class="craft-cards-grid">
                 <article class="craft-card">
                     <div class="craft-card-media">
-                        <img src="assets/brand-images/smash-burger.webp" alt="100% Pure Beef Smash Patties">
+                        <img loading="lazy" decoding="async" src="assets/brand-images/smash-burger.webp" alt="100% Pure Beef Smash Patties" width="1000" height="1000">
                     </div>
                     <div class="craft-card-overlay">
                         <h3 class="craft-card-title">100% Pure Beef Smash Patties</h3>
@@ -143,7 +143,7 @@
 
                 <article class="craft-card">
                     <div class="craft-card-media">
-                        <img src="assets/brand-images/brioche-cheddar.webp" alt="Toasted Brioche and Real Cheddar">
+                        <img loading="lazy" decoding="async" src="assets/brand-images/brioche-cheddar.webp" alt="Toasted Brioche and Real Cheddar" width="1000" height="1000">
                     </div>
                     <div class="craft-card-overlay">
                         <h3 class="craft-card-title">Toasted Brioche &amp; Real Cheddar</h3>
@@ -153,7 +153,7 @@
 
                 <article class="craft-card">
                     <div class="craft-card-media">
-                        <img src="assets/brand-images/love-sauce.webp" alt="Signature House Love Sauce">
+                        <img loading="lazy" decoding="async" src="assets/brand-images/love-sauce.webp" alt="Signature House Love Sauce" width="960" height="724">
                     </div>
                     <div class="craft-card-overlay">
                         <h3 class="craft-card-title">Signature House Love Sauce</h3>
@@ -171,7 +171,7 @@
     <section class="franchise-section" id="franchising">
         <div class="franchise-container">
             <div class="franchise-media">
-                <img src="assets/brand-images/fattys-foodtruck.webp" alt="Fatty's American Diner Food Truck">
+                <img loading="lazy" decoding="async" src="assets/brand-images/fattys-foodtruck.webp" alt="Fatty's American Diner Food Truck" width="847" height="958">
             </div>
 
             <div class="franchise-content">
@@ -322,7 +322,7 @@
     <div class="footer-top">
         <div class="footer-brand">
             <a id="brand-name" href="#home">
-                <img src="assets/logos/complete-logo.webp" alt="Fatty's American Diner Logo">
+                <img src="assets/logos/complete-logo.webp" alt="Fatty's American Diner Logo" width="360" height="234">
             </a>
 
             <div class="footer-socials">
