@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return match ? parseFloat(match[0]) : 0;
     };
 
-    const formatPeso = (amount) => `₱ ${Number(amount || 0).toFixed(2)}`;
+    const formatPeso = (amount) => `₱ ${Number(amount || 0).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
     const getCart = () => {
         try {
@@ -456,25 +456,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const categoryGroups = document.querySelectorAll(".menu-category-group");
 
     if (filterButtons.length > 0 && categoryGroups.length > 0) {
-        const setActiveFilter = (category) => {
+        let clickedCategory = null;
+        let scrollLockUntil = 0;
+
+        const setActiveFilter = (category, { fromClick = false } = {}) => {
+            if (fromClick) {
+                clickedCategory = category;
+            }
             filterButtons.forEach((btn) => {
-                btn.classList.toggle("active", btn.dataset.category === category);
+                const isMatch = btn.dataset.category === category;
+                btn.classList.toggle("active", isMatch);
+                btn.classList.toggle("clicked", isMatch && clickedCategory === category);
             });
         };
 
-        // Clicking a filter button smoothly scrolls to that category section
+        // Clicking a filter button smoothly scrolls to that category section and shows its label
         filterButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
                 btn.blur();
                 const target = document.getElementById(`cat-${btn.dataset.category}`);
                 if (target) {
-                    setActiveFilter(btn.dataset.category);
+                    scrollLockUntil = Date.now() + 900;
+                    setActiveFilter(btn.dataset.category, { fromClick: true });
                     target.scrollIntoView({ behavior: "smooth", block: "start" });
                 }
             });
         });
 
-        // Scroll-spy: automatically highlights the category section currently in view
+        // Scroll-spy: highlights only the icon with the yellow circle while scrolling
         const updateActiveCategoryOnScroll = () => {
             const triggerY = Math.min(280, window.innerHeight * 0.4);
             let currentCategory = null;
@@ -490,12 +499,98 @@ document.addEventListener("DOMContentLoaded", () => {
                 currentCategory = categoryGroups[categoryGroups.length - 1].dataset.category;
             }
 
+            if (Date.now() < scrollLockUntil && clickedCategory) {
+                return;
+            }
+
+            if (clickedCategory && currentCategory !== clickedCategory) {
+                clickedCategory = null;
+            }
+
             setActiveFilter(currentCategory);
         };
 
         updateActiveCategoryOnScroll();
         window.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
         document.body.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
+    }
+
+    const featuredSlider = document.querySelector(".featured-card-slider");
+    if (featuredSlider) {
+        const track = featuredSlider.querySelector(".featured-slider-track");
+        const slides = featuredSlider.querySelectorAll(".featured-floating-card");
+        const prevBtn = featuredSlider.querySelector(".featured-slider-prev");
+        const nextBtn = featuredSlider.querySelector(".featured-slider-next");
+        const dots = featuredSlider.querySelectorAll(".featured-slider-dot");
+        let activeSlide = 0;
+
+        const goToSlide = (index) => {
+            if (!track || slides.length === 0) return;
+            activeSlide = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${activeSlide * 100}%)`;
+            dots.forEach((dot, i) => {
+                const isActive = i === activeSlide;
+                dot.classList.toggle("active", isActive);
+                dot.setAttribute("aria-selected", String(isActive));
+            });
+        };
+
+        prevBtn?.addEventListener("click", () => goToSlide(activeSlide - 1));
+        nextBtn?.addEventListener("click", () => goToSlide(activeSlide + 1));
+        dots.forEach((dot, i) => {
+            dot.addEventListener("click", () => goToSlide(i));
+        });
+    }
+
+    const menuSearchInput = document.getElementById("menu-search-input");
+    if (menuSearchInput && menuCards.length > 0) {
+        const displayArea = document.querySelector(".menu-display-area");
+        const collapseDoubles = (str) => str.replace(/(.)\1+/g, "$1");
+        let emptyNotice = document.getElementById("menu-search-empty");
+        if (!emptyNotice && displayArea) {
+            emptyNotice = document.createElement("p");
+            emptyNotice.id = "menu-search-empty";
+            emptyNotice.className = "menu-search-empty";
+            emptyNotice.textContent = "No menu items matched your search.";
+            emptyNotice.hidden = true;
+            displayArea.appendChild(emptyNotice);
+        }
+
+        menuSearchInput.addEventListener("input", () => {
+            const q = menuSearchInput.value.trim().toLowerCase();
+            const qNorm = collapseDoubles(q);
+            let totalVisible = 0;
+
+            categoryGroups.forEach((group) => {
+                let visibleCount = 0;
+                const grid = group.querySelector(".menu-cards-grid");
+                group.querySelectorAll(".menu-item-card").forEach((card) => {
+                    const title = card.querySelector(".dish-title")?.textContent.toLowerCase() || "";
+                    const desc = card.querySelector(".dish-desc")?.textContent.toLowerCase() || "";
+                    const matches = !q
+                        || title.includes(q)
+                        || desc.includes(q)
+                        || collapseDoubles(title).includes(qNorm)
+                        || collapseDoubles(desc).includes(qNorm);
+                    card.style.display = matches ? "" : "none";
+                    if (matches) {
+                        visibleCount += 1;
+                        totalVisible += 1;
+                    }
+                });
+
+                if (group.id === "cat-whats-new") {
+                    group.style.display = "";
+                    if (grid) grid.style.display = visibleCount > 0 || !q ? "" : "none";
+                } else {
+                    group.style.display = visibleCount > 0 || !q ? "" : "none";
+                }
+            });
+
+            if (emptyNotice) {
+                emptyNotice.hidden = !q || totalVisible > 0;
+            }
+        });
     }
 
     if (menuCards.length > 0) {
@@ -1254,6 +1349,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const loginErrEl = document.getElementById("portal-login-error");
         const forgotLink = document.getElementById("forgot-password-link");
 
+        document.querySelectorAll(".btn-demo-fill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                if (loginEmailEl) loginEmailEl.value = btn.dataset.email || "";
+                if (loginPassEl) loginPassEl.value = btn.dataset.pass || "";
+                if (loginErrEl) loginErrEl.textContent = "";
+            });
+        });
+
         portalLoginForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const email = loginEmailEl?.value.trim().toLowerCase() || "";
@@ -1395,10 +1498,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const renderNotifs = () => {
                 const items = getNotifs();
                 notifPopover.innerHTML = `
-                    <h4>Notifications</h4>
+                    <div class="portal-popover-header">
+                        <h4>Portal Alerts</h4>
+                        <button type="button" class="btn-clear-alerts" id="clear-portal-alerts">CLEAR</button>
+                    </div>
                     <ul>
                         ${items.length === 0
-                            ? `<li><span>No notifications right now.</span></li>`
+                            ? `<li class="notif-empty-item"><span>No unread alerts right now.</span></li>`
                             : items.map((n) => `
                                 <li class="notif-popover-item" data-notif-id="${n.id}">
                                     <span>${n.text}</span>
@@ -1409,6 +1515,11 @@ document.addEventListener("DOMContentLoaded", () => {
                             `).join("")}
                     </ul>
                 `;
+                notifPopover.querySelector("#clear-portal-alerts")?.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    try { localStorage.setItem(NOTIF_KEY, "[]"); } catch {}
+                    renderNotifs();
+                });
             };
 
             const closeProfileDrawer = () => {
@@ -1603,13 +1714,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (recentBody) {
                 recentBody.querySelectorAll(".dynamic-supply-row").forEach((el) => el.remove());
-                const recentHtml = orders.slice(0, 5).map((o) => `
+                const recentHtml = orders.slice(0, 5).map((o) => {
+                    const itemCount = (o.items || []).reduce((sum, it) => sum + (Number(it.qty) || 1), 0) || (o.items || []).length;
+                    return `
                     <tr class="dynamic-supply-row">
                         <td>${o.id}</td>
-                        <td>${o.deliveryDate}</td>
+                        <td>${o.orderDate || o.deliveryDate}</td>
+                        <td>${itemCount} items</td>
+                        <td>${o.totalText || "₱ 0.00"}</td>
                         <td><span class="status-badge ${o.status}">${formatStatusLabel(o.status)}</span></td>
-                    </tr>
-                `).join("");
+                    </tr>`;
+                }).join("");
                 recentBody.insertAdjacentHTML("afterbegin", recentHtml);
             }
         };
@@ -2115,14 +2230,63 @@ document.addEventListener("DOMContentLoaded", () => {
                     saveBtn.classList.remove("is-saved");
                 }, 1600);
             }
+            const viewAllBtn = e.target.closest(".btn-view-all[data-goto-tab]");
+            if (viewAllBtn) {
+                activateTab(viewAllBtn.dataset.gotoTab);
+                return;
+            }
             const manageBtn = e.target.closest(".btn-manage-account");
             if (manageBtn) {
-                alert("Account management updated for this franchisee.");
+                const row = manageBtn.closest("tr");
+                const modal = document.getElementById("manage-franchisee-modal");
+                if (row && modal) {
+                    const cells = row.querySelectorAll("td");
+                    const branchInput = document.getElementById("manage-branch-name");
+                    const nameInput = document.getElementById("manage-franchisee-name");
+                    const emailInput = document.getElementById("manage-login-email");
+                    const statusSelect = document.getElementById("manage-access-status");
+                    if (branchInput) branchInput.value = cells[0]?.textContent.trim() || "";
+                    if (nameInput) nameInput.value = cells[1]?.textContent.trim() || "";
+                    if (emailInput) emailInput.value = cells[2]?.textContent.trim() || "";
+                    if (statusSelect) statusSelect.value = cells[3]?.textContent.trim() || "Active";
+                    modal._activeRow = row;
+                    modal.hidden = false;
+                }
             }
             const addBtn = e.target.closest(".btn-add-item");
             if (addBtn) {
                 alert(`${addBtn.textContent.trim()} dialog ready.`);
             }
+        });
+
+        const manageModal = document.getElementById("manage-franchisee-modal");
+        const manageForm = document.getElementById("manage-franchisee-form");
+        const closeManageModal = () => {
+            if (manageModal) manageModal.hidden = true;
+        };
+        document.getElementById("close-manage-franchisee")?.addEventListener("click", closeManageModal);
+        document.getElementById("cancel-manage-franchisee")?.addEventListener("click", closeManageModal);
+        manageModal?.addEventListener("click", (e) => {
+            if (e.target === manageModal) closeManageModal();
+        });
+        manageForm?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const row = manageModal?._activeRow;
+            if (row) {
+                const cells = row.querySelectorAll("td");
+                const newBranch = document.getElementById("manage-branch-name")?.value.trim();
+                const newName = document.getElementById("manage-franchisee-name")?.value.trim();
+                const newEmail = document.getElementById("manage-login-email")?.value.trim();
+                const newStatus = document.getElementById("manage-access-status")?.value || "Active";
+                if (cells[0] && newBranch) cells[0].textContent = newBranch;
+                if (cells[1] && newName) cells[1].textContent = newName;
+                if (cells[2] && newEmail) cells[2].textContent = newEmail;
+                if (cells[3]) {
+                    const cls = newStatus.toLowerCase();
+                    cells[3].innerHTML = `<span class="status-badge ${cls}">${newStatus}</span>`;
+                }
+            }
+            closeManageModal();
         });
 
         // 10i. Customer Inquiries in Admin Portal (Accordion + Status Sync)

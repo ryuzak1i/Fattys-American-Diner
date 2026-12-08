@@ -18,7 +18,7 @@
     <aside class="portal-sidebar" aria-label="Franchisee Portal Navigation">
         <div class="sidebar-brand">
             <img src="assets/logos/fattys-logo.png" alt="Fatty's American Diner Logo">
-            <span class="sidebar-subtitle">Fatty's Portal</span>
+            <span class="sidebar-subtitle">FRANCHISEE PORTAL</span>
         </div>
 
         <nav class="sidebar-nav">
@@ -45,9 +45,11 @@
         </nav>
 
         <div class="sidebar-footer">
+            <a href="index.html" class="sidebar-back-link">
+                <span>Back to Website</span>
+            </a>
             <a href="portal-login.html" class="logout-link">
-                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                <span>Log out</span>
+                <span>Log Out</span>
             </a>
         </div>
     </aside>
@@ -103,7 +105,10 @@
                 <!-- Dashboard Split: Recent Supply Orders (Left) + Quick Reorder Staples (Right) -->
                 <div class="dashboard-split-grid">
                     <section class="panel-card recent-orders-panel">
-                        <h3 class="panel-title">Recent Supply Orders</h3>
+                        <div class="panel-header-row">
+                            <h3 class="panel-title">Recent Supply Orders</h3>
+                            <button type="button" class="btn-view-all" data-goto-tab="order-supplies">VIEW ALL</button>
+                        </div>
                         <table class="portal-table">
                             <thead>
                                 <tr>
@@ -116,18 +121,11 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>#SO-0001</td>
-                                    <td>[MMM DD, YYYY]</td>
-                                    <td>Classic Smash Patties, Brioche Buns (+3)</td>
-                                    <td>₱ 000.00</td>
-                                    <td><span class="status-badge pending">Pending</span></td>
-                                </tr>
-                                <tr>
-                                    <td>#SO-0002</td>
-                                    <td>[MMM DD, YYYY]</td>
-                                    <td>Shoestring Fries, Cheddar Cheese (+2)</td>
-                                    <td>₱ 000.00</td>
-                                    <td><span class="status-badge delivered">Delivered</span></td>
+                                    <td>#SO-2405</td>
+                                    <td>Dec 07, 2026</td>
+                                    <td>4 items</td>
+                                    <td>₱ 4,440.00</td>
+                                    <td><span class="status-badge approved">Approved</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -494,6 +492,7 @@
 
                 <!-- Full-Width Table with Expandable Itemized Receipts -->
                 <div class="panel-card">
+                    <h3 class="panel-title">Supply Order History</h3>
                     <table class="portal-table expandable-table">
                         <thead>
                             <tr>

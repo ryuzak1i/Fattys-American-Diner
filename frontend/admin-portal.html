@@ -18,7 +18,7 @@
     <aside class="portal-sidebar" aria-label="Admin Portal Navigation">
         <div class="sidebar-brand">
             <img src="assets/logos/fattys-logo.png" alt="Fatty's American Diner Logo">
-            <span class="sidebar-subtitle">Fatty's Admin</span>
+            <span class="sidebar-subtitle">ADMIN PORTAL</span>
         </div>
 
         <nav class="sidebar-nav">
@@ -58,9 +58,11 @@
         </nav>
 
         <div class="sidebar-footer">
+            <a href="index.html" class="sidebar-back-link">
+                <span>Back to Website</span>
+            </a>
             <a href="portal-login.html" class="logout-link">
-                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                <span>Log out</span>
+                <span>Log Out</span>
             </a>
         </div>
     </aside>
@@ -145,9 +147,10 @@
                         </table>
                     </section>
 
-                    <!-- Right: Aggregated Today's Commissary Prep Summary -->
+                    <!-- Right: Active Commissary Prep Summary -->
                     <section class="panel-card prep-summary-panel">
-                        <h3 class="panel-title">Today's Commissary Prep Summary</h3>
+                        <h3 class="panel-title">Active Commissary Prep Summary</h3>
+                        <p class="panel-subtitle">Aggregated totals across all Pending and Approved branch supply orders.</p>
                         <ul class="prep-summary-list">
                             <li>
                                 <span>Classic Smash Beef Patties</span>
@@ -190,6 +193,7 @@
                 </div>
 
                 <div class="panel-card">
+                    <h3 class="panel-title">Branch Supply Orders</h3>
                     <table class="portal-table expandable-table">
                         <thead>
                             <tr>
@@ -262,6 +266,7 @@
                 </div>
 
                 <div class="panel-card">
+                    <h3 class="panel-title">Customer Pickup Orders</h3>
                     <table class="portal-table">
                         <thead>
                             <tr>
@@ -343,11 +348,11 @@
 
                 <!-- Sub-tab 1: Commissary Supply Catalog -->
                 <div id="subtab-commissary-catalog" class="subtab-panel active">
-                    <div class="subtab-actions">
-                        <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Add Supply Item</span></button>
-                    </div>
-
                     <div class="panel-card">
+                        <div class="panel-header-row">
+                            <h3 class="panel-title">Commissary Catalog</h3>
+                            <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Add Supply Item</span></button>
+                        </div>
                         <table class="portal-table">
                             <thead>
                                 <tr>
@@ -519,11 +524,11 @@
 
                 <!-- Sub-tab 2: Public Customer Menu -->
                 <div id="subtab-public-menu" class="subtab-panel">
-                    <div class="subtab-actions">
-                        <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Add Menu Dish</span></button>
-                    </div>
-
                     <div class="panel-card">
+                        <div class="panel-header-row">
+                            <h3 class="panel-title">Public Menu</h3>
+                            <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Add Menu Dish</span></button>
+                        </div>
                         <table class="portal-table">
                             <thead>
                                 <tr>
@@ -643,11 +648,11 @@
 
                 <!-- Sub-tab 1: Active Franchisees -->
                 <div id="subtab-active-franchisees" class="subtab-panel active">
-                    <div class="subtab-actions">
-                        <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Create Franchisee Account</span></button>
-                    </div>
-
                     <div class="panel-card">
+                        <div class="panel-header-row">
+                            <h3 class="panel-title">Franchisee Portal Accounts</h3>
+                            <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Create Franchisee Account</span></button>
+                        </div>
                         <table class="portal-table">
                             <thead>
                                 <tr>
@@ -739,6 +744,46 @@
                 </div>
             </section>
         </main>
+    </div>
+</div>
+
+<!-- Manage Franchisee Modal -->
+<div id="manage-franchisee-modal" class="confirm-order-modal" role="dialog" aria-modal="true" aria-labelledby="manage-franchisee-title" hidden>
+    <div class="confirm-order-dialog manage-franchisee-dialog">
+        <div class="manage-modal-header">
+            <h3 id="manage-franchisee-title" class="confirm-order-heading">Manage Franchisee</h3>
+            <button type="button" id="close-manage-franchisee" class="manage-modal-close" aria-label="Close modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <form id="manage-franchisee-form" class="manage-franchisee-form">
+            <div class="form-group">
+                <label for="manage-branch-name">Branch Name</label>
+                <input type="text" id="manage-branch-name" required>
+            </div>
+            <div class="form-group">
+                <label for="manage-franchisee-name">Franchisee Name</label>
+                <input type="text" id="manage-franchisee-name" required>
+            </div>
+            <div class="form-group">
+                <label for="manage-login-email">Portal Login Email</label>
+                <input type="email" id="manage-login-email" required>
+            </div>
+            <div class="form-group">
+                <label for="manage-access-status">Portal Access Status</label>
+                <select id="manage-access-status">
+                    <option value="Active">Active</option>
+                    <option value="Suspended">Suspended</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="confirm-order-actions">
+                <button type="button" id="cancel-manage-franchisee" class="btn-modal-cancel">CANCEL</button>
+                <button type="submit" class="btn-modal-confirm">SAVE CHANGES</button>
+            </div>
+        </form>
     </div>
 </div>
 </body>

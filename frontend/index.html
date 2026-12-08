@@ -77,8 +77,31 @@
     <!-- Featured Items Video Section -->
     <section class="featured-section" id="featured-items">
         <div class="featured-split-layout">
-            <!-- Left: Blank placeholder space -->
-            <div class="featured-left-col"></div>
+            <!-- Left: Floating Card Slider Placeholder -->
+            <div class="featured-left-col">
+                <div class="featured-card-slider" aria-label="Featured card slider">
+                    <div class="featured-slider-viewport">
+                        <div class="featured-slider-track">
+                            <div class="featured-floating-card"></div>
+                            <div class="featured-floating-card"></div>
+                            <div class="featured-floating-card"></div>
+                        </div>
+                    </div>
+                    <div class="featured-slider-controls">
+                        <button type="button" class="featured-slider-arrow featured-slider-prev" aria-label="Previous card">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <div class="featured-slider-dots" role="tablist" aria-label="Card slides">
+                            <button type="button" class="featured-slider-dot active" aria-label="Slide 1" aria-selected="true"></button>
+                            <button type="button" class="featured-slider-dot" aria-label="Slide 2" aria-selected="false"></button>
+                            <button type="button" class="featured-slider-dot" aria-label="Slide 3" aria-selected="false"></button>
+                        </div>
+                        <button type="button" class="featured-slider-arrow featured-slider-next" aria-label="Next card">
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
             <!-- Right: Full-Height Borderless Video (auto-playing loop, no controls) -->
             <div class="featured-video-col">
