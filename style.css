@@ -488,7 +488,7 @@ body:has(#checkout-page) .cart-badge {
 .hero-section {
     position: relative;
     height: 100vh;
-    padding: 112px 0 0;
+    padding: 72px 0 0;
     background: radial-gradient(ellipse 64% 62% at 50% 48%, var(--red-bright) 0%, var(--red-deep) 66%, #140404 100%);
     overflow: hidden;
     text-align: center;
@@ -521,7 +521,7 @@ body:has(#checkout-page) .cart-badge {
     z-index: 1;
     width: 100%;
     padding: 0 2rem;
-    margin-top: 0.75rem;
+    margin-top: 0;
     font-family: var(--font-title);
     font-size: clamp(10rem, 27vw, 90rem);
     font-weight: 400;
