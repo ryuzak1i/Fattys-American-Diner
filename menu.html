@@ -11,6 +11,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    <link rel="preload" as="image" href="assets/brand-images/xl-chix-burger-menu.webp" imagesrcset="assets/brand-images/xl-chix-burger-menu-sm.webp 640w, assets/brand-images/xl-chix-burger-menu.webp 1920w" imagesizes="100vw" fetchpriority="high">
     <link rel="stylesheet" href="style.min.css">
     <script src="index.min.js" defer></script>
 </head>
@@ -60,7 +61,7 @@
 
             <div class="slider">
                 <div class="slide-item" id="slide-1">
-                    <img src="assets/brand-images/xl-chix-burger-menu.webp" alt="XL Hot Honey Chicken Sandwich" width="1920" height="650">
+                    <img fetchpriority="high" decoding="sync" srcset="assets/brand-images/xl-chix-burger-menu-sm.webp 640w, assets/brand-images/xl-chix-burger-menu.webp 1920w" sizes="100vw" src="assets/brand-images/xl-chix-burger-menu.webp" alt="XL Hot Honey Chicken Sandwich" width="1920" height="650">
                     <div class="slide-promo-box promo-left">
                         <h2 class="promo-title">XL Hot Honey Chicken Sandwich</h2>
                         <p class="promo-desc">XL crispy chicken, pickles, and hot honey glaze.</p>
@@ -69,12 +70,12 @@
                 </div>
 
                 <div class="slide-item" id="slide-2">
-                    <img src="assets/brand-images/mozza-menu.webp" alt="Mozzarella Sticks" width="1920" height="650">
+                    <img loading="lazy" decoding="async" srcset="assets/brand-images/mozza-menu-sm.webp 640w, assets/brand-images/mozza-menu.webp 1920w" sizes="100vw" src="assets/brand-images/mozza-menu.webp" alt="Mozzarella Sticks" width="1920" height="650">
                     <a href="product-detail.html?item=Mozzarella%20Sticks" class="shop-button slide-only-cta" data-product="Mozzarella Sticks">Try Now</a>
                 </div>
 
                 <div class="slide-item" id="slide-3">
-                    <img src="assets/brand-images/jalapeno-bomb-menu.webp" alt="Cheesy Jalapeno Bombs" width="1920" height="650">
+                    <img loading="lazy" decoding="async" srcset="assets/brand-images/jalapeno-bomb-menu-sm.webp 640w, assets/brand-images/jalapeno-bomb-menu.webp 1920w" sizes="100vw" src="assets/brand-images/jalapeno-bomb-menu.webp" alt="Cheesy Jalapeno Bombs" width="1920" height="650">
                     <div class="slide-promo-box promo-right">
                         <h2 class="promo-title">Cheesy Jalapeno Bombs</h2>
                         <p class="promo-desc">Crispy golden bites filled with rich, creamy cheese and a kick of jalapeño heat.</p>
@@ -137,7 +138,7 @@
                     <article class="menu-item-card" data-category="burger">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/chicken-burger.webp" alt="XL Hot Honey Chicken Sandwich" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/chicken-burger.webp" alt="XL Hot Honey Chicken Sandwich" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -157,7 +158,7 @@
                                 <span class="item-badge new">NEW</span>
                                 <span class="item-badge best-seller">BEST SELLER</span>
                             </div>
-                            <img src="assets/menu-items/cheesy-jalapeno.webp" alt="Cheesy Jalapeno Bombs" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/cheesy-jalapeno.webp" alt="Cheesy Jalapeno Bombs" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -177,7 +178,7 @@
                                 <span class="item-badge new">NEW</span>
                                 <span class="item-badge best-seller">BEST SELLER</span>
                             </div>
-                            <img src="assets/menu-items/mozarella-sticks.webp" alt="Mozzarella Sticks" width="900" height="585">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/mozarella-sticks.webp" alt="Mozzarella Sticks" width="900" height="585">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -194,7 +195,7 @@
                     <article class="menu-item-card" data-category="milkshake">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/vanilla-milkshake.webp" alt="Vanilla Milkshake" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/vanilla-milkshake.webp" alt="Vanilla Milkshake" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -211,7 +212,7 @@
                     <article class="menu-item-card" data-category="milkshake">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/choco-milkshake.webp" alt="Chocolate Milkshake" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/choco-milkshake.webp" alt="Chocolate Milkshake" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -228,7 +229,7 @@
                     <article class="menu-item-card" data-category="milkshake">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/strawberry-milkshake.webp" alt="Strawberry Milkshake" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/strawberry-milkshake.webp" alt="Strawberry Milkshake" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -250,7 +251,7 @@
                 <div class="menu-cards-grid">
                     <article class="menu-item-card" data-category="burger">
                         <div class="card-image-box">
-                            <img src="assets/menu-items/original-burger.webp" alt="Fatty's Original" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/original-burger.webp" alt="Fatty's Original" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -267,7 +268,7 @@
                     <article class="menu-item-card" data-category="burger">
                         <div class="card-image-box">
                             <span class="item-badge best-seller">BEST SELLER</span>
-                            <img src="assets/menu-items/bacon-burger.webp" alt="Fatty's Bacon Original" width="1200" height="1200">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/bacon-burger.webp" alt="Fatty's Bacon Original" width="1200" height="1200">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -283,7 +284,7 @@
 
                     <article class="menu-item-card" data-category="burger">
                         <div class="card-image-box">
-                            <img src="assets/menu-items/special-burger.webp" alt="Fatty's Special" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/special-burger.webp" alt="Fatty's Special" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -300,7 +301,7 @@
                     <article class="menu-item-card" data-category="burger">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/chicken-burger.webp" alt="XL Hot Honey Chicken Sandwich" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/chicken-burger.webp" alt="XL Hot Honey Chicken Sandwich" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -322,7 +323,7 @@
                 <div class="menu-cards-grid">
                     <article class="menu-item-card" data-category="hotdog">
                         <div class="card-image-box">
-                            <img src="assets/menu-items/bacon-hotdog.webp" alt="Bacon Wrapped Hotdog" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/bacon-hotdog.webp" alt="Bacon Wrapped Hotdog" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -344,7 +345,7 @@
                 <div class="menu-cards-grid">
                     <article class="menu-item-card" data-category="sides">
                         <div class="card-image-box">
-                            <img src="assets/menu-items/nacho-supreme.webp" alt="Fatty's Nacho Supreme" width="900" height="585">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/nacho-supreme.webp" alt="Fatty's Nacho Supreme" width="900" height="585">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -360,7 +361,7 @@
 
                     <article class="menu-item-card" data-category="sides">
                         <div class="card-image-box">
-                            <img src="assets/menu-items/fries-supreme.webp" alt="Fatty's Fries Supreme" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/fries-supreme.webp" alt="Fatty's Fries Supreme" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -380,7 +381,7 @@
                                 <span class="item-badge new">NEW</span>
                                 <span class="item-badge best-seller">BEST SELLER</span>
                             </div>
-                            <img src="assets/menu-items/cheesy-jalapeno.webp" alt="Cheesy Jalapeno Bombs" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/cheesy-jalapeno.webp" alt="Cheesy Jalapeno Bombs" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -400,7 +401,7 @@
                                 <span class="item-badge new">NEW</span>
                                 <span class="item-badge best-seller">BEST SELLER</span>
                             </div>
-                            <img src="assets/menu-items/mozarella-sticks.webp" alt="Mozzarella Sticks" width="900" height="585">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/mozarella-sticks.webp" alt="Mozzarella Sticks" width="900" height="585">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -423,7 +424,7 @@
                     <article class="menu-item-card" data-category="milkshake">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/vanilla-milkshake.webp" alt="Vanilla Milkshake" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/vanilla-milkshake.webp" alt="Vanilla Milkshake" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -440,7 +441,7 @@
                     <article class="menu-item-card" data-category="milkshake">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/choco-milkshake.webp" alt="Chocolate Milkshake" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/choco-milkshake.webp" alt="Chocolate Milkshake" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">
@@ -457,7 +458,7 @@
                     <article class="menu-item-card" data-category="milkshake">
                         <div class="card-image-box">
                             <span class="item-badge new">NEW</span>
-                            <img src="assets/menu-items/strawberry-milkshake.webp" alt="Strawberry Milkshake" width="900" height="900">
+                            <img loading="lazy" decoding="async" src="assets/menu-items/strawberry-milkshake.webp" alt="Strawberry Milkshake" width="900" height="900">
                         </div>
                         <div class="card-details">
                             <div class="card-info">

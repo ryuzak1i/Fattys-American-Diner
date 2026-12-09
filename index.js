@@ -510,9 +510,17 @@ document.addEventListener("DOMContentLoaded", () => {
             setActiveFilter(currentCategory);
         };
 
-        updateActiveCategoryOnScroll();
-        window.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
-        document.body.addEventListener("scroll", updateActiveCategoryOnScroll, { passive: true });
+        let spyRaf = 0;
+        const scheduleCategorySpy = () => {
+            if (spyRaf) return;
+            spyRaf = requestAnimationFrame(() => {
+                spyRaf = 0;
+                updateActiveCategoryOnScroll();
+            });
+        };
+        scheduleCategorySpy();
+        window.addEventListener("scroll", scheduleCategorySpy, { passive: true });
+        document.body.addEventListener("scroll", scheduleCategorySpy, { passive: true });
     }
 
     const featuredStack = document.querySelector(".featured-cards-stack");
