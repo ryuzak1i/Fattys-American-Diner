@@ -587,6 +587,11 @@ body:has(#checkout-page) .cart-badge {
     animation: heroCheeseFloat 5.2s ease-in-out infinite;
 }
 
+.hero-burger-link {
+    display: block;
+    width: 100%;
+}
+
 .hero-burger-img {
     position: relative;
     z-index: 2;
@@ -1314,6 +1319,16 @@ body:has(#checkout-page) .cart-badge {
 @media (max-width: 1024px) {
     .hero-cheese-vector {
         display: none;
+    }
+
+    body:has(.hero-section) .cart-icon-link {
+        color: #ffffff;
+    }
+
+    body:has(.hero-section) .nav-right a:not(.cart-icon-link) {
+        background-color: #ffffff;
+        color: var(--red-deep);
+        border-color: #ffffff;
     }
 
     .craft-card-overlay,
@@ -5338,7 +5353,6 @@ body:has(.info-page) .cart-badge {
    ========================================================================== */
 @media (max-width: 960px) {
     .franchise-container,
-    .featured-split-layout,
     .about-split-container,
     .order-locator-container,
     .checkout-container,
@@ -5348,6 +5362,13 @@ body:has(.info-page) .cart-badge {
     .supply-order-split,
     .footer-top {
         grid-template-columns: 1fr;
+    }
+
+    .featured-split-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        height: auto;
+        max-height: none;
+        min-height: 520px;
     }
 
     .checkout-section {
@@ -5429,10 +5450,10 @@ body:has(.info-page) .cart-badge {
     }
 
     .featured-video-col {
-        height: auto;
-        min-height: 0;
-        border-left: none;
-        border-top: 4px solid var(--diner-gold);
+        height: 100%;
+        min-height: 100%;
+        border-left: 4px solid var(--diner-gold);
+        border-top: none;
     }
 
     .franchise-actions {
@@ -5851,10 +5872,8 @@ body:has(.info-page) .cart-badge {
 
     .featured-video-player {
         width: 100%;
-        height: auto;
-        max-height: 75vh;
-        object-fit: contain;
-        background-color: #140404;
+        height: 100%;
+        object-fit: cover;
     }
 
     .feedback-swiper-row {
@@ -5950,6 +5969,32 @@ body:has(.info-page) .cart-badge {
         position: static;
         width: 100%;
         border-radius: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .featured-split-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .featured-video-col {
+        height: auto;
+        min-height: 0;
+        border-left: none;
+        border-top: 4px solid var(--diner-gold);
+        background-color: #140404;
+        justify-content: center;
+    }
+
+    .featured-video-player {
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 9 / 16;
+        height: auto;
+        max-height: 82vh;
+        object-fit: cover;
+        margin: 0 auto;
     }
 }
 
