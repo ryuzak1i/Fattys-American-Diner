@@ -5,58 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Fatty's American Diner</title>
     <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+    <link rel="preload" as="image" href="assets/brand-images/fattys-food.webp" imagesrcset="assets/brand-images/fattys-food-sm.webp 400w, assets/brand-images/fattys-food.webp 1200w" imagesizes="(max-width: 640px) 100vw, 50vw" fetchpriority="high">
+    <link rel="stylesheet" href="about.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700&family=Anton&family=Anybody:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-    <link rel="preload" as="image" href="assets/brand-images/fattys-food.webp" imagesrcset="assets/brand-images/fattys-food-sm.webp 400w, assets/brand-images/fattys-food.webp 1200w" imagesizes="(max-width: 640px) 100vw, 50vw" fetchpriority="high">
-    <style>
-        :root{--cream:#fffaee;--warm-cream:#f5ecc6;--red-bright:#C92828;--red-deep:#760f0f;--charcoal:#29241e;--diner-gold:#f5a600;--font-title:'Anton',sans-serif;--font-nav:'Alumni Sans',sans-serif;--font-body:'Anybody',sans-serif}
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html{overflow-x:clip;max-width:100%}
-        body{font-family:var(--font-body);background-color:var(--red-deep);color:var(--cream);line-height:1.5;min-height:100vh;overflow-x:clip;max-width:100%}
-        img{max-width:100%;display:block}
-        a{color:inherit;text-decoration:none}
-        header{position:sticky;top:0;z-index:100;background-color:transparent}
-        .navbar{width:100%;max-width:100%;padding:14px 36px;display:flex;align-items:center;justify-content:space-between}
-        .hamburger-menu{display:none;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer}
-        .navbar-tabs{list-style:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-        .nav-center{order:1}
-        #brand-logo{height:58px;width:auto}
-        .nav-left{order:2;display:flex;align-items:center;gap:32px;margin-right:auto;margin-left:32px}
-        .nav-right{order:3;display:flex;align-items:center;gap:18px}
-        .nav-left a,.nav-right a:not(.cart-icon-link){font-family:var(--font-nav);font-size:1.35rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
-        .nav-right a:not(.cart-icon-link){background-color:var(--cream);color:var(--red-deep);padding:6px 26px;border-radius:10px;border:2px solid var(--cream)}
-        .cart-icon-link{position:relative;color:var(--cream);font-size:1.25rem}
-        .cart-badge{position:absolute;top:-8px;right:-10px;background-color:var(--diner-gold);color:var(--charcoal);font-size:.7rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-        .about-hero{background:radial-gradient(ellipse 64% 62% at 50% 48%,var(--red-bright) 0%,var(--red-deep) 66%,#140404 100%);height:calc(100vh - 96px);min-height:580px;display:flex;flex-direction:column;justify-content:space-between;padding-top:0;overflow:hidden}
-        .about-hero-split{width:100%;max-width:100%;margin:0;padding:0 0 0 clamp(48px,8vw,140px);flex:1;min-height:0;display:grid;grid-template-columns:.9fr 1.35fr;gap:0;align-items:stretch}
-        .about-hero-intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;text-align:left;padding-bottom:24px}
-        .about-complete-logo{width:clamp(320px,42vw,560px);height:auto;object-fit:contain}
-        .about-hero-desc{font-size:1.15rem;line-height:1.65;color:var(--warm-cream);max-width:560px}
-        .about-hero-media{display:flex;align-items:flex-start;justify-content:flex-end;width:100%;height:100%;padding:0;margin:0;overflow:hidden}
-        .about-hero-media img{width:100%;max-width:none;height:100%;object-fit:cover;object-position:right top;display:block}
-        @media(max-width:960px){
-            .about-hero{height:auto;min-height:100vh}
-            .about-hero-split{grid-template-columns:1fr;padding:96px 0 0}
-            .about-hero-intro{align-items:center;text-align:center;padding:0 24px 16px}
-            .about-hero-media{justify-content:flex-end;padding:0;margin:0}
-            .about-hero-media img{width:100%;max-width:none;margin:0;object-position:right top}
-        }
-        @media(max-width:720px){
-            .navbar{padding:10px 16px;gap:10px}
-            #brand-logo{height:44px;width:auto}
-            .hamburger-menu{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0}
-            .navbar-tabs{gap:10px}
-            .nav-left{display:none}
-            .nav-right{gap:12px}
-            .nav-right a:not(.cart-icon-link){padding:5px 14px;font-size:1.05rem}
-        }
-    </style>
-    <link rel="preload" as="style" href="about.min.css" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="about.min.css"></noscript>
     <script src="index.min.js" defer></script>
 </head>
 <body>
