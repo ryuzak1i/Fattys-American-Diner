@@ -649,7 +649,7 @@ body:has(#checkout-page) .cart-badge {
 .featured-video-heading {
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: clamp(2.1rem, 3.8vw, 3.8rem);
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
     line-height: 1;
     white-space: nowrap;
     width: 100%;
@@ -659,8 +659,7 @@ body:has(#checkout-page) .cart-badge {
     margin-bottom: 18px;
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
     text-align: center;
 }
 
@@ -1251,7 +1250,15 @@ body:has(#checkout-page) .cart-badge {
     font-size: clamp(2.6rem, 4.8vw, 4rem);
     color: var(--cream);
     letter-spacing: 0.04em;
-    margin-bottom: 40px;
+    margin-bottom: 12px;
+}
+
+.craft-story-subtitle {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--warm-cream);
+    max-width: 640px;
+    margin: 0 auto 38px;
 }
 
 .craft-cards-grid {
@@ -1333,21 +1340,23 @@ body:has(#checkout-page) .cart-badge {
 .craft-card-overlay {
     position: absolute;
     inset: 0;
-    padding: 20px 22px;
+    padding: 28px 22px 22px;
     background: rgba(245, 166, 0, 0.92);
     color: var(--charcoal);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transform: translateY(calc(100% - 86px));
+    justify-content: flex-start;
+    gap: 10px;
+    transform: translateY(calc(100% - 88px));
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s ease;
     will-change: transform;
 }
 
 .craft-card:hover .craft-card-overlay {
     transform: translateY(0);
+    justify-content: center;
+    padding: 22px;
     background: rgba(245, 166, 0, 0.94);
     backdrop-filter: blur(8px);
 }
@@ -2010,7 +2019,7 @@ body:has(#checkout-page) .cart-badge {
 .about-story-text {
     font-size: clamp(1rem, 1.5vw, 1.15rem);
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.95;
     color: var(--charcoal);
     max-width: 780px;
     margin: 0 auto;
