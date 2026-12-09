@@ -1230,6 +1230,27 @@ document.addEventListener("DOMContentLoaded", () => {
             checkoutForm.hidden = true;
             if (confirmBox) confirmBox.hidden = false;
 
+            const cartItemsForDb = getCart().map((item) => ({
+                title: item.title,
+                qty: item.qty || 1,
+                unit_price: parsePrice(item.price)
+            }));
+
+            fetch("http://localhost:3000/api/orders", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    customer_name: nameInput?.value.trim() || "Guest Customer",
+                    customer_phone: phoneInput?.value.trim() || "09170000000",
+                    customer_email: emailInput?.value.trim() || "guest@example.com",
+                    branch_name: branch,
+                    pickup_time: pickupTime,
+                    payment_method: payment,
+                    payment_reference: proofSummary,
+                    items: cartItemsForDb
+                })
+            }).catch((err) => console.error("Order DB sync error:", err));
+
             // Clear cart in storage & drawer without wiping the submitted order summary on screen
             localStorage.setItem("fattys_cart", JSON.stringify([]));
             updateCartBadges();
@@ -1372,7 +1393,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "gentri@fattysdiner.ph": "franchisee"
         };
 
-        portalLoginForm.addEventListener("submit", (e) => {
+        portalLoginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = loginEmailEl?.value.trim().toLowerCase() || "";
             const password = loginPassEl?.value || "";
@@ -1381,19 +1402,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (loginErrEl) loginErrEl.textContent = "Please enter a valid email address.";
                 return;
             }
-            const role = REGISTERED_PORTAL_ACCOUNTS[email];
-            if (!role) {
-                if (loginErrEl) loginErrEl.textContent = "This email is not a registered portal account.";
-                return;
-            }
-            if (password.length < 4) {
-                if (loginErrEl) loginErrEl.textContent = "Password must be at least 4 characters.";
-                return;
-            }
 
-            if (loginErrEl) loginErrEl.textContent = "";
-            localStorage.setItem("fattys_portal_user", JSON.stringify({ email, role }));
-            window.location.href = role === "admin" ? "admin-portal.html" : "franchisee-portal.html";
+            try {
+                const res = await fetch("http://localhost:3000/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    if (loginErrEl) loginErrEl.textContent = data.error || "Invalid login credentials.";
+                    return;
+                }
+
+                if (loginErrEl) loginErrEl.textContent = "";
+                localStorage.setItem("fattys_portal_user", JSON.stringify(data.user));
+                window.location.href = data.user.role === "admin" ? "admin-portal.html" : "franchisee-portal.html";
+            } catch (err) {
+                if (loginErrEl) loginErrEl.textContent = "Cannot connect to backend server (is node server.js running?).";
+            }
         });
 
         forgotLink?.addEventListener("click", (e) => {
@@ -2117,6 +2145,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     items: selected
                 });
                 saveSupplyOrders(orders);
+                fetch("http://localhost:3000/api/franchisee/orders", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        branch_name: branch,
+                        delivery_date: deliveryDate,
+                        notes,
+                        items: selected
+                    })
+                }).catch((err) => console.error("Supply order DB sync error:", err));
+
                 renderStoredOrdersForFranchisee();
                 syncPortalKPIs();
 
@@ -2177,6 +2216,13 @@ document.addEventListener("DOMContentLoaded", () => {
                             match.status = newStatus;
                             saveSupplyOrders(orders);
                         }
+
+                        fetch(`http://localhost:3000/api/admin/supply-orders/${orderId}`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ status: newStatus })
+                        }).catch((err) => console.error("Status update DB sync error:", err));
+                        
                         const queueBadge = document.querySelector(`#tab-admin-dashboard .incoming-queue-panel tr[data-order-id="${orderId}"] .status-badge`);
                         if (queueBadge) {
                             queueBadge.className = `status-badge ${newStatus}`;
