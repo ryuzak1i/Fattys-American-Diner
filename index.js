@@ -1365,6 +1365,13 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
+        const REGISTERED_PORTAL_ACCOUNTS = {
+            "admin@fattysdiner.ph": "admin",
+            "franchisee@fattysdiner.ph": "franchisee",
+            "taguig@fattysdiner.ph": "franchisee",
+            "gentri@fattysdiner.ph": "franchisee"
+        };
+
         portalLoginForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const email = loginEmailEl?.value.trim().toLowerCase() || "";
@@ -1374,13 +1381,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (loginErrEl) loginErrEl.textContent = "Please enter a valid email address.";
                 return;
             }
+            const role = REGISTERED_PORTAL_ACCOUNTS[email];
+            if (!role) {
+                if (loginErrEl) loginErrEl.textContent = "This email is not a registered portal account.";
+                return;
+            }
             if (password.length < 4) {
                 if (loginErrEl) loginErrEl.textContent = "Password must be at least 4 characters.";
                 return;
             }
 
             if (loginErrEl) loginErrEl.textContent = "";
-            const role = email.includes("admin") ? "admin" : "franchisee";
             localStorage.setItem("fattys_portal_user", JSON.stringify({ email, role }));
             window.location.href = role === "admin" ? "admin-portal.html" : "franchisee-portal.html";
         });
