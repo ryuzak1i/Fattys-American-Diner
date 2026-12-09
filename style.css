@@ -189,9 +189,6 @@ textarea {
     object-fit: contain;
 }
 
-/* ==========================================================================
-   Brand Wordmark Fallback (when logo img src is empty)
-   ========================================================================== */
 img[src=""] {
     display: none;
 }
@@ -1235,9 +1232,6 @@ body:has(#checkout-page) .cart-badge {
     box-shadow: none;
 }
 
-/* ==========================================================================
-   Crafted the Fatty's Way (3-Card Story Section)
-   ========================================================================== */
 .craft-story-section {
     background: radial-gradient(ellipse 64% 62% at 50% 50%, var(--red-bright) 0%, var(--red-deep) 66%, #140404 100%);
     padding: 72px 24px 108px;
@@ -2210,7 +2204,7 @@ body:has(#checkout-page) .cart-badge {
 }
 
 /* ==========================================================================
-   Order Now Page (ordernow.html) — Full-Screen Map & Right-Side Panel
+   Order Now Page (ordernow.html) 
    ========================================================================== */
 .locations-section {
     position: relative;
@@ -2893,7 +2887,7 @@ body.checkout-body,
 }
 
 /* ==========================================================================
-   Shared Footer
+    Footer
    ========================================================================== */
 .site-footer {
     background-color: var(--charcoal);
@@ -4801,7 +4795,7 @@ body.checkout-body,
 }
 
 /* ==========================================================================
-   Global Right-Side Cart Drawer
+   Side Cart Drawer
    ========================================================================== */
 .cart-backdrop {
     position: fixed;
@@ -5349,7 +5343,7 @@ body:has(.info-page) .cart-badge {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Layouts
    ========================================================================== */
 @media (max-width: 960px) {
     .franchise-container,

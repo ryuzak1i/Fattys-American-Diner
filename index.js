@@ -438,7 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    // Menu hero slider "Try Now" buttons -> save product & redirect to product-detail.html
+    // Menu hero slider "Try Now" buttons 
     document.querySelectorAll(".shop-button[data-product]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
             const key = btn.dataset.product;
@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         };
 
-        // Clicking a filter button smoothly scrolls to that category section and shows its label
+        //  filter button 
         filterButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
                 btn.blur();
@@ -483,7 +483,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Scroll-spy: highlights only the icon with the yellow circle while scrolling
         const updateActiveCategoryOnScroll = () => {
             const triggerY = Math.min(280, window.innerHeight * 0.4);
             let currentCategory = null;
@@ -694,7 +693,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     product = PRODUCT_CATALOG[saved.title] || saved;
                 }
             } catch {
-                // Keep default product
             }
         }
 
@@ -708,7 +706,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (ov.available === false) isProductAvailable = false;
             }
         } catch {
-            // Ignore storage errors
         }
 
         const unitPrice = overriddenPrice || parsePrice(product.price) || 200;
@@ -841,7 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let leafletMap = null;
     const branchMarkers = {};
 
-    // Initialize Leaflet map with Google Maps tiles & custom burger icon pins
+    // Leaflet map 
     if (mapContainerEl && typeof L !== "undefined") {
         leafletMap = L.map("leaflet-map", { zoomControl: true }).setView([14.52, 120.96], 11);
 
@@ -889,7 +886,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     branchMarkers[branchId]?.openPopup();
                 }
 
-                // Show branch change confirmation inside the right side tab
+                // Show branch change confirmation 
                 pendingBranchCard = card;
                 if (selectorView && confirmView) {
                     selectorView.hidden = true;
@@ -979,7 +976,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Render checkout summary & reveal #checkout when navigated from basket Checkout
+    // Checkout summary & reveal #checkout when navigated from basket Checkout
     function renderCheckoutSummary() {
         const cartItemsEl = document.getElementById("cart-items");
         const subtotalEl = document.getElementById("cart-subtotal");
@@ -1232,7 +1229,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 localStorage.setItem("fattys_customer_orders", JSON.stringify(custOrders));
             } catch {
-                // Ignore storage errors
             }
 
             checkoutForm.hidden = true;
@@ -1309,7 +1305,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         ];
 
-        let activeIdx = 1; // Starts on XL Hot Honey Chicken Sandwich
+        let activeIdx = 1; // Starts on XL Hot Honey Chix
 
         const triggerCartoonPop = (direction) => {
             const tiltClass = direction === "next" ? "pop-next" : "pop-prev";
@@ -1971,7 +1967,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (sel) row.dataset.inqStatus = sel.value;
                 });
             } catch {
-                // Ignore storage errors
             }
         };
 
@@ -2040,7 +2035,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
             } catch {
-                // Ignore storage errors
             }
 
             catalogGrid.addEventListener("click", (e) => {
@@ -2133,7 +2127,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     notifs.unshift({ id: `n-${Date.now()}`, text: `<strong>${orderId}</strong> submitted for ${deliveryDate}.` });
                     localStorage.setItem("fattys_portal_notifications", JSON.stringify(notifs));
                 } catch {
-                    // Ignore storage errors
                 }
 
                 catalogGrid.querySelectorAll("input[type='number']").forEach((inp) => { inp.value = "0"; });
@@ -2204,7 +2197,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                 localStorage.setItem("fattys_customer_orders", JSON.stringify(custOrders));
                             }
                         } catch {
-                            // Ignore storage errors
                         }
                     } else if (e.target.closest("#subtab-franchise-inquiries")) {
                         const tr = e.target.closest("tr");
@@ -2216,7 +2208,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                 frInqStatus[inqId] = e.target.value;
                                 localStorage.setItem("fattys_franchise_inquiries_status", JSON.stringify(frInqStatus));
                             } catch {
-                                // Ignore storage errors
                             }
                         }
                     }
@@ -2241,7 +2232,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         alert(`${proofLink.dataset.proofOrder}: ${found?.proofSummary || "No image proof attached."}`);
                     }
                 } catch {
-                    // Ignore
                 }
                 return;
             }
@@ -2257,7 +2247,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         };
                         localStorage.setItem("fattys_commissary_overrides", JSON.stringify(supplyOv));
                     } catch {
-                        // Ignore storage errors
                     }
                 } else if (row?.dataset.dishName) {
                     try {
@@ -2268,7 +2257,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         };
                         localStorage.setItem("fattys_public_menu_overrides", JSON.stringify(menuOv));
                     } catch {
-                        // Ignore storage errors
                     }
                 }
 
@@ -2386,12 +2374,10 @@ document.addEventListener("DOMContentLoaded", () => {
                             localStorage.setItem(INQUIRIES_KEY, JSON.stringify(list));
                         }
                     } catch {
-                        // Ignore storage errors
                     }
                     syncPortalKPIs();
                 });
             } catch {
-                // Keep default empty row
             }
         }
     }
