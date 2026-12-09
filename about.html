@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Fatty's American Diner</title>
     <link rel="icon" type="image/png" href="assets/logos/favicon.png">
-    <link rel="preload" as="image" href="assets/brand-images/fattys-food.webp" imagesrcset="assets/brand-images/fattys-food-sm.webp 400w, assets/brand-images/fattys-food.webp 1200w" imagesizes="(max-width: 640px) 100vw, 50vw" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/brand-images/fattys-food-sm.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/brand-images/fattys-food.webp" media="(min-width: 768px)" fetchpriority="high">
     <link rel="stylesheet" href="about.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,14 +57,20 @@
     <section class="about-hero" id="about-hero">
         <div class="about-hero-split">
             <div class="about-hero-intro">
-                <img class="about-complete-logo" decoding="async" srcset="assets/logos/complete-logo-sm.webp 300w, assets/logos/complete-logo.webp 480w" sizes="(max-width: 720px) 320px, 480px" src="assets/logos/complete-logo.webp" alt="Fatty's American Diner Logo" width="480" height="312">
+                <picture style="display:contents">
+                    <source media="(max-width: 767px)" srcset="assets/logos/complete-logo-sm.webp">
+                    <img class="about-complete-logo" decoding="async" fetchpriority="low" src="assets/logos/complete-logo.webp" alt="Fatty's American Diner Logo" width="480" height="312">
+                </picture>
                 <p class="about-hero-desc">
                     <b>Fatty's American Diner</b>, serving juicy smashed patties, crispy sides, and classic diner comfort food.
                 </p>
             </div>
 
             <div class="about-hero-media">
-                <img fetchpriority="high" decoding="sync" srcset="assets/brand-images/fattys-food-sm.webp 400w, assets/brand-images/fattys-food.webp 1200w" sizes="(max-width: 640px) 100vw, 50vw" src="assets/brand-images/fattys-food.webp" alt="Fatty's American Diner Food Truck" width="1200" height="1200">
+                <picture>
+                    <source media="(max-width: 767px)" srcset="assets/brand-images/fattys-food-sm.webp">
+                    <img fetchpriority="high" decoding="sync" src="assets/brand-images/fattys-food.webp" alt="Fatty's American Diner Food Truck" width="1200" height="1200">
+                </picture>
             </div>
         </div>
 
