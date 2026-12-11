@@ -256,7 +256,6 @@
                     <div class="status-filter-tabs" role="tablist" aria-label="Filter customer orders by fulfillment">
                         <button type="button" class="status-tab active" data-fulfillment="all" role="tab" aria-selected="true">All</button>
                         <button type="button" class="status-tab" data-fulfillment="pickup" role="tab" aria-selected="false">Pickup</button>
-                        <button type="button" class="status-tab" data-fulfillment="delivery" role="tab" aria-selected="false">Delivery</button>
                     </div>
 
                     <div class="toolbar-right-filters">
@@ -264,7 +263,7 @@
                             <option value="all">All Statuses</option>
                             <option value="pending">Pending</option>
                             <option value="preparing">Preparing</option>
-                            <option value="ready">Ready / Out for Delivery</option>
+                            <option value="ready">Ready for Pickup</option>
                             <option value="completed">Completed</option>
                         </select>
 
@@ -292,7 +291,7 @@
                                 <td>#CO-1001</td>
                                 <td>Maria Santos</td>
                                 <td>Taguig City</td>
-                                <td>Delivery</td>
+                                <td>Pickup</td>
                                 <td>GCash</td>
                                 <td><a href="#" class="proof-link">View Proof</a></td>
                                 <td>₱ 000.00</td>
@@ -300,7 +299,7 @@
                                     <select aria-label="Update status for #CO-1001">
                                         <option value="pending" selected>Pending</option>
                                         <option value="preparing">Preparing</option>
-                                        <option value="ready">Out for Delivery</option>
+                                        <option value="ready">Ready for Pickup</option>
                                         <option value="completed">Completed</option>
                                     </select>
                                 </td>
@@ -326,7 +325,7 @@
                                 <td>#CO-1003</td>
                                 <td>Ana Mendoza</td>
                                 <td>Taguig City</td>
-                                <td>Delivery</td>
+                                <td>Pickup</td>
                                 <td>Card</td>
                                 <td><span class="proof-verified">Verified</span></td>
                                 <td>₱ 000.00</td>
@@ -334,7 +333,7 @@
                                     <select aria-label="Update status for #CO-1003">
                                         <option value="pending">Pending</option>
                                         <option value="preparing">Preparing</option>
-                                        <option value="ready">Out for Delivery</option>
+                                        <option value="ready">Ready for Pickup</option>
                                         <option value="completed" selected>Completed</option>
                                     </select>
                                 </td>
@@ -358,7 +357,7 @@
                     <div class="panel-card">
                         <div class="panel-header-row">
                             <h3 class="panel-title">Commissary Catalog</h3>
-                            <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Add Supply Item</span></button>
+                            <button type="button" class="btn-add-item" data-add-action="supply"><span class="btn-plus-icon">+</span><span>Add Supply Item</span></button>
                         </div>
                         <table class="portal-table">
                             <thead>
@@ -367,7 +366,6 @@
                                     <th>Category</th>
                                     <th>Unit</th>
                                     <th>Unit Price (₱)</th>
-                                    <th>In Stock</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -377,7 +375,6 @@
                                     <td>Meats &amp; Patties</td>
                                     <td>Per kg</td>
                                     <td><input type="number" value="450" min="0" aria-label="Unit price for Ground Beef"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Ground Beef"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Bacon">
@@ -385,7 +382,6 @@
                                     <td>Meats &amp; Patties</td>
                                     <td>Per kg</td>
                                     <td><input type="number" value="700" min="0" aria-label="Unit price for Bacon"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Bacon"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Fries">
@@ -393,7 +389,6 @@
                                     <td>Sides &amp; Toppings</td>
                                     <td>Per kg</td>
                                     <td><input type="number" value="130" min="0" aria-label="Unit price for Fries"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Fries"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Burger Buns">
@@ -401,7 +396,6 @@
                                     <td>Buns &amp; Bread</td>
                                     <td>Pack (6 pcs)</td>
                                     <td><input type="number" value="115" min="0" aria-label="Unit price for Burger Buns"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Burger Buns"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Hotdog Buns">
@@ -409,7 +403,6 @@
                                     <td>Buns &amp; Bread</td>
                                     <td>Pack (6 pcs)</td>
                                     <td><input type="number" value="100" min="0" aria-label="Unit price for Hotdog Buns"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Hotdog Buns"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Cheese Slices">
@@ -417,7 +410,6 @@
                                     <td>Dairy, Sauces &amp; Seasonings</td>
                                     <td>Pack (30 pcs)</td>
                                     <td><input type="number" value="330" min="0" aria-label="Unit price for Cheese Slices"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Cheese Slices"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Cheese Sauce">
@@ -425,7 +417,6 @@
                                     <td>Dairy, Sauces &amp; Seasonings</td>
                                     <td>Per Liter</td>
                                     <td><input type="number" value="180" min="0" aria-label="Unit price for Cheese Sauce"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Cheese Sauce"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Love Sauce">
@@ -433,7 +424,6 @@
                                     <td>Dairy, Sauces &amp; Seasonings</td>
                                     <td>Per Liter</td>
                                     <td><input type="number" value="500" min="0" aria-label="Unit price for Love Sauce"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Love Sauce"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Hotdogs">
@@ -441,7 +431,6 @@
                                     <td>Meats &amp; Patties</td>
                                     <td>Pack (1.5 kg)</td>
                                     <td><input type="number" value="450" min="0" aria-label="Unit price for Hotdogs"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Hotdogs"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Seasoning">
@@ -449,7 +438,6 @@
                                     <td>Dairy, Sauces &amp; Seasonings</td>
                                     <td>Pack (200 g)</td>
                                     <td><input type="number" value="220" min="0" aria-label="Unit price for Seasoning"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Seasoning"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Pickles">
@@ -457,7 +445,6 @@
                                     <td>Sides &amp; Toppings</td>
                                     <td>Per Jar</td>
                                     <td><input type="number" value="500" min="0" aria-label="Unit price for Pickles"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Pickles"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Nachos">
@@ -465,7 +452,6 @@
                                     <td>Sides &amp; Toppings</td>
                                     <td>Pack (500 g)</td>
                                     <td><input type="number" value="120" min="0" aria-label="Unit price for Nachos"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Nachos"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Nacho Boxes/Plates">
@@ -473,7 +459,6 @@
                                     <td>Packaging &amp; Liners</td>
                                     <td>Pack (25 pcs)</td>
                                     <td><input type="number" value="125" min="0" aria-label="Unit price for Nacho Boxes/Plates"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Nacho Boxes/Plates"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Hotdog Boxes">
@@ -481,7 +466,6 @@
                                     <td>Packaging &amp; Liners</td>
                                     <td>Pack (25 pcs)</td>
                                     <td><input type="number" value="100" min="0" aria-label="Unit price for Hotdog Boxes"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Hotdog Boxes"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Lining/Liner">
@@ -489,7 +473,6 @@
                                     <td>Packaging &amp; Liners</td>
                                     <td>Pack (100 pcs)</td>
                                     <td><input type="number" value="300" min="0" aria-label="Unit price for Lining/Liner"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Lining/Liner"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Hot Sauce">
@@ -497,7 +480,6 @@
                                     <td>Dairy, Sauces &amp; Seasonings</td>
                                     <td>Per Box</td>
                                     <td><input type="number" value="400" min="0" aria-label="Unit price for Hot Sauce"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Hot Sauce"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Mozzarella Sticks">
@@ -505,7 +487,6 @@
                                     <td>Sides &amp; Toppings</td>
                                     <td>Per Pack</td>
                                     <td><input type="number" value="400" min="0" aria-label="Unit price for Mozzarella Sticks"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Mozzarella Sticks"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Chicken Patty">
@@ -513,7 +494,6 @@
                                     <td>Meats &amp; Patties</td>
                                     <td>Per Unit</td>
                                     <td><input type="number" value="50" min="0" aria-label="Unit price for Chicken Patty"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Chicken Patty"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                                 <tr data-supply-name="Hot Honey Sauce">
@@ -521,7 +501,6 @@
                                     <td>Dairy, Sauces &amp; Seasonings</td>
                                     <td>Per Liter</td>
                                     <td><input type="number" value="300" min="0" aria-label="Unit price for Hot Honey Sauce"></td>
-                                    <td><input type="checkbox" checked aria-label="Stock availability for Hot Honey Sauce"></td>
                                     <td><button type="button" class="btn-save-row">Save</button></td>
                                 </tr>
                             </tbody>
@@ -534,7 +513,7 @@
                     <div class="panel-card">
                         <div class="panel-header-row">
                             <h3 class="panel-title">Public Menu</h3>
-                            <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Add Menu Dish</span></button>
+                            <button type="button" class="btn-add-item" data-add-action="dish"><span class="btn-plus-icon">+</span><span>Add Menu Dish</span></button>
                         </div>
                         <table class="portal-table">
                             <thead>
@@ -658,7 +637,7 @@
                     <div class="panel-card">
                         <div class="panel-header-row">
                             <h3 class="panel-title">Franchisee Portal Accounts</h3>
-                            <button type="button" class="btn-add-item"><span class="btn-plus-icon">+</span><span>Create Franchisee Account</span></button>
+                            <button type="button" class="btn-add-item" data-add-action="franchisee"><span class="btn-plus-icon">+</span><span>Create Franchisee Account</span></button>
                         </div>
                         <table class="portal-table">
                             <thead>
@@ -789,6 +768,127 @@
             <div class="confirm-order-actions">
                 <button type="button" id="cancel-manage-franchisee" class="btn-modal-cancel">CANCEL</button>
                 <button type="submit" class="btn-modal-confirm">SAVE CHANGES</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Supply Item Modal -->
+<div id="add-supply-modal" class="confirm-order-modal" role="dialog" aria-modal="true" aria-labelledby="add-supply-title" hidden>
+    <div class="confirm-order-dialog manage-franchisee-dialog">
+        <div class="manage-modal-header">
+            <h3 id="add-supply-title" class="confirm-order-heading">Add Supply Item</h3>
+            <button type="button" class="manage-modal-close" data-close-modal="add-supply-modal" aria-label="Close modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <form id="add-supply-form" class="manage-franchisee-form">
+            <div class="form-group">
+                <label for="new-supply-name">Item Name</label>
+                <input type="text" id="new-supply-name" placeholder="e.g. Brioche Buns" required>
+            </div>
+            <div class="form-group">
+                <label for="new-supply-category">Category</label>
+                <select id="new-supply-category" required>
+                    <option value="Meats & Patties">Meats &amp; Patties</option>
+                    <option value="Buns & Bread">Buns &amp; Bread</option>
+                    <option value="Dairy & Cheese">Dairy &amp; Cheese</option>
+                    <option value="Sauces & Condiments">Sauces &amp; Condiments</option>
+                    <option value="Sides & Snacks">Sides &amp; Snacks</option>
+                    <option value="Packaging">Packaging</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="new-supply-unit">Unit</label>
+                <input type="text" id="new-supply-unit" placeholder="e.g. Per kg, Per pack" required>
+            </div>
+            <div class="form-group">
+                <label for="new-supply-price">Unit Price (₱)</label>
+                <input type="number" id="new-supply-price" min="0" step="1" placeholder="250" required>
+            </div>
+            <div class="confirm-order-actions">
+                <button type="button" class="btn-modal-cancel" data-close-modal="add-supply-modal">CANCEL</button>
+                <button type="submit" class="btn-modal-confirm">ADD ITEM</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Menu Dish Modal -->
+<div id="add-dish-modal" class="confirm-order-modal" role="dialog" aria-modal="true" aria-labelledby="add-dish-title" hidden>
+    <div class="confirm-order-dialog manage-franchisee-dialog">
+        <div class="manage-modal-header">
+            <h3 id="add-dish-title" class="confirm-order-heading">Add Menu Dish</h3>
+            <button type="button" class="manage-modal-close" data-close-modal="add-dish-modal" aria-label="Close modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <form id="add-dish-form" class="manage-franchisee-form">
+            <div class="form-group">
+                <label for="new-dish-name">Dish Name</label>
+                <input type="text" id="new-dish-name" placeholder="e.g. Double Smash Burger" required>
+            </div>
+            <div class="form-group">
+                <label for="new-dish-category">Category</label>
+                <select id="new-dish-category" required>
+                    <option value="Burgers">Burgers</option>
+                    <option value="Hotdogs">Hotdogs</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Sides">Sides</option>
+                    <option value="Drinks">Drinks</option>
+                    <option value="Dips">Dips</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="new-dish-price">Price (₱)</label>
+                <input type="number" id="new-dish-price" min="0" step="1" placeholder="220" required>
+            </div>
+            <div class="form-group">
+                <label for="new-dish-available">
+                    <input type="checkbox" id="new-dish-available" checked> Available on Public Menu
+                </label>
+            </div>
+            <div class="confirm-order-actions">
+                <button type="button" class="btn-modal-cancel" data-close-modal="add-dish-modal">CANCEL</button>
+                <button type="submit" class="btn-modal-confirm">ADD DISH</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Create Franchisee Account Modal -->
+<div id="create-franchisee-modal" class="confirm-order-modal" role="dialog" aria-modal="true" aria-labelledby="create-franchisee-title" hidden>
+    <div class="confirm-order-dialog manage-franchisee-dialog">
+        <div class="manage-modal-header">
+            <h3 id="create-franchisee-title" class="confirm-order-heading">Create Franchisee Account</h3>
+            <button type="button" class="manage-modal-close" data-close-modal="create-franchisee-modal" aria-label="Close modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <form id="create-franchisee-form" class="manage-franchisee-form">
+            <div class="form-group">
+                <label for="new-branch-name">Branch Name</label>
+                <input type="text" id="new-branch-name" placeholder="e.g. Makati City Branch" required>
+            </div>
+            <div class="form-group">
+                <label for="new-franchisee-name">Franchisee Name</label>
+                <input type="text" id="new-franchisee-name" placeholder="e.g. Pedro Penduko" required>
+            </div>
+            <div class="form-group">
+                <label for="new-login-email">Portal Login Email</label>
+                <input type="email" id="new-login-email" placeholder="branch@fattysdiner.ph" required>
+            </div>
+            <div class="form-group">
+                <label for="new-access-status">Portal Access Status</label>
+                <select id="new-access-status">
+                    <option value="Active">Active</option>
+                    <option value="Suspended">Suspended</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="confirm-order-actions">
+                <button type="button" class="btn-modal-cancel" data-close-modal="create-franchisee-modal">CANCEL</button>
+                <button type="submit" class="btn-modal-confirm">CREATE ACCOUNT</button>
             </div>
         </form>
     </div>

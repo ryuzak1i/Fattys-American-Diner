@@ -1886,7 +1886,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <select aria-label="Update status for ${co.id}">
                             <option value="pending"${co.status === "pending" ? " selected" : ""}>Pending</option>
                             <option value="preparing"${co.status === "preparing" ? " selected" : ""}>Preparing</option>
-                            <option value="ready"${co.status === "ready" ? " selected" : ""}>Ready / Out for Delivery</option>
+                            <option value="ready"${co.status === "ready" ? " selected" : ""}>Ready for Pickup</option>
                             <option value="completed"${co.status === "completed" ? " selected" : ""}>Completed</option>
                         </select>
                     </td>
@@ -1963,16 +1963,72 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         };
 
+        const renderCustomAdminRows = () => {
+            try {
+                const supplyBody = document.querySelector("#subtab-commissary-catalog tbody");
+                const customSupplies = JSON.parse(localStorage.getItem("fattys_custom_supplies") || "[]");
+                if (supplyBody && customSupplies.length > 0) {
+                    supplyBody.querySelectorAll("tr.dynamic-supply-row").forEach((el) => el.remove());
+                    customSupplies.forEach((item) => {
+                        supplyBody.insertAdjacentHTML("beforeend", `
+                            <tr class="dynamic-supply-row" data-supply-name="${item.name}">
+                                <td>${item.name}</td>
+                                <td>${item.category}</td>
+                                <td>${item.unit}</td>
+                                <td><input type="number" value="${item.price}" min="0" aria-label="Unit price for ${item.name}"></td>
+                                <td><button type="button" class="btn-save-row">Save</button></td>
+                            </tr>
+                        `);
+                    });
+                }
+
+                const menuBody = document.querySelector("#subtab-public-menu tbody");
+                const customDishes = JSON.parse(localStorage.getItem("fattys_custom_menu_dishes") || "[]");
+                if (menuBody && customDishes.length > 0) {
+                    menuBody.querySelectorAll("tr.dynamic-dish-row").forEach((el) => el.remove());
+                    customDishes.forEach((dish) => {
+                        menuBody.insertAdjacentHTML("beforeend", `
+                            <tr class="dynamic-dish-row" data-dish-name="${dish.name}">
+                                <td>${dish.name}</td>
+                                <td>${dish.category}</td>
+                                <td><input type="number" value="${dish.price}" min="0" aria-label="Price for ${dish.name}"></td>
+                                <td><input type="checkbox"${dish.available !== false ? " checked" : ""} aria-label="Availability for ${dish.name}"></td>
+                                <td><button type="button" class="btn-save-row">Save</button></td>
+                            </tr>
+                        `);
+                    });
+                }
+
+                const franchiseeBody = document.querySelector("#subtab-active-franchisees tbody");
+                const customFranchisees = JSON.parse(localStorage.getItem("fattys_franchisee_accounts") || "[]");
+                if (franchiseeBody && customFranchisees.length > 0) {
+                    franchiseeBody.querySelectorAll("tr.dynamic-franchisee-row").forEach((el) => el.remove());
+                    customFranchisees.forEach((acc) => {
+                        const cls = (acc.status || "Active").toLowerCase();
+                        franchiseeBody.insertAdjacentHTML("beforeend", `
+                            <tr class="dynamic-franchisee-row">
+                                <td>${acc.branch}</td>
+                                <td>${acc.name}</td>
+                                <td>${acc.email}</td>
+                                <td><span class="status-badge ${cls}">${acc.status || "Active"}</span></td>
+                                <td><button type="button" class="btn-manage-account">Manage</button></td>
+                            </tr>
+                        `);
+                    });
+                }
+            } catch {
+            }
+        };
+
         const syncAdminCatalogInputsFromStorage = () => {
+            renderCustomAdminRows();
             try {
                 const supplyOv = JSON.parse(localStorage.getItem("fattys_commissary_overrides") || "{}");
                 document.querySelectorAll("#subtab-commissary-catalog tbody tr[data-supply-name]").forEach((row) => {
                     const ov = supplyOv[row.dataset.supplyName];
                     if (!ov) return;
                     const priceInput = row.querySelector("input[type='number']");
-                    const stockCheck = row.querySelector("input[type='checkbox']");
                     if (priceInput && typeof ov.price === "number") priceInput.value = String(ov.price);
-                    if (stockCheck && typeof ov.inStock === "boolean") stockCheck.checked = ov.inStock;
                 });
 
                 const menuOv = JSON.parse(localStorage.getItem("fattys_public_menu_overrides") || "{}");
@@ -2045,8 +2101,37 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         if (catalogGrid) {
-            // Apply Admin commissary price & stock overrides to Franchisee Order Supplies
+            // Render Admin-added custom supply items & apply price overrides to Franchisee Order Supplies
             try {
+                const customSupplies = JSON.parse(localStorage.getItem("fattys_custom_supplies") || "[]");
+                const mapSupplyCategory = (cat = "") => {
+                    const c = cat.toLowerCase();
+                    if (c.includes("meat")) return "meats";
+                    if (c.includes("bun") || c.includes("bread")) return "buns";
+                    if (c.includes("dairy") || c.includes("cheese")) return "dairy";
+                    if (c.includes("sauce")) return "sauces";
+                    if (c.includes("side") || c.includes("snack")) return "sides";
+                    if (c.includes("pack")) return "packaging";
+                    return "all";
+                };
+                customSupplies.forEach((item) => {
+                    const catSlug = mapSupplyCategory(item.category);
+                    catalogGrid.insertAdjacentHTML("beforeend", `
+                        <article class="supply-item-card" data-category="${catSlug}">
+                            <div class="supply-item-info">
+                                <h3 class="supply-item-name">${item.name}</h3>
+                                <span class="supply-item-unit">${item.unit}</span>
+                                <span class="supply-item-price">${formatPeso(Number(item.price) || 0)}</span>
+                            </div>
+                            <div class="qty-stepper">
+                                <button type="button" class="qty-minus" aria-label="Decrease ${item.name}">-</button>
+                                <input type="number" value="0" min="0" aria-label="Quantity for ${item.name}">
+                                <button type="button" class="qty-plus" aria-label="Increase ${item.name}">+</button>
+                            </div>
+                        </article>
+                    `);
+                });
+
                 const supplyOv = JSON.parse(localStorage.getItem("fattys_commissary_overrides") || "{}");
                 catalogGrid.querySelectorAll(".supply-item-card").forEach((card) => {
                     const itemName = card.querySelector(".supply-item-name")?.textContent.trim() || "";
@@ -2055,11 +2140,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     const priceEl = card.querySelector(".supply-item-price");
                     if (priceEl && typeof ov.price === "number" && ov.price > 0) {
                         priceEl.textContent = formatPeso(ov.price);
-                    }
-                    if (ov.inStock === false) {
-                        card.classList.add("is-out-of-stock");
-                        const numInput = card.querySelector("input[type='number']");
-                        if (numInput) numInput.value = "0";
                     }
                 });
             } catch {
@@ -2289,7 +2369,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         const supplyOv = JSON.parse(localStorage.getItem("fattys_commissary_overrides") || "{}");
                         supplyOv[row.dataset.supplyName] = {
                             price: parseFloat(row.querySelector("input[type='number']")?.value || "0") || 0,
-                            inStock: Boolean(row.querySelector("input[type='checkbox']")?.checked)
+                            inStock: true
                         };
                         localStorage.setItem("fattys_commissary_overrides", JSON.stringify(supplyOv));
                     } catch {
@@ -2340,8 +2420,93 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             const addBtn = e.target.closest(".btn-add-item");
             if (addBtn) {
-                alert(`${addBtn.textContent.trim()} dialog ready.`);
+                const action = addBtn.dataset.addAction;
+                const modalMap = {
+                    supply: "add-supply-modal",
+                    dish: "add-dish-modal",
+                    franchisee: "create-franchisee-modal"
+                };
+                const targetModal = document.getElementById(modalMap[action] || "");
+                if (targetModal) {
+                    targetModal.hidden = false;
+                }
             }
+        });
+
+        // Generic close buttons & backdrop clicks for Admin Add/Create modals
+        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const modal = document.getElementById(btn.dataset.closeModal);
+                if (modal) modal.hidden = true;
+            });
+        });
+        ["add-supply-modal", "add-dish-modal", "create-franchisee-modal"].forEach((id) => {
+            const modalEl = document.getElementById(id);
+            modalEl?.addEventListener("click", (e) => {
+                if (e.target === modalEl) modalEl.hidden = true;
+            });
+        });
+
+        document.getElementById("add-supply-form")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("new-supply-name")?.value.trim();
+            const category = document.getElementById("new-supply-category")?.value || "Meats & Patties";
+            const unit = document.getElementById("new-supply-unit")?.value.trim() || "Per pack";
+            const price = parseFloat(document.getElementById("new-supply-price")?.value || "0") || 0;
+            if (!name) return;
+
+            try {
+                const list = JSON.parse(localStorage.getItem("fattys_custom_supplies") || "[]");
+                list.push({ name, category, unit, price });
+                localStorage.setItem("fattys_custom_supplies", JSON.stringify(list));
+            } catch {
+            }
+            renderCustomAdminRows();
+            e.target.reset();
+            const m = document.getElementById("add-supply-modal");
+            if (m) m.hidden = true;
+        });
+
+        document.getElementById("add-dish-form")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("new-dish-name")?.value.trim();
+            const category = document.getElementById("new-dish-category")?.value || "Burgers";
+            const price = parseFloat(document.getElementById("new-dish-price")?.value || "0") || 0;
+            const available = Boolean(document.getElementById("new-dish-available")?.checked);
+            if (!name) return;
+
+            try {
+                const list = JSON.parse(localStorage.getItem("fattys_custom_menu_dishes") || "[]");
+                list.push({ name, category, price, available });
+                localStorage.setItem("fattys_custom_menu_dishes", JSON.stringify(list));
+            } catch {
+            }
+            renderCustomAdminRows();
+            e.target.reset();
+            const availEl = document.getElementById("new-dish-available");
+            if (availEl) availEl.checked = true;
+            const m = document.getElementById("add-dish-modal");
+            if (m) m.hidden = true;
+        });
+
+        document.getElementById("create-franchisee-form")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const branch = document.getElementById("new-branch-name")?.value.trim();
+            const name = document.getElementById("new-franchisee-name")?.value.trim();
+            const email = document.getElementById("new-login-email")?.value.trim().toLowerCase();
+            const status = document.getElementById("new-access-status")?.value || "Active";
+            if (!branch || !name || !email) return;
+
+            try {
+                const list = JSON.parse(localStorage.getItem("fattys_franchisee_accounts") || "[]");
+                list.push({ branch, name, email, status });
+                localStorage.setItem("fattys_franchisee_accounts", JSON.stringify(list));
+            } catch {
+            }
+            renderCustomAdminRows();
+            e.target.reset();
+            const m = document.getElementById("create-franchisee-modal");
+            if (m) m.hidden = true;
         });
 
         const manageModal = document.getElementById("manage-franchisee-modal");

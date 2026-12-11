@@ -4101,10 +4101,16 @@ body.checkout-body,
 
 .qty-stepper button:hover {
     background-color: var(--warm-cream);
+    color: var(--red-deep);
 }
 
 .qty-stepper .qty-plus {
     background-color: transparent;
+    color: var(--charcoal);
+}
+
+.qty-stepper .qty-plus:hover {
+    background-color: var(--diner-gold);
     color: var(--charcoal);
 }
 
@@ -4629,6 +4635,13 @@ body.checkout-body,
     color: var(--charcoal);
     cursor: pointer;
     padding: 4px 8px;
+    border-radius: 50%;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.detail-qty-stepper button:hover {
+    background-color: var(--warm-cream);
+    color: var(--red-deep);
 }
 
 .detail-qty-stepper span {
@@ -4933,7 +4946,14 @@ body.checkout-body,
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1;
-    padding: 2px 4px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.drawer-qty-pill button:hover {
+    background-color: var(--warm-cream);
+    color: var(--red-deep);
 }
 
 .drawer-qty-pill span {
